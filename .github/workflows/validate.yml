@@ -1,0 +1,21 @@
+name: Validate UserCSS
+on:
+  push:
+    paths:
+      - 'x-advanced-customization.user.css'
+  pull_request:
+    paths:
+      - 'x-advanced-customization.user.css'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    uses: CtrlasAltas/stylus-themes/.github/workflows/validate-usercss.yml@1b01874fe0df362ea92b3e83868ce908afdbad7a
+    with:
+      stylesheet: 'x-advanced-customization.user.css'
+      scopes: 'domain:x.com,domain:twitter.com'
+      update-url: 'https://raw.githubusercontent.com/CtrlasAltas/x-advanced-customization/main/x-advanced-customization.user.css'
+      stable: ${{ github.ref == 'refs/heads/main' || github.base_ref == 'main' }}

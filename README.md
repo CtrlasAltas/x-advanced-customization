@@ -34,6 +34,10 @@ No installation link will be advertised until a working build is available. The 
 
 [Open an issue](https://github.com/CtrlasAltas/x-advanced-customization/issues/new) with your browser and Stylus versions, the affected interface and a screenshot with all personal information obscured. Never include sign-in information, cookies or private messages.
 
+## Maintenance and collection
+
+[Browse all CtrlasAltas Stylus themes](https://github.com/CtrlasAltas/stylus-themes) · [Architecture](docs/ARCHITECTURE.md) · [Testing](docs/TESTING.md)
+
 ## License
 
 Copyright © 2026 CtrlasAltas. Released under the [GNU General Public License v3.0](LICENSE), GPL-3.0-only.
