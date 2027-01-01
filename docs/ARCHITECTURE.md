@@ -1,21 +1,25 @@
-# Architecture and quick feature map (planned)
+# Architecture and quick feature map — Alpha 1 candidate
 
-Pre-alpha: no stylesheet exists or has been released. This document describes intended boundaries, not completed features. Update it with actual section names and selectors once implementation starts.
+Canonical source on this candidate branch: `x-advanced-customization.user.css`. It is an original, CSS-only UserCSS with Stylus's USO preprocessor. The stable main target is deliberately not yet published. No scripts, collected data, bundled external images or protected source are used.
 
-## Planned source
+## Source sections
 
-`x-advanced-customization.user.css` will be the canonical UserCSS. Keep the stable install address on main once the first stable release is approved. Use a candidate branch for experimental work; do not publish on UserStyles.world before stable approval.
-
-| Planned section | Responsibility |
+| Numbered section | Responsibility |
 | --- | --- |
-| UserCSS metadata and variables | Version, configuration, approved domain scope and license |
-| Theme palette/presets | Exact approved Once Human Web Timers palettes plus Black Terminal Green; per-role overrides |
-| Background | User-provided image, overlay, opacity and blur |
-| Typography | Original font colors, family and sizes |
-| Surfaces and components | Timeline, navigation, menus, dialogs, popups and controls |
-| Layout visibility | Optional features, nav items and promotional panels |
-| Interaction/accessibility | Hover, selected, focus, disabled and accessible contrast |
+| 01 | Preset values and separate per-role custom-color choices |
+| 02 | Canvas and optional user-supplied wallpaper, dimming, blur, card opacity |
+| 03 | Semantic timeline/sidebar surfaces and borders |
+| 04 | Neutral primary/muted text and link colors; preserve other semantic colors |
+| 05 | Navigation, selected tabs, hover and selected states |
+| 06 | Dialogs, menus, search/input, placeholders and focus |
+| 07 | Explicit post action buttons, avoiding disabled-state overrides |
+| 08 | Optional font family and post/input font size |
+| 09 | Optional presentation-only navigation/upsell/footer visibility |
 
-Retrieve the current authoritative Web Timers palette definitions from the approved source project before creating presets; do not estimate. Use fresh code and independently inspect current X/Twitter DOM and semantic selectors. The third-party style that prompted the project has no redistribution license; do not copy its protected code or assets. Do not collect data or embed unapproved remote artwork.
+The presets preserve the 11 selected Once Human Web Timers palette values and Black Terminal Green's original four base values. Popup and link defaults derive from surface/accent, and button foreground is derived from contrast against the preset accent. `tests/palettes.json` records the authorized appearance values, not application source. Native status colors are deliberately not blanket-recolored; low contrast is intentional in Black Terminal Green and may need custom overrides. A custom accent may need a custom button-text color.
 
-See [release plan](RELEASE_PLAN.md), [testing](TESTING.md) and [README](../README.md).
+Configuration uses single-line JSON `@var select` declaration snippets with stable option keys and `@var color/range/text` inputs. Switch any individual color's source to Custom before changing its picker. Default font and visibility choices emit no declarations.
+
+Live X's current DOM and Firefox/Stylus installation have not yet been verified. Semantic selectors are candidate targets and should be checked against the actual affected interface before promotion; avoid generated class names and broad property overrides. User images are optional, supplied by the user, and may be limited by browser/site image rules. The style uses the chosen palette independently of X's own theme settings, so unthemed components may differ until tested.
+
+See [testing](TESTING.md) and [release plan](RELEASE_PLAN.md).

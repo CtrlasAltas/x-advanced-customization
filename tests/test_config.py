@@ -1,0 +1,120 @@
+#!/usr/bin/env python3
+"""Offline UserCSS configuration smoke tests (not a Stylus compiler).
+SPDX-License-Identifier: GPL-3.0-only
+"""
+import re
+import json
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+CSS = ROOT / "x-advanced-customization.user.css"
+PALETTES = ROOT / "tests" / "palettes.json"
+
+def read_usercss():
+    text = CSS.read_text(encoding="utf-8")
+    match = re.match(r"\A\s*/\*\s*==UserStyle==\s*([\s\S]*?)==/UserStyle==\s*\*/", text)
+    if not match:
+        raise ValueError("Invalid metadata header")
+    options = {}
+    for kind, name, label, value in re.findall(
+        r'(?m)^@var\s+(\w+)\s+([\w-]+)\s+("(?:[^"\\]|\\.)*")\s+([^\r\n]+)',
+        match.group(1),
+    ):
+        if kind == "select":
+            pairs = json.loads(value)
+            values = {}
+            default = None
+            for key, v in pairs.items():
+                option, _, display = key.partition(":")
+                selected = key.endswith("*")
+                option = option.removesuffix("*")
+                values[option] = v
+                if selected:
+                    default = option
+            options[name] = (kind, values, default or next(iter(values)))
+        elif kind == "range":
+            spec = json.loads(value)
+            options[name] = (kind, spec, spec[0])
+        elif kind == "color":
+            options[name] = (kind, None, value.strip())
+        elif kind == "text":
+            options[name] = (kind, None, json.loads(value))
+        else:
+            raise ValueError("Unsupported variable in alpha test: " + kind)
+    return options, text[match.end():]
+
+def expand(overrides=None):
+    options, body = read_usercss()
+    values = {}
+    overrides = overrides or {}
+    for name in overrides:
+        if name not in options:
+            raise ValueError("Unknown variable: " + name)
+    for name, (kind, spec, default) in options.items():
+        choice = overrides.get(name, default)
+        if kind == "select":
+            values[name] = spec[choice]
+        elif kind == "range":
+            if not spec[1] <= choice <= spec[2]:
+                raise ValueError("Range value outside limits")
+            values[name] = str(choice) + (spec[4] if len(spec) > 4 else "")
+        else:
+            values[name] = str(choice)
+    result = re.sub(r"/\*\[\[([\w-]+)\]\]\*/", lambda m: values[m.group(1)], body)
+    assert "/*[[" not in result, "Unexpanded placeholder"
+    return result
+
+def unscoped_fixture_css(expanded):
+    """Remove only the verified document wrapper for a local Chromium fixture."""
+    start = re.search(r'@-moz-document domain\("x\.com"\), domain\("twitter\.com"\)\s*\{', expanded)
+    if not start or not expanded.rstrip().endswith("}"):
+        raise ValueError("Unexpected document wrapper")
+    return expanded[start.end():expanded.rfind("}")]
+
+class ConfigurationTests(unittest.TestCase):
+    def test_exact_preset_values(self):
+        palettes = json.loads(PALETTES.read_text(encoding="utf-8"))
+        options, _ = read_usercss()
+        self.assertEqual(set(options["xacPreset"][1]), set(palettes))
+        self.assertEqual(len(palettes), 12)
+        names = ["bg", "surface", "accent", "text", "muted", "border", "selected", "selected-text", "warning"]
+        for key, palette in palettes.items():
+            with self.subTest(preset=key):
+                expanded = expand({"xacPreset": key})
+                for name, value in zip(names, palette["colors"]):
+                    self.assertIn(f"--xac-preset-{name}:{value};", expanded)
+                self.assertIn("--xac-scheme:" + ("dark" if palette["dark"] else "light") + ";", expanded)
+
+    def test_independent_colors(self):
+        names = ["bg","surface","accent","text","muted","link","border","popup","button-text"]
+        for name in names:
+            with self.subTest(role=name):
+                code = expand({"xacPreset":"daylight", "mode-"+name:"custom", "color-"+name:"#123456"})
+                self.assertIn(f"--xac-{name}:var(--xac-user-{name});", code)
+                self.assertIn(f"--xac-user-{name}: #123456;", code)
+                for other in set(names) - {name}:
+                    self.assertIn(f"--xac-{other}:var(--xac-preset-{other});", code)
+
+    def test_default_and_optional_controls(self):
+        defaults = expand()
+        self.assertNotIn("display:none !important;", defaults)
+        self.assertIn("--xac-image:none;", defaults)
+        custom = expand({"wallpaper-mode":"on", "wallpaper-image":'url("data:image/png;base64,abc")',
+                         "wallpaper-overlay":30, "wallpaper-blur":5, "panel-opacity":85,
+                         "font-mode":"custom", "font-custom":"monospace", "font-size-mode":"custom", "font-size":19,
+                         "visibility-grok":"hide"})
+        for value in ("--xac-image:var(--xac-user-image);","--xac-wallpaper-blur: 5px;",
+                      "--xac-wallpaper-overlay: 30%;","--xac-panel-opacity: 85%;",
+                      "--xac-user-font: monospace;","--xac-user-font-size: 19px;",
+                      "font-family:var(--xac-user-font) !important;","font-size:var(--xac-user-font-size) !important;",
+                      "display:none !important;"):
+            self.assertIn(value, custom)
+
+    def test_all_variables_referenced(self):
+        options, body = read_usercss()
+        found = set(re.findall(r"/\*\[\[([\w-]+)\]\]\*/", body))
+        self.assertEqual(found, set(options))
+
+if __name__ == "__main__":
+    unittest.main()

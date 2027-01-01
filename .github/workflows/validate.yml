@@ -3,9 +3,13 @@ on:
   push:
     paths:
       - 'x-advanced-customization.user.css'
+      - 'tests/**'
+      - '.github/workflows/validate.yml'
   pull_request:
     paths:
       - 'x-advanced-customization.user.css'
+      - 'tests/**'
+      - '.github/workflows/validate.yml'
   workflow_dispatch:
 
 permissions:
@@ -19,3 +23,20 @@ jobs:
       scopes: 'domain:x.com,domain:twitter.com'
       update-url: 'https://raw.githubusercontent.com/CtrlasAltas/x-advanced-customization/main/x-advanced-customization.user.css'
       stable: ${{ github.ref == 'refs/heads/main' || github.base_ref == 'main' }}
+  configuration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Validate configurations
+        run: python3 tests/test_config.py
+      - name: Install pinned browser test dependency
+        run: |
+          python3 -m pip install playwright==1.62.0
+          python3 -m playwright install --with-deps firefox
+      - name: Synthetic Firefox rendering test
+        env:
+          BROWSER_ENGINE: firefox
+        run: python3 tests/browser_fixture.py

@@ -2,13 +2,13 @@
 
 An original, configurable **X/Twitter userstyle** for the **Stylus** browser extension, designed for Firefox. The project will combine appearance presets with independent customization controls.
 
-**Status:** Pre-alpha — development planned; no installable release yet.  
+**Status:** Alpha 1 candidate — experimental UserCSS; live-site testing pending. No stable release.  
 **License:** GPL-3.0-only
 
-## Planned features
+## Initial candidate features
 
-- Theme presets based on our Once Human Web Timers palette collection, plus Black Terminal Green.
-- Independent accent, primary and secondary text, link, surface, border and popup colors.
+- Twelve selectable presets: all eleven approved Once Human Web Timers palettes plus Black Terminal Green.
+- Nine independent custom-color controls: background, surface, accent, primary text, secondary text, links, borders, popup and button text, with per-role Preset/Custom selection.
 - Font family, size and color customization.
 - Background image, overlay, opacity and blur controls.
 - Light, dark and AMOLED appearance options.
@@ -28,7 +28,7 @@ All implementation will be original. This project is not a fork of another users
 
 [Changelog](CHANGELOG.md) · [Release plan](docs/RELEASE_PLAN.md) · [GitHub releases](https://github.com/CtrlasAltas/x-advanced-customization/releases)
 
-No installation link will be advertised until a working build is available. The project will eventually offer a Stylus-compatible UserCSS release with an automatic update path.
+The alpha is intentionally isolated on its candidate branch. Use the [testing guide](docs/TESTING.md) for a manual Firefox/Stylus test; live X coverage is pending and no stable automatic-update target is published yet. Do not install an experimental edition alongside another X style. The main branch and UserStyles.world will be promoted only after validation and approval.
 
 ## Feedback
 

@@ -1,0 +1,234 @@
+/* ==UserStyle==
+@name           X — Advanced Customization
+@namespace      https://github.com/CtrlasAltas/x-advanced-customization
+@version        0.1.0-alpha.1
+@description    Original customizable appearance for X/Twitter with selectable palettes, independent colors, font and background controls.
+@author         CtrlasAltas
+@homepageURL    https://github.com/CtrlasAltas/x-advanced-customization
+@supportURL     https://github.com/CtrlasAltas/x-advanced-customization/issues
+@updateURL      https://raw.githubusercontent.com/CtrlasAltas/x-advanced-customization/main/x-advanced-customization.user.css
+@license        GPL-3.0-only
+@preprocessor   uso
+@var select xacPreset "Theme preset" {"original:Original*":"--xac-preset-bg:#0B100E; --xac-preset-surface:#121A16; --xac-preset-accent:#A4D6AD; --xac-preset-text:#E3EEE6; --xac-preset-muted:#91A398; --xac-preset-border:#203128; --xac-preset-selected:#294533; --xac-preset-selected-text:#E0F5E4; --xac-preset-warning:#E5BD75; --xac-preset-link:#A4D6AD; --xac-preset-popup:#121A16; --xac-preset-button-text:#000000; --xac-scheme:dark;","amoled:AMOLED":"--xac-preset-bg:#000000; --xac-preset-surface:#000000; --xac-preset-accent:#FFFFFF; --xac-preset-text:#FFFFFF; --xac-preset-muted:#A5A5A5; --xac-preset-border:#0D0D0D; --xac-preset-selected:#1A1A1A; --xac-preset-selected-text:#FFFFFF; --xac-preset-warning:#F3D28B; --xac-preset-link:#FFFFFF; --xac-preset-popup:#000000; --xac-preset-button-text:#000000; --xac-scheme:dark;","daylight:Daylight":"--xac-preset-bg:#F0F3F5; --xac-preset-surface:#FFFFFF; --xac-preset-accent:#286744; --xac-preset-text:#202C33; --xac-preset-muted:#4C6069; --xac-preset-border:#E6EFEB; --xac-preset-selected:#D9EBDF; --xac-preset-selected-text:#204D35; --xac-preset-warning:#8F4E0A; --xac-preset-link:#286744; --xac-preset-popup:#FFFFFF; --xac-preset-button-text:#FFFFFF; --xac-scheme:light;","ember:Ember":"--xac-preset-bg:#2C1A1A; --xac-preset-surface:#402322; --xac-preset-accent:#FF9E62; --xac-preset-text:#F8E4DA; --xac-preset-muted:#D5A49A; --xac-preset-border:#58302A; --xac-preset-selected:#8E4036; --xac-preset-selected-text:#FFEBDD; --xac-preset-warning:#FFD28B; --xac-preset-link:#FF9E62; --xac-preset-popup:#402322; --xac-preset-button-text:#000000; --xac-scheme:dark;","hazard:Hazard":"--xac-preset-bg:#151310; --xac-preset-surface:#211E18; --xac-preset-accent:#EDB94E; --xac-preset-text:#F4E9D4; --xac-preset-muted:#C4B598; --xac-preset-border:#2A251B; --xac-preset-selected:#4B3719; --xac-preset-selected-text:#FFF0CD; --xac-preset-warning:#FFCF7E; --xac-preset-link:#EDB94E; --xac-preset-popup:#211E18; --xac-preset-button-text:#000000; --xac-scheme:dark;","terminal:Terminal":"--xac-preset-bg:#030604; --xac-preset-surface:#0B130D; --xac-preset-accent:#00E85C; --xac-preset-text:#58FF94; --xac-preset-muted:#70A783; --xac-preset-border:#10251A; --xac-preset-selected:#19462A; --xac-preset-selected-text:#8BFFAD; --xac-preset-warning:#F4CF82; --xac-preset-link:#00E85C; --xac-preset-popup:#0B130D; --xac-preset-button-text:#000000; --xac-scheme:dark;","jade:Jade":"--xac-preset-bg:#123B36; --xac-preset-surface:#194D46; --xac-preset-accent:#A9CDB8; --xac-preset-text:#E4EEEA; --xac-preset-muted:#A9CDB8; --xac-preset-border:#245A51; --xac-preset-selected:#28675B; --xac-preset-selected-text:#FFFFFF; --xac-preset-warning:#F8D08A; --xac-preset-link:#A9CDB8; --xac-preset-popup:#194D46; --xac-preset-button-text:#000000; --xac-scheme:dark;","arctic:Arctic":"--xac-preset-bg:#0C141E; --xac-preset-surface:#14202E; --xac-preset-accent:#83C5ED; --xac-preset-text:#E5F1FF; --xac-preset-muted:#A2B7C9; --xac-preset-border:#1B2E40; --xac-preset-selected:#254966; --xac-preset-selected-text:#E9F7FF; --xac-preset-warning:#F1C47C; --xac-preset-link:#83C5ED; --xac-preset-popup:#14202E; --xac-preset-button-text:#000000; --xac-scheme:dark;","magenta:Magenta":"--xac-preset-bg:#2B1725; --xac-preset-surface:#3F2335; --xac-preset-accent:#D18BAE; --xac-preset-text:#F3DFE8; --xac-preset-muted:#C3A6B6; --xac-preset-border:#523047; --xac-preset-selected:#6E405A; --xac-preset-selected-text:#F3DFE8; --xac-preset-warning:#E7BD87; --xac-preset-link:#D18BAE; --xac-preset-popup:#3F2335; --xac-preset-button-text:#000000; --xac-scheme:dark;","dusty-rose:Dusty Rose":"--xac-preset-bg:#643843; --xac-preset-surface:#76465A; --xac-preset-accent:#E7CBCB; --xac-preset-text:#FFF2F4; --xac-preset-muted:#EDC8D6; --xac-preset-border:#88536A; --xac-preset-selected:#663746; --xac-preset-selected-text:#FFF2F4; --xac-preset-warning:#FFD8AA; --xac-preset-link:#E7CBCB; --xac-preset-popup:#76465A; --xac-preset-button-text:#000000; --xac-scheme:dark;","blush-pink:Blush Pink":"--xac-preset-bg:#D2ABB9; --xac-preset-surface:#E2C3CE; --xac-preset-accent:#763D59; --xac-preset-text:#492737; --xac-preset-muted:#763D59; --xac-preset-border:#C698AD; --xac-preset-selected:#BA8AA1; --xac-preset-selected-text:#36192A; --xac-preset-warning:#71382B; --xac-preset-link:#763D59; --xac-preset-popup:#E2C3CE; --xac-preset-button-text:#FFFFFF; --xac-scheme:light;","black-terminal-green:Black Terminal Green":"--xac-preset-bg:#000000; --xac-preset-surface:#000F00; --xac-preset-accent:#456F4D; --xac-preset-text:#456F4D; --xac-preset-muted:#456F4D; --xac-preset-border:#25452C; --xac-preset-selected:#25452C; --xac-preset-selected-text:#456F4D; --xac-preset-warning:#E5BD75; --xac-preset-link:#456F4D; --xac-preset-popup:#000F00; --xac-preset-button-text:#FFFFFF; --xac-scheme:dark;"}
+@var select mode-bg "Page background source" {"preset:Preset*":"--xac-bg:var(--xac-preset-bg);","custom:Custom":"--xac-bg:var(--xac-user-bg);"}
+@var color color-bg "Page background custom color" #0B100E
+@var select mode-surface "Card / surface source" {"preset:Preset*":"--xac-surface:var(--xac-preset-surface);","custom:Custom":"--xac-surface:var(--xac-user-surface);"}
+@var color color-surface "Card / surface custom color" #121A16
+@var select mode-accent "Accent source" {"preset:Preset*":"--xac-accent:var(--xac-preset-accent);","custom:Custom":"--xac-accent:var(--xac-user-accent);"}
+@var color color-accent "Accent custom color" #A4D6AD
+@var select mode-text "Primary text source" {"preset:Preset*":"--xac-text:var(--xac-preset-text);","custom:Custom":"--xac-text:var(--xac-user-text);"}
+@var color color-text "Primary text custom color" #E3EEE6
+@var select mode-muted "Secondary text source" {"preset:Preset*":"--xac-muted:var(--xac-preset-muted);","custom:Custom":"--xac-muted:var(--xac-user-muted);"}
+@var color color-muted "Secondary text custom color" #91A398
+@var select mode-link "Link source" {"preset:Preset*":"--xac-link:var(--xac-preset-link);","custom:Custom":"--xac-link:var(--xac-user-link);"}
+@var color color-link "Link custom color" #A4D6AD
+@var select mode-border "Borders source" {"preset:Preset*":"--xac-border:var(--xac-preset-border);","custom:Custom":"--xac-border:var(--xac-user-border);"}
+@var color color-border "Borders custom color" #203128
+@var select mode-popup "Popup / menu source" {"preset:Preset*":"--xac-popup:var(--xac-preset-popup);","custom:Custom":"--xac-popup:var(--xac-user-popup);"}
+@var color color-popup "Popup / menu custom color" #121A16
+@var select mode-button-text "Text on accent buttons source" {"preset:Preset*":"--xac-button-text:var(--xac-preset-button-text);","custom:Custom":"--xac-button-text:var(--xac-user-button-text);"}
+@var color color-button-text "Text on accent buttons custom color" #000000
+@var select wallpaper-mode "Background image" {"off:Off*":"--xac-image:none; --xac-panel:var(--xac-surface);","on:Custom image":"--xac-image:var(--xac-user-image); --xac-panel:color-mix(in srgb,var(--xac-surface) var(--xac-panel-opacity),transparent);"}
+@var text wallpaper-image "Custom image (CSS url(...), or none)" "none"
+@var range wallpaper-overlay "Wallpaper dimming" [55,0,100,1,"%"]
+@var range wallpaper-blur "Wallpaper blur" [0,0,40,1,"px"]
+@var range panel-opacity "Card opacity with wallpaper" [95,0,100,1,"%"]
+@var select font-mode "Font family" {"site:Site default*":" ","system:System UI":"font-family:system-ui,sans-serif !important;","consolas:Consolas":"font-family:Consolas,monospace !important;","arial:Arial":"font-family:Arial,sans-serif !important;","verdana:Verdana":"font-family:Verdana,sans-serif !important;","custom:Custom":"font-family:var(--xac-user-font) !important;"}
+@var text font-custom "Custom font family" "system-ui, sans-serif"
+@var select font-size-mode "Post / input font size" {"site:Site default*":" ","custom:Use custom size":"font-size:var(--xac-user-font-size) !important;"}
+@var range font-size "Custom post / input size" [15,11,24,1,"px"]
+@var select visibility-grok "Grok link" {"show:Site default*":" ","hide:Hide":"display:none !important;"}
+@var select visibility-premium "Premium link / upsell" {"show:Site default*":" ","hide:Hide":"display:none !important;"}
+@var select visibility-communities "Communities link" {"show:Site default*":" ","hide:Hide":"display:none !important;"}
+@var select visibility-lists "Lists link" {"show:Site default*":" ","hide:Hide":"display:none !important;"}
+@var select visibility-footer "Sidebar footer" {"show:Site default*":" ","hide:Hide":"display:none !important;"}
+==/UserStyle== */
+
+/* Copyright (C) 2027 CtrlasAltas. SPDX-License-Identifier: GPL-3.0-only */
+@-moz-document domain("x.com"), domain("twitter.com") {
+    /* 01 — Appearance tokens. Preset colors are kept independent of manual overrides. */
+    :root {
+        /*[[xacPreset]]*/
+        --xac-user-bg: /*[[color-bg]]*/;
+        /*[[mode-bg]]*/
+        --xac-user-surface: /*[[color-surface]]*/;
+        /*[[mode-surface]]*/
+        --xac-user-accent: /*[[color-accent]]*/;
+        /*[[mode-accent]]*/
+        --xac-user-text: /*[[color-text]]*/;
+        /*[[mode-text]]*/
+        --xac-user-muted: /*[[color-muted]]*/;
+        /*[[mode-muted]]*/
+        --xac-user-link: /*[[color-link]]*/;
+        /*[[mode-link]]*/
+        --xac-user-border: /*[[color-border]]*/;
+        /*[[mode-border]]*/
+        --xac-user-popup: /*[[color-popup]]*/;
+        /*[[mode-popup]]*/
+        --xac-user-button-text: /*[[color-button-text]]*/;
+        /*[[mode-button-text]]*/
+        --xac-selected: var(--xac-preset-selected);
+        --xac-selected-text: var(--xac-preset-selected-text);
+        --xac-user-image: /*[[wallpaper-image]]*/;
+        --xac-wallpaper-overlay: /*[[wallpaper-overlay]]*/;
+        --xac-wallpaper-blur: /*[[wallpaper-blur]]*/;
+        --xac-panel-opacity: /*[[panel-opacity]]*/;
+        --xac-user-font: /*[[font-custom]]*/;
+        --xac-user-font-size: /*[[font-size]]*/;
+        /*[[wallpaper-mode]]*/
+        --xac-hover: color-mix(in srgb, var(--xac-text) 8%, transparent);
+        color-scheme: var(--xac-scheme);
+        background-color: var(--xac-bg) !important;
+    }
+
+    /* 02 — Canvas and user wallpaper. No included remote image or tracking. */
+    html::before {
+        content: "";
+        position: fixed;
+        inset: calc(-1 * var(--xac-wallpaper-blur));
+        background-image: var(--xac-image);
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: cover;
+        filter: blur(var(--xac-wallpaper-blur));
+        opacity: calc(100% - var(--xac-wallpaper-overlay));
+        pointer-events: none;
+        z-index: -1;
+    }
+    body, #react-root, main[role="main"],
+    [data-testid="primaryColumn"], [data-testid="sidebarColumn"],
+    header[role="banner"] {
+        background-color: transparent !important;
+    }
+    body, #react-root {
+        color: var(--xac-text) !important;
+        accent-color: var(--xac-accent);
+    }
+    ::selection {
+        color: var(--xac-button-text);
+        background-color: var(--xac-accent);
+    }
+
+    /* 03 — Semantic page surfaces, preserve native geometry and media. */
+    article[data-testid="tweet"], [data-testid="primaryColumn"] article,
+    [data-testid="sidebarColumn"] section,
+    [data-testid="sidebarColumn"] aside {
+        background-color: var(--xac-panel) !important;
+        color: var(--xac-text) !important;
+        border-color: var(--xac-border) !important;
+    }
+    [data-testid="primaryColumn"], [data-testid="sidebarColumn"],
+    [data-testid="cellInnerDiv"], [data-testid="tweet"],
+    [data-testid="TopNavBar"], [role="tablist"] {
+        border-color: var(--xac-border) !important;
+    }
+    [data-testid="TopNavBar"], [data-testid="primaryColumn"] [role="tablist"] {
+        background-color: var(--xac-panel) !important;
+    }
+    [data-testid="primaryColumn"] article:hover {
+        background-color: color-mix(in srgb, var(--xac-panel) 94%, var(--xac-text)) !important;
+    }
+
+    /* 04 — Text and links. Match explicit neutral inline text colors, not background colors.
+       Never blanket-recolor images, icons, avatars, status indicators or brand artwork. */
+    :is(main,header,aside,[role="dialog"],[role="menu"]) :is(span,div):is(
+        [style^="color: rgb(231, 233, 234)"], [style*="; color: rgb(231, 233, 234)"],
+        [style^="color: rgb(247, 249, 249)"], [style*="; color: rgb(247, 249, 249)"],
+        [style^="color: rgb(15, 20, 25)"], [style*="; color: rgb(15, 20, 25)"]
+    ),
+    [data-testid="tweetText"], [data-testid="User-Name"] {
+        color: var(--xac-text) !important;
+    }
+    :is(main,header,aside,[role="dialog"],[role="menu"]) :is(span,div):is(
+        [style^="color: rgb(113, 118, 123)"], [style*="; color: rgb(113, 118, 123)"],
+        [style^="color: rgb(83, 100, 113)"], [style*="; color: rgb(83, 100, 113)"],
+        [style^="color: rgb(139, 152, 165)"], [style*="; color: rgb(139, 152, 165)"]
+    ) {
+        color: var(--xac-muted) !important;
+    }
+    [data-testid="tweetText"] a, [data-testid="UserUrl"], [data-testid="UserDescription"] a,
+    a[role="link"]:is([style^="color: rgb(29, 155, 240)"],[style*="; color: rgb(29, 155, 240)"]) {
+        color: var(--xac-link) !important;
+    }
+    [data-testid="tweetText"] a:hover, [data-testid="UserUrl"]:hover {
+        text-decoration: underline;
+    }
+
+    /* 05 — Navigation, tabs and interaction states. Keep sizing and layout native. */
+    nav[role="navigation"] a, header[role="banner"] nav a {
+        color: var(--xac-text) !important;
+    }
+    nav a:hover, [role="tab"]:hover {
+        background-color: var(--xac-hover) !important;
+    }
+    nav a[aria-current="page"], [role="tab"][aria-selected="true"] {
+        color: var(--xac-selected-text) !important;
+        background-color: var(--xac-selected) !important;
+    }
+    [role="tab"][aria-selected="true"] {
+        box-shadow: inset 0 -2px var(--xac-accent);
+    }
+
+    /* 06 — Popup surfaces and form controls. */
+    [role="dialog"], [role="menu"], [role="listbox"],
+    [data-testid="Dropdown"], [data-testid="HoverCard"], [data-testid="sheetDialog"] {
+        background-color: var(--xac-popup) !important;
+        color: var(--xac-text) !important;
+        border-color: var(--xac-border) !important;
+    }
+    [role="menuitem"]:hover, [role="option"]:hover {
+        background-color: var(--xac-hover) !important;
+    }
+    :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),textarea),
+    [data-testid="tweetTextarea_0"] {
+        color: var(--xac-text) !important;
+        caret-color: var(--xac-accent) !important;
+    }
+    :is(input,textarea)::placeholder {
+        color: var(--xac-muted) !important;
+    }
+    [data-testid="SearchBox_Search_Input"] {
+        background-color: transparent !important;
+    }
+    :is(button,a,input,textarea,[role="button"],[role="tab"]):focus-visible {
+        outline: 2px solid var(--xac-accent) !important;
+        outline-offset: 2px;
+    }
+
+    /* 07 — Explicit primary action buttons. Preserve native disabled states. */
+    :is([data-testid="tweetButton"],[data-testid="tweetButtonInline"],[data-testid="SideNav_NewTweet_Button"]):not([aria-disabled="true"]):not(:disabled)
+      :where(span) {
+        color: var(--xac-button-text) !important;
+    }
+    :is([data-testid="tweetButton"],[data-testid="tweetButtonInline"],[data-testid="SideNav_NewTweet_Button"]):not([aria-disabled="true"]):not(:disabled)
+      :where(svg) {
+        color: var(--xac-button-text) !important;
+    }
+    :is([data-testid="tweetButton"],[data-testid="tweetButtonInline"],[data-testid="SideNav_NewTweet_Button"]):not([aria-disabled="true"]):not(:disabled) {
+        background-color: var(--xac-accent) !important;
+        border-color: var(--xac-accent) !important;
+        color: var(--xac-button-text) !important;
+    }
+    :is([data-testid="tweetButton"],[data-testid="tweetButtonInline"],[data-testid="SideNav_NewTweet_Button"]):not([aria-disabled="true"]):not(:disabled):hover {
+        background-color: color-mix(in srgb,var(--xac-accent) 88%,var(--xac-text)) !important;
+    }
+
+    /* 08 — Optional typography. Default options emit no declarations. */
+    :is(body, button, input, textarea, select, nav a, [role="menuitem"], [role="tab"],
+         [data-testid="tweetText"], [data-testid="User-Name"], [data-testid="tweetTextarea_0"]),
+    :is(nav a,[data-testid="tweetText"],[data-testid="User-Name"],[data-testid="tweetTextarea_0"]) span {
+        /*[[font-mode]]*/
+    }
+    :is([data-testid="tweetText"],[data-testid="tweetTextarea_0"],input[type="text"],textarea),
+    [data-testid="tweetText"] span {
+        /*[[font-size-mode]]*/
+    }
+
+    /* 09 — Optional presentation-only visibility controls. Native behavior remains unchanged by default. */
+    nav a:is([href="/i/grok"],[href="/grok"]) { /*[[visibility-grok]]*/ }
+    nav a:is([href="/i/premium_sign_up"],[href="/i/premium"],[href="/premium"]),
+    [data-testid="sidebarColumn"] aside[aria-label*="Subscribe to Premium" i] { /*[[visibility-premium]]*/ }
+    nav a:is([href="/i/communities"],[href$="/communities"]) { /*[[visibility-communities]]*/ }
+    nav a[href$="/lists"] { /*[[visibility-lists]]*/ }
+    [data-testid="sidebarColumn"] nav[aria-label="Footer" i] { /*[[visibility-footer]]*/ }
+}

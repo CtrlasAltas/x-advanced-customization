@@ -1,0 +1,182 @@
+{
+  "original": {
+    "label": "Original",
+    "dark": true,
+    "colors": [
+      "#0B100E",
+      "#121A16",
+      "#A4D6AD",
+      "#E3EEE6",
+      "#91A398",
+      "#203128",
+      "#294533",
+      "#E0F5E4",
+      "#E5BD75"
+    ]
+  },
+  "amoled": {
+    "label": "AMOLED",
+    "dark": true,
+    "colors": [
+      "#000000",
+      "#000000",
+      "#FFFFFF",
+      "#FFFFFF",
+      "#A5A5A5",
+      "#0D0D0D",
+      "#1A1A1A",
+      "#FFFFFF",
+      "#F3D28B"
+    ]
+  },
+  "daylight": {
+    "label": "Daylight",
+    "dark": false,
+    "colors": [
+      "#F0F3F5",
+      "#FFFFFF",
+      "#286744",
+      "#202C33",
+      "#4C6069",
+      "#E6EFEB",
+      "#D9EBDF",
+      "#204D35",
+      "#8F4E0A"
+    ]
+  },
+  "ember": {
+    "label": "Ember",
+    "dark": true,
+    "colors": [
+      "#2C1A1A",
+      "#402322",
+      "#FF9E62",
+      "#F8E4DA",
+      "#D5A49A",
+      "#58302A",
+      "#8E4036",
+      "#FFEBDD",
+      "#FFD28B"
+    ]
+  },
+  "hazard": {
+    "label": "Hazard",
+    "dark": true,
+    "colors": [
+      "#151310",
+      "#211E18",
+      "#EDB94E",
+      "#F4E9D4",
+      "#C4B598",
+      "#2A251B",
+      "#4B3719",
+      "#FFF0CD",
+      "#FFCF7E"
+    ]
+  },
+  "terminal": {
+    "label": "Terminal",
+    "dark": true,
+    "colors": [
+      "#030604",
+      "#0B130D",
+      "#00E85C",
+      "#58FF94",
+      "#70A783",
+      "#10251A",
+      "#19462A",
+      "#8BFFAD",
+      "#F4CF82"
+    ]
+  },
+  "jade": {
+    "label": "Jade",
+    "dark": true,
+    "colors": [
+      "#123B36",
+      "#194D46",
+      "#A9CDB8",
+      "#E4EEEA",
+      "#A9CDB8",
+      "#245A51",
+      "#28675B",
+      "#FFFFFF",
+      "#F8D08A"
+    ]
+  },
+  "arctic": {
+    "label": "Arctic",
+    "dark": true,
+    "colors": [
+      "#0C141E",
+      "#14202E",
+      "#83C5ED",
+      "#E5F1FF",
+      "#A2B7C9",
+      "#1B2E40",
+      "#254966",
+      "#E9F7FF",
+      "#F1C47C"
+    ]
+  },
+  "magenta": {
+    "label": "Magenta",
+    "dark": true,
+    "colors": [
+      "#2B1725",
+      "#3F2335",
+      "#D18BAE",
+      "#F3DFE8",
+      "#C3A6B6",
+      "#523047",
+      "#6E405A",
+      "#F3DFE8",
+      "#E7BD87"
+    ]
+  },
+  "dusty-rose": {
+    "label": "Dusty Rose",
+    "dark": true,
+    "colors": [
+      "#643843",
+      "#76465A",
+      "#E7CBCB",
+      "#FFF2F4",
+      "#EDC8D6",
+      "#88536A",
+      "#663746",
+      "#FFF2F4",
+      "#FFD8AA"
+    ]
+  },
+  "blush-pink": {
+    "label": "Blush Pink",
+    "dark": false,
+    "colors": [
+      "#D2ABB9",
+      "#E2C3CE",
+      "#763D59",
+      "#492737",
+      "#763D59",
+      "#C698AD",
+      "#BA8AA1",
+      "#36192A",
+      "#71382B"
+    ]
+  },
+  "black-terminal-green": {
+    "label": "Black Terminal Green",
+    "dark": true,
+    "colors": [
+      "#000000",
+      "#000F00",
+      "#456F4D",
+      "#456F4D",
+      "#456F4D",
+      "#25452C",
+      "#25452C",
+      "#456F4D",
+      "#E5BD75"
+    ]
+  }
+}
