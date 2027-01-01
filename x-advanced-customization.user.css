@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           X — Advanced Customization
 @namespace      https://github.com/CtrlasAltas/x-advanced-customization
-@version        0.1.0-alpha.2
+@version        0.1.0-alpha.3
 @description    Original customizable appearance for X/Twitter with selectable palettes, independent colors, font and background controls.
 @author         CtrlasAltas
 @homepageURL    https://github.com/CtrlasAltas/x-advanced-customization
@@ -327,5 +327,38 @@
         background-color: var(--xac-selected) !important;
         border-color: var(--xac-border) !important;
         color: var(--xac-muted) !important;
+    }
+
+    /* 11 — Magenta Home audit: residual translucent chrome and text actions.
+       Avatar rings, media controls, verification and reaction colors stay native. */
+    #react-root [data-testid="primaryColumn"] .r-1e5uvyk.r-5zmot {
+        background-color: color-mix(in srgb, var(--xac-surface) 85%, transparent) !important;
+    }
+    #react-root [data-testid="primaryColumn"] nav[role="navigation"]
+      button.r-icoktb:is([aria-label="Previous"],[aria-label="Next"]) {
+        background-color: var(--xac-panel) !important;
+        border-color: var(--xac-border) !important;
+        color: var(--xac-text) !important;
+    }
+    #react-root [data-testid="primaryColumn"] nav[role="navigation"]
+      button.r-icoktb:is([aria-label="Previous"],[aria-label="Next"]) :is(div,span,svg):not([role="img"]) {
+        color: var(--xac-text) !important;
+    }
+    #react-root [data-testid="primaryColumn"] nav[role="navigation"]
+      button.r-icoktb:is([aria-label="Previous"],[aria-label="Next"]):is(:disabled,[aria-disabled="true"])
+      :is(div,span,svg):not([role="img"]) {
+        color: var(--xac-muted) !important;
+    }
+    #react-root [data-testid="User-Name"] a:is(
+      [style^="color: rgb(113, 118, 123)"],[style*="; color: rgb(113, 118, 123)"],
+      [style^="color: rgb(83, 100, 113)"],[style*="; color: rgb(83, 100, 113)"]) {
+        color: var(--xac-muted) !important;
+    }
+    #react-root article[data-testid="tweet"] svg.r-1bwzh9t.r-ad9o1y:not([role="img"]) {
+        color: var(--xac-muted) !important;
+    }
+    #react-root article[data-testid="tweet"] button.r-12sks89.r-ad9o1y span:is(
+      [style^="color: rgb(29, 155, 240)"],[style*="; color: rgb(29, 155, 240)"]) {
+        color: var(--xac-link) !important;
     }
 }
