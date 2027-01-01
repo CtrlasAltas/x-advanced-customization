@@ -22,15 +22,20 @@ HTML = """<!doctype html><meta charset="utf-8"><title>UserCSS fixture</title>
 </nav></header><main role="main"><div data-testid="primaryColumn">
  <div role="tablist"><button role="tab" aria-selected="true">Selected<div id="tab-indicator" class="r-hdaws3" style="background-color: rgb(29, 155, 240)"></div></button></div>
  <div id="sticky" class="r-kemksi r-184en5c">Sticky</div>
+ <div id="sticky-glass" class="r-1e5uvyk r-5zmot" style="background-color:rgba(0,0,0,.65)">Header</div>
+ <nav role="navigation"><button class="r-icoktb" aria-label="Previous" id="scroll-prev" style="background-color:rgba(15,20,25,.75)"><svg id="prev-icon" style="color:white"><path d="M0 0h8v8z"/></svg></button><button class="r-icoktb" aria-label="Next" disabled><svg id="next-icon" style="color:white"><path d="M0 0h8v8z"/></svg></button></nav>
  <form role="search"><div id="search-shell" class="r-kemksi r-1roi411"><svg id="search-icon" class="r-1bwzh9t"><path d="M0 0h8v8z"/></svg></div></form>
  <div id="separator" class="r-gu4em3 r-109y4c4"></div>
  <div role="status"><button class="r-l5o3uw" id="status-action"><span>New</span></button></div>
  <button data-testid="tweetButtonInline" id="disabled-native" aria-disabled="true" style="background-color: rgb(239, 243, 244)"><span>Disabled</span></button>
  <article data-testid="tweet" id="post">
-  <div data-testid="User-Name"><span id="primary" style="color: rgb(231, 233, 234)">Fixture name</span></div>
+  <div data-testid="User-Name"><span id="primary" style="color: rgb(231, 233, 234)">Fixture name</span><a id="timestamp" style="color: rgb(113, 118, 123)"><time>12m</time></a></div>
   <div data-testid="tweetText" id="bodytext"><span>Example content</span> <a id="link" href="/example">Example link</a></div>
   <div><span id="muted" style="color: rgb(113, 118, 123)">Secondary text</span></div>
   <span id="semantic" style="color: rgb(249, 24, 128)">Semantic indicator</span>
+  <svg id="inline-icon" class="r-1bwzh9t r-ad9o1y"><path d="M0 0h8v8z"/></svg>
+  <button class="r-12sks89 r-ad9o1y"><span id="inline-action" style="color: rgb(29, 155, 240)">Translate example</span></button>
+  <div data-testid="videoPlayer"><button aria-label="Previous" style="background-color:rgba(15,20,25,.75)"><svg id="video-icon" style="color:white"><path d="M0 0h8v8z"/></svg></button></div>
   <div id="avatar" class="r-kemksi">Avatar background</div>
   <a><svg id="verification" role="img" class="r-1nao33i" style="color: rgb(29, 155, 240)"><path d="M0 0h8v8z"/></svg></a>
  </article>
@@ -87,6 +92,14 @@ def test():
             assert value("#disabled-native","background-color") == rgb(c[6]), key
             assert value("#avatar","background-color") == "rgb(0, 0, 0)", key
             assert value("#verification","fill") == "rgb(29, 155, 240)", key
+            assert value("#sticky-glass","background-color") != "rgba(0, 0, 0, 0.65)", key
+            assert value("#scroll-prev","background-color") == rgb(c[1]), key
+            assert value("#prev-icon","fill") == rgb(c[3]), key
+            assert value("#next-icon","fill") == rgb(c[4]), key
+            assert value("#timestamp","color") == rgb(c[4]), key
+            assert value("#inline-icon","fill") == rgb(c[4]), key
+            assert value("#inline-action","color") == rgb(c[2]), key
+            assert value("#video-icon","fill") == "rgb(255, 255, 255)", key
         override_selectors = {"bg":("html","background-color"),"surface":("#post","background-color"),
           "accent":("#button","background-color"),"text":("#primary","color"),"muted":("#muted","color"),
           "link":("#link","color"),"border":("#post","border-top-color"),"popup":("#popup","background-color"),
