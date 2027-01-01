@@ -8,23 +8,36 @@ from playwright.sync_api import sync_playwright
 from test_config import PALETTES, expand, unscoped_fixture_css
 
 HTML = """<!doctype html><meta charset="utf-8"><title>UserCSS fixture</title>
-<div id="react-root"><header role="banner"><nav role="navigation">
+<style>
+.r-1nao33i{color:rgb(231,233,234)} .r-1bwzh9t{color:rgb(113,118,123)}
+.r-kemksi{background-color:black} .r-gu4em3{background-color:rgb(47,51,54)}
+.r-l5o3uw{background-color:rgb(29,155,240)} .r-jwli3a{color:white}
+.r-1roi411{border:1px solid rgb(51,54,57)} svg{fill:currentColor}
+</style><div id="react-root"><header role="banner"><nav role="navigation">
+  <a href="/notifications"><svg id="navigation-icon" class="r-1nao33i"><path d="M0 0h8v8z"/></svg><span class="r-l5o3uw" id="badge">1</span></a>
   <a id="home" href="/" aria-current="page">Home</a>
   <a id="grok" href="/i/grok">Grok</a>
   <a id="premium" href="/i/premium_sign_up">Premium</a>
   <a id="compose" data-testid="SideNav_NewTweet_Button" href="/compose/post"><span>Post</span></a>
 </nav></header><main role="main"><div data-testid="primaryColumn">
- <div role="tablist"><button role="tab" aria-selected="true">Selected</button></div>
+ <div role="tablist"><button role="tab" aria-selected="true">Selected<div id="tab-indicator" class="r-hdaws3" style="background-color: rgb(29, 155, 240)"></div></button></div>
+ <div id="sticky" class="r-kemksi r-184en5c">Sticky</div>
+ <form role="search"><div id="search-shell" class="r-kemksi r-1roi411"><svg id="search-icon" class="r-1bwzh9t"><path d="M0 0h8v8z"/></svg></div></form>
+ <div id="separator" class="r-gu4em3 r-109y4c4"></div>
+ <div role="status"><button class="r-l5o3uw" id="status-action"><span>New</span></button></div>
+ <button data-testid="tweetButtonInline" id="disabled-native" aria-disabled="true" style="background-color: rgb(239, 243, 244)"><span>Disabled</span></button>
  <article data-testid="tweet" id="post">
   <div data-testid="User-Name"><span id="primary" style="color: rgb(231, 233, 234)">Fixture name</span></div>
   <div data-testid="tweetText" id="bodytext"><span>Example content</span> <a id="link" href="/example">Example link</a></div>
   <div><span id="muted" style="color: rgb(113, 118, 123)">Secondary text</span></div>
   <span id="semantic" style="color: rgb(249, 24, 128)">Semantic indicator</span>
+  <div id="avatar" class="r-kemksi">Avatar background</div>
+  <a><svg id="verification" role="img" class="r-1nao33i" style="color: rgb(29, 155, 240)"><path d="M0 0h8v8z"/></svg></a>
  </article>
  <input id="input" type="text" placeholder="Example" value="Example">
  <button data-testid="tweetButton" id="button"><span>Action</span></button>
  <button data-testid="tweetButtonInline" id="disabled" disabled style="background-color: rgb(100, 100, 100)">Disabled</button>
- </div><aside data-testid="sidebarColumn"><section>Sidebar</section><nav aria-label="Footer" id="footer">Footer</nav></aside>
+ </div><aside data-testid="sidebarColumn"><section>Sidebar</section><h2 id="sidebar-title" class="r-jwli3a">Heading</h2><div data-testid="UserCell"><button id="native-follow" style="background-color: rgb(239, 243, 244)"><span>Follow</span></button></div><nav aria-label="Footer" id="footer">Footer</nav></aside>
  </main><div role="dialog" id="popup">Example popup</div>
 </div>"""
 
@@ -61,6 +74,19 @@ def test():
             assert value("#disabled","background-color") == "rgb(100, 100, 100)", key
             assert value("#semantic","color") == "rgb(249, 24, 128)", key
             assert value("#grok","display") != "none", key
+            assert value("#navigation-icon","fill") == rgb(c[3]), key
+            assert value("#search-icon","fill") == rgb(c[4]), key
+            assert value("#sidebar-title","color") == rgb(c[3]), key
+            assert value("#sticky","background-color") == rgb(c[1]), key
+            assert value("#search-shell","background-color") == rgb(c[1]), key
+            assert value("#search-shell","border-top-color") == rgb(c[5]), key
+            assert value("#separator","background-color") == rgb(c[5]), key
+            assert value("#tab-indicator","background-color") == rgb(c[2]), key
+            assert value("#status-action","background-color") == rgb(c[2]), key
+            assert value("#native-follow","background-color") == rgb(c[2]), key
+            assert value("#disabled-native","background-color") == rgb(c[6]), key
+            assert value("#avatar","background-color") == "rgb(0, 0, 0)", key
+            assert value("#verification","fill") == "rgb(29, 155, 240)", key
         override_selectors = {"bg":("html","background-color"),"surface":("#post","background-color"),
           "accent":("#button","background-color"),"text":("#primary","color"),"muted":("#muted","color"),
           "link":("#link","color"),"border":("#post","border-top-color"),"popup":("#popup","background-color"),
@@ -85,3 +111,4 @@ def test():
 
 if __name__ == "__main__":
     test()
+
