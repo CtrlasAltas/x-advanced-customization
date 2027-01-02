@@ -8,6 +8,7 @@ Customize X/Twitter with an original, standalone **Stylus UserCSS**, designed an
 
 ## Install
 
+- [Install from UserStyles.world](https://userstyles.world/style/32360/x-advanced-customization)
 - [Install with Stylus from GitHub](https://raw.githubusercontent.com/CtrlasAltas/x-advanced-customization/main/x-advanced-customization.user.css)
 - [Get Stylus for Firefox](https://addons.mozilla.org/firefox/addon/styl-us/)
 - [Browse GitHub releases](https://github.com/CtrlasAltas/x-advanced-customization/releases)
