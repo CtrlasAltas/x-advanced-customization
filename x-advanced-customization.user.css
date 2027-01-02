@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           X — Advanced Customization
 @namespace      https://github.com/CtrlasAltas/x-advanced-customization
-@version        0.1.1-alpha.4
+@version        0.1.1-alpha.5
 @description    Original customizable appearance for X/Twitter with selectable palettes, independent colors, font and background controls.
 @author         CtrlasAltas
 @homepageURL    https://github.com/CtrlasAltas/x-advanced-customization
@@ -325,6 +325,14 @@
         color: var(--xac-link) !important;
     }
 
+    /* Blue account verification badge: audited in feed, sidebar and profile
+       rows. Keep gold/gray account categories, locks and unrelated SVG art. */
+    #react-root svg[role="img"].r-1cvl2hr.r-3t4u6i.r-f9ja8p,
+    #react-root svg:is([data-testid="icon-verified"],[data-testid="verifiedBadge"]):is(.r-1cvl2hr,[style*="color: rgb(29, 155, 240)"],[style*="color: #1d9bf0" i]) {
+        color: var(--xac-accent) !important;
+        fill: currentColor !important;
+    }
+
     /* Observed panel, search, sticky navigation and settings colors.
        Pair generated background classes with structural classes to avoid avatars. */
     #react-root [data-testid="primaryColumn"] .r-kemksi:is(.r-184en5c,.r-1e5uvyk,.r-1j93nrh),
@@ -500,7 +508,7 @@
         background: color-mix(in srgb, var(--xac-accent) 87%, var(--xac-surface)) !important;
     }
     #react-root :is(nav[role="navigation"]:has([data-testid="ScrollSnap-List"]),div.r-1e5uvyk.r-5zmot:has(nav[role="navigation"].r-ndvcnb.r-rull8r [data-testid="ScrollSnap-List"]))
-      :is(button,[role="button"]):is([aria-label="Previous" i],[aria-label="Next" i],[aria-label="Scroll left" i],[aria-label="Scroll right" i],[data-testid="ScrollSnap-PrevButton" i],[data-testid="ScrollSnap-NextButton" i],[data-testid="ScrollSnap-PrevButton" i] > button,[data-testid="ScrollSnap-NextButton" i] > button,div.r-1537yvj.r-184en5c.r-orgf3d > button,.r-icoktb):not([data-testid="videoPlayer"] *):not(:disabled,[aria-disabled="true"]):active {
+      :is(button,[role="button"]):is([aria-label="Previous" i],[aria-label="Next" i],[aria-label="Scroll left" i],[aria-label="Scroll right" i],[data-testid="ScrollSnap-PrevButton" i],[data-testid="ScrollSnap-NextButton" i],[data-testid="ScrollSnap-PrevButton" i] > button,[data-testid="ScrollSnap-NextButton" i] > button,div.r-1537yvj.r-184en5c.r-orgf3d > button,.r-icoktb):not([data-testid="videoPlayer"] *):not(:disabled):not([aria-disabled="true"]):active {
         background: color-mix(in srgb, var(--xac-accent) 75%, var(--xac-surface)) !important;
     }
     #react-root :is(nav[role="navigation"]:has([data-testid="ScrollSnap-List"]),div.r-1e5uvyk.r-5zmot:has(nav[role="navigation"].r-ndvcnb.r-rull8r [data-testid="ScrollSnap-List"]))

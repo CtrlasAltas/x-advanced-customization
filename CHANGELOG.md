@@ -2,6 +2,12 @@
 
 All notable changes to X — Advanced Customization will be documented here.
 
+## 0.1.1-alpha.5 — candidate (2027-01-02)
+
+- Theme ordinary blue account verification marks using the configured accent in the feed, sidebar and other audited account rows. Preserve gold/gray account categories and unrelated artwork.
+- Correct pressed-state specificity of horizontal scroll arrows discovered by synthetic Firefox tests on Alpha 4.
+- Local configuration tests passed; live verification pending.
+
 ## 0.1.1-alpha.4 — candidate (2027-01-02)
 
 - Correct search pill CSS specificity identified by Alpha 3 synthetic Firefox testing.

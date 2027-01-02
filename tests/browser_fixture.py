@@ -60,12 +60,12 @@ HTML = """<!doctype html><meta charset="utf-8"><title>UserCSS fixture</title>
   <div id="avatar" class="r-kemksi">Avatar background</div>
   <button data-testid="removeBookmark"><div id="bookmark-active" style="color:rgb(29,155,240)"><svg id="bookmark-icon"><path d="M0 0h8v8z"/></svg></div></button>
   <button id="tweet-more" class="r-fdjqy7 r-16dba41" style="color: rgb(29, 155, 240)">Show more</button>
-  <a><svg id="verification" role="img" class="r-1nao33i" style="color: rgb(29, 155, 240)"><path d="M0 0h8v8z"/></svg></a>
+  <svg id="gold-verification" role="img" data-testid="icon-verified" class="r-3t4u6i r-f9ja8p" style="color:rgb(231,175,0)"><path d="M0 0h8v8z"/></svg><svg id="gray-verification" role="img" data-testid="icon-verified" class="r-3t4u6i r-f9ja8p" style="color:rgb(130,154,171)"><path d="M0 0h8v8z"/></svg><svg id="unrelated-brand" role="img" class="r-1cvl2hr" style="color:rgb(29,155,240)"><path d="M0 0h8v8z"/></svg><a><svg id="verification" role="img" class="r-1cvl2hr r-3t4u6i r-f9ja8p" style="color: rgb(29, 155, 240)"><path d="M0 0h8v8z"/></svg></a>
  </article>
  <input id="input" type="text" placeholder="Example" value="Example">
  <button data-testid="tweetButton" id="button"><span>Action</span></button>
  <button data-testid="tweetButtonInline" id="disabled" disabled style="background-color: rgb(100, 100, 100)">Disabled</button>
- </div><aside data-testid="sidebarColumn"><section>Sidebar</section><nav role="navigation"><div data-testid="ScrollSnap-List">Outside feed</div><button id="sidebar-carousel" aria-label="Next" style="background:black">Next</button><button id="sidebar-carousel-other" style="background:black">Other</button></nav><h2 id="sidebar-title" class="r-jwli3a">Heading</h2><div data-testid="UserCell"><button id="native-follow" style="background-color: rgb(239, 243, 244)"><span>Follow</span></button></div><nav aria-label="Footer" id="footer">Footer</nav></aside>
+ </div><aside data-testid="sidebarColumn"><section>Sidebar</section><nav role="navigation"><div data-testid="ScrollSnap-List">Outside feed</div><button id="sidebar-carousel" aria-label="Next" style="background:black">Next</button><button id="sidebar-carousel-other" style="background:black">Other</button></nav><h2 id="sidebar-title" class="r-jwli3a">Heading</h2><svg id="sidebar-verification" role="img" data-testid="icon-verified" class="r-1cvl2hr" style="color:rgb(29,155,240)"><path d="M0 0h8v8z"/></svg><div data-testid="UserCell"><button id="native-follow" style="background-color: rgb(239, 243, 244)"><span>Follow</span></button></div><nav aria-label="Footer" id="footer">Footer</nav></aside>
  <section role="region">
  <div id="settings-header" class="r-1e5uvyk r-1h3ijdo r-5zmot" style="background-color:rgba(0,0,0,.65)">Header</div>
  <div role="tablist"><div class="r-g2wdr4"><div id="settings-indicator" class="r-184en5c r-1p0dtai r-633pao" style="border-right:2px solid rgb(29,155,240)">Setting</div></div></div>
@@ -150,7 +150,11 @@ def test():
             assert value("#native-follow","background-color") == rgb(c[2]), key
             assert value("#disabled-native","background-color") == rgb(c[6]), key
             assert value("#avatar","background-color") == "rgb(0, 0, 0)", key
-            assert value("#verification","fill") == "rgb(29, 155, 240)", key
+            assert value("#verification","fill") == rgb(c[2]), key
+            assert value("#sidebar-verification","fill") == rgb(c[2]), key
+            assert value("#gold-verification","fill") == "rgb(231, 175, 0)", key
+            assert value("#gray-verification","fill") == "rgb(130, 154, 171)", key
+            assert value("#unrelated-brand","fill") == "rgb(29, 155, 240)", key
             assert value("#sticky-glass","background-color") != "rgba(0, 0, 0, 0.65)", key
             assert value("#initial-chat-launcher","background-color") == rgb(c[1]), key
             assert value("#initial-chat-launcher","border-top-color") == rgb(c[5]), key
@@ -391,6 +395,7 @@ def test():
             assert value(selector,prop) == "rgb(18, 52, 86)", (role,selector,prop,value(selector,prop))
             if role == "accent":
                 assert value("#posted-bubble","background-color") == "rgb(18, 52, 86)"
+                assert value("#verification","fill") == "rgb(18, 52, 86)"
             if role == "button-text":
                 assert value("#posted-arrow","fill") == "rgb(18, 52, 86)"
                 assert value("#posted-label","color") == "rgb(18, 52, 86)"
