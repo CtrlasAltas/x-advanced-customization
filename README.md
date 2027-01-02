@@ -6,6 +6,8 @@ Customize X/Twitter with an original, standalone **Stylus UserCSS**, designed an
 
 **Stable v0.1.0** · GPL-3.0-only
 
+Candidate branch 0.1.1-alpha.2: configurable timeline banner and Posted indicator hover fix. The stable link below is unchanged.
+
 ## Install
 
 - [Install with Stylus from GitHub](https://raw.githubusercontent.com/CtrlasAltas/x-advanced-customization/main/x-advanced-customization.user.css)
@@ -21,6 +23,7 @@ Install from one online source only to receive updates. Disable other conflictin
 - **12 presets:** Original, AMOLED, Daylight, Ember, Hazard, Terminal, Jade, Arctic, Magenta, Dusty Rose, Blush Pink, Black Terminal Green.
 - **9 independent color roles:** page, cards, accent, link, border, popup, button text, primary font and secondary font. Choose Custom as a role's source to use its picker.
 - Font family, custom font family, post/input font size and font colors.
+- Candidate: independent timeline banner opacity (0–100%) and backdrop blur (0–40 px).
 - Optional wallpaper with adjustable dimming, blur and card opacity. Supply your own authorized image URL.
 - **18 visibility controls:** 17 left-navigation elements and the right sidebar footer. All default to site behavior.
 - Themed timeline, search, menus, dialogs, polls, media viewer, carousel arrows, Creator Studio, Chat, Calls and floating Chat.

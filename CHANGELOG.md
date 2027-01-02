@@ -2,6 +2,12 @@
 
 All notable changes to X — Advanced Customization will be documented here.
 
+## 0.1.1-alpha.2 — candidate (2027-01-02)
+
+- Add independent timeline banner opacity (0–100%, default 85%) and backdrop blur (0–40 px, default 12 px) controls. Keep unrelated sticky headers, wallpaper settings and other components independent.
+- Theme the new-posts indicator through native hover/pressed class replacement, preserving custom accent, button text and unrelated status buttons.
+- Maintainer confirmed Alpha 1 launcher and timeline fixes in live Firefox/Stylus. Ten local configuration tests passed for Alpha 2; synthetic browser and live candidate review pending.
+
 ## 0.1.1-alpha.1 — candidate (2027-01-02)
 
 - Theme the initial collapsed Chat launcher, including its icon and border, before the drawer is opened.

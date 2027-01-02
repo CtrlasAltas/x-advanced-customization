@@ -12,6 +12,8 @@ HTML = """<!doctype html><meta charset="utf-8"><title>UserCSS fixture</title>
 .r-1nao33i{color:rgb(231,233,234)} .r-1bwzh9t{color:rgb(113,118,123)}
 .r-kemksi{background-color:black} .r-cl2sl0{background-color:rgb(20,20,20)} .r-gu4em3{background-color:rgb(47,51,54)}
 .r-l5o3uw{background-color:rgb(29,155,240)} .r-jwli3a{color:white}
+.native-posted-hover{background-color:rgb(26,140,216);border-color:rgb(26,140,216);color:white}
+.native-posted-hover span,.native-posted-hover svg{color:white}
 .r-1roi411{border:1px solid rgb(51,54,57)} svg{fill:currentColor}
 </style><div id="react-root"><header role="banner"><nav role="navigation">
   <a href="/notifications"><svg id="navigation-icon" class="r-1nao33i"><path d="M0 0h8v8z"/></svg><span class="r-l5o3uw" id="badge">1</span></a>
@@ -37,6 +39,8 @@ HTML = """<!doctype html><meta charset="utf-8"><title>UserCSS fixture</title>
  <button class="r-1ez5h0i r-1peese0"><div id="poll-add" style="color: rgb(29, 155, 240)"><svg id="poll-add-icon" style="color: rgb(29, 155, 240)"><path d="M0 0h8v8z"/></svg></div></button>
  </div><button class="r-184id4b r-1cc1md5"><div id="poll-reply" style="color: rgb(29, 155, 240)">Everyone can reply</div></button>
  <div role="status"><button class="r-l5o3uw" id="status-action"><span>New</span></button></div>
+ <div role="status" class="r-1b8bd59 r-1kw4oii"><button class="r-l5o3uw r-1uusn97 r-sdzlij" id="posted-bubble" style="border:1px solid rgb(29,155,240)"><svg id="posted-arrow" width="12" height="12" class="r-jwli3a"><path d="M0 0h8v8z"/></svg><span id="posted-label" class="r-jwli3a">posted</span></button><button id="disabled-posted" class="native-posted-hover" disabled>Disabled</button></div>
+ <div role="status" class="native-other-status"><button id="unrelated-native-status" class="native-posted-hover">Other status</button></div>
  <button data-testid="tweetButtonInline" id="disabled-native" aria-disabled="true" style="background-color: rgb(239, 243, 244)"><span>Disabled</span></button>
  <article data-testid="tweet" id="post"><button id="subscribe" class="r-15ysp7h r-4wgw6l" style="background-color: rgb(239, 243, 244)"><span>Subscribe</span></button>
   <div data-testid="User-Name"><span id="primary" style="color: rgb(231, 233, 234)">Fixture name</span><a id="timestamp" style="color: rgb(113, 118, 123)"><time>12m</time></a></div>
@@ -138,6 +142,11 @@ def test():
             assert value("#separator","background-color") == rgb(c[5]), key
             assert value("#tab-indicator","background-color") == rgb(c[2]), key
             assert value("#status-action","background-color") == rgb(c[2]), key
+            assert value("#posted-bubble","background-color") == rgb(c[2]), key
+            assert value("#posted-label","color") == value("#button","color"), key
+            assert value("#posted-arrow","fill") == value("#button","color"), key
+            assert value("#disabled-posted","background-color") == "rgb(26, 140, 216)", key
+            assert value("#unrelated-native-status","background-color") == "rgb(26, 140, 216)", key
             assert value("#native-follow","background-color") == rgb(c[2]), key
             assert value("#disabled-native","background-color") == rgb(c[6]), key
             assert value("#avatar","background-color") == "rgb(0, 0, 0)", key
@@ -320,7 +329,38 @@ def test():
             assert value("#carousel-prev","background-color") != "rgb(0, 0, 0)", key
             assert value("#carousel-prev-icon","fill") == value("#button span","color"), key
             assert value("#carousel-prev div","background-color") == "rgba(0, 0, 0, 0)", key
+            # Simulate the native hover class replacement reported on live X.
+            posted = page.locator("#posted-bubble")
+            posted.hover()
+            posted.evaluate("(e)=>e.classList.replace('r-l5o3uw','native-posted-hover')")
+            hover_color = value("#posted-bubble","background-color")
+            assert hover_color != "rgb(26, 140, 216)", key
+            assert hover_color == value("#posted-bubble","border-top-color"), key
+            assert value("#posted-label","color") == value("#button","color"), key
+            assert value("#posted-arrow","fill") == value("#button","color"), key
+            page.mouse.down()
+            assert value("#posted-bubble","background-color") != "rgb(26, 140, 216)", key
+            assert value("#posted-bubble","background-color") != hover_color, key
+            assert value("#posted-bubble","background-color") == value("#posted-bubble","border-top-color"), key
+            page.mouse.up()
             page.mouse.move(899,699)
+        # Header controls are independent of wallpaper and non-timeline headers.
+        for opacity, blur in ((0,0),(25,20),(100,40)):
+            load({"xacPreset":"jade","timeline-opacity":opacity,"timeline-blur":blur})
+            actual = value("#timeline-sticky","background-color")
+            alpha = page.locator("#timeline-sticky").evaluate("""e => {
+                const c=document.createElement('canvas').getContext('2d');
+                c.fillStyle=getComputedStyle(e).backgroundColor; c.fillRect(0,0,1,1);
+                return c.getImageData(0,0,1,1).data[3]/255;
+            }""")
+            assert abs(alpha-opacity/100) < .005, (opacity,actual,alpha)
+            assert value("#timeline-sticky","backdrop-filter") == f"blur({blur}px)"
+            assert "/ 0.85)" in value("#sticky-glass","background-color")
+            assert "/ 0.85)" in value("#settings-header","background-color")
+            assert value("#timeline-tabs","background-color") == "rgba(0, 0, 0, 0)"
+            assert value("#timeline-add","background-color") == "rgba(0, 0, 0, 0)"
+            assert value("#post","background-color") == rgb(palettes["jade"]["colors"][1])
+            assert value("#initial-chat-launcher","backdrop-filter") == "blur(12px)"
         override_selectors = {"bg":("html","background-color"),"surface":("#post","background-color"),
           "accent":("#button","background-color"),"text":("#primary","color"),"muted":("#muted","color"),
           "link":("#link","color"),"border":("#post","border-top-color"),"popup":("#popup","background-color"),
@@ -328,6 +368,11 @@ def test():
         for role,(selector,prop) in override_selectors.items():
             load({"xacPreset":"daylight","mode-"+role:"custom","color-"+role:"#123456"})
             assert value(selector,prop) == "rgb(18, 52, 86)", (role,selector,prop,value(selector,prop))
+            if role == "accent":
+                assert value("#posted-bubble","background-color") == "rgb(18, 52, 86)"
+            if role == "button-text":
+                assert value("#posted-arrow","fill") == "rgb(18, 52, 86)"
+                assert value("#posted-label","color") == "rgb(18, 52, 86)"
             if role == "popup":
                 assert value("#initial-chat-launcher","background-color") == "rgb(18, 52, 86)"
             if role == "text":

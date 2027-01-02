@@ -111,6 +111,17 @@ class ConfigurationTests(unittest.TestCase):
                       "display:none !important;"):
             self.assertIn(value, custom)
 
+    def test_timeline_banner_controls(self):
+        options, _ = read_usercss()
+        self.assertEqual(options["timeline-opacity"][1], [85,0,100,1,"%"])
+        self.assertEqual(options["timeline-blur"][1], [12,0,40,1,"px"])
+        for opacity, blur in ((0,0),(25,20),(85,12),(100,40)):
+            css = expand({"timeline-opacity":opacity,"timeline-blur":blur})
+            self.assertIn(f"--xac-timeline-opacity: {opacity}%;", css)
+            self.assertIn(f"--xac-timeline-blur: {blur}px;", css)
+            self.assertIn("--xac-wallpaper-blur: 0px;", css)
+            self.assertIn("--xac-panel-opacity: 95%;", css)
+
     def test_sidebar_visibility_controls(self):
         names = ("home", "explore", "notifications", "chat", "calls", "grok", "history",
                  "creator", "articles", "premium", "communities", "lists", "profile",

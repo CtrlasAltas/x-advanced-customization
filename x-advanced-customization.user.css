@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           X — Advanced Customization
 @namespace      https://github.com/CtrlasAltas/x-advanced-customization
-@version        0.1.1-alpha.1
+@version        0.1.1-alpha.2
 @description    Original customizable appearance for X/Twitter with selectable palettes, independent colors, font and background controls.
 @author         CtrlasAltas
 @homepageURL    https://github.com/CtrlasAltas/x-advanced-customization
@@ -29,6 +29,8 @@
 @var range wallpaper-overlay "Wallpaper dimming" [55,0,100,1,"%"]
 @var range wallpaper-blur "Wallpaper blur" [0,0,40,1,"px"]
 @var range panel-opacity "Card opacity with wallpaper" [95,0,100,1,"%"]
+@var range timeline-opacity "Timeline banner opacity" [85,0,100,1,"%"]
+@var range timeline-blur "Timeline banner blur" [12,0,40,1,"px"]
 @var select font-mode "Font family" {"site:Site default*":" ","system:System UI":"font-family:system-ui,sans-serif !important;","consolas:Consolas":"font-family:Consolas,monospace !important;","arial:Arial":"font-family:Arial,sans-serif !important;","verdana:Verdana":"font-family:Verdana,sans-serif !important;","custom:Custom":"font-family:var(--xac-user-font) !important;"}
 @var text font-custom "Custom font family" "system-ui, sans-serif"
 @var select font-size-mode "Post / input font size" {"site:Site default*":" ","custom:Use custom size":"font-size:var(--xac-user-font-size) !important;"}
@@ -86,6 +88,8 @@
         --xac-wallpaper-overlay: /*[[wallpaper-overlay]]*/;
         --xac-wallpaper-blur: /*[[wallpaper-blur]]*/;
         --xac-panel-opacity: /*[[panel-opacity]]*/;
+        --xac-timeline-opacity: /*[[timeline-opacity]]*/;
+        --xac-timeline-blur: /*[[timeline-blur]]*/;
         --xac-user-font: /*[[font-custom]]*/;
         --xac-user-font-size: /*[[font-size]]*/;
         /*[[wallpaper-mode]]*/
@@ -355,6 +359,28 @@
       :is(div,span,svg):not([role="img"]) {
         color: var(--xac-button-text) !important;
     }
+    /* The floating new-posts indicator swaps its native blue color class
+       on hover/press. Use its audited status wrapper, not the color class. */
+    #react-root [data-testid="primaryColumn"] [role="status"].r-1b8bd59.r-1kw4oii
+      > button:not(:disabled,[aria-disabled="true"]) {
+        background-color: var(--xac-accent) !important;
+        border-color: var(--xac-accent) !important;
+        color: var(--xac-button-text) !important;
+    }
+    #react-root [data-testid="primaryColumn"] [role="status"].r-1b8bd59.r-1kw4oii
+      > button:not(:disabled,[aria-disabled="true"]):hover {
+        background-color: color-mix(in srgb, var(--xac-accent) 87%, var(--xac-surface)) !important;
+        border-color: color-mix(in srgb, var(--xac-accent) 87%, var(--xac-surface)) !important;
+    }
+    #react-root [data-testid="primaryColumn"] [role="status"].r-1b8bd59.r-1kw4oii
+      > button:not(:disabled,[aria-disabled="true"]):active {
+        background-color: color-mix(in srgb, var(--xac-accent) 75%, var(--xac-surface)) !important;
+        border-color: color-mix(in srgb, var(--xac-accent) 75%, var(--xac-surface)) !important;
+    }
+    #react-root [data-testid="primaryColumn"] [role="status"].r-1b8bd59.r-1kw4oii
+      > button:not(:disabled,[aria-disabled="true"]) :is(div,span,svg):not([role="img"]) {
+        color: var(--xac-button-text) !important;
+    }
     /* Preserve disabled state without leaving a bright white button in dark presets. */
     #react-root :is([data-testid="tweetButton"],[data-testid="tweetButtonInline"]):is(:disabled,[aria-disabled="true"])
       :is(div,span,svg):not([role="img"]) {
@@ -373,14 +399,19 @@
     }
     /* Timeline navigation: expose the existing translucent header behind the
        scrollable tab list, matching the native add-timeline area. Preserve
-       native backdrop-filter, gradient/fade, selection and media carousels. */
+       native gradient/fade, selection and media carousels. Only the audited
+       topic-strip wrapper receives the user-controlled glass settings. */
+    #react-root [data-testid="primaryColumn"] div.r-1e5uvyk.r-5zmot:has(nav[role="navigation"].r-ndvcnb.r-rull8r [data-testid="ScrollSnap-List"][role="tablist"]) {
+        background-color: color-mix(in srgb, var(--xac-surface) var(--xac-timeline-opacity), transparent) !important;
+        backdrop-filter: blur(var(--xac-timeline-blur)) !important;
+    }
     #react-root [data-testid="primaryColumn"] nav[role="navigation"].r-ndvcnb.r-rull8r
       [data-testid="ScrollSnap-List"][role="tablist"]:not(article *) {
         background-color: transparent !important;
     }
     #react-root [data-testid="primaryColumn"] nav[role="navigation"].r-ndvcnb.r-rull8r
       [data-testid="ScrollSnap-List"][role="tablist"]:not(article *) [role="tab"][aria-selected="true"] {
-        background-color: color-mix(in srgb, var(--xac-selected) 65%, transparent) !important;
+        background-color: color-mix(in srgb, var(--xac-selected) min(65%, var(--xac-timeline-opacity)), transparent) !important;
     }
     #react-root [data-testid="primaryColumn"] nav[role="navigation"]
       button.r-icoktb:is([aria-label="Previous"],[aria-label="Next"]) {
