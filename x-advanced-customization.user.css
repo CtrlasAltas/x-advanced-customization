@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           X — Advanced Customization
 @namespace      https://github.com/CtrlasAltas/x-advanced-customization
-@version        0.1.0-alpha.3
+@version        0.1.0-alpha.4
 @description    Original customizable appearance for X/Twitter with selectable palettes, independent colors, font and background controls.
 @author         CtrlasAltas
 @homepageURL    https://github.com/CtrlasAltas/x-advanced-customization
@@ -360,5 +360,35 @@
     #react-root article[data-testid="tweet"] button.r-12sks89.r-ad9o1y span:is(
       [style^="color: rgb(29, 155, 240)"],[style*="; color: rgb(29, 155, 240)"]) {
         color: var(--xac-link) !important;
+    }
+
+    /* 12 — Desktop navigation: only the inner rounded pill should highlight.
+       Keep the outer clickable row and keyboard focus geometry intact. */
+    #react-root header[role="banner"] nav[role="navigation"] > :is(a[role="link"],button[role="button"]).r-1habvwh:is(:hover,[aria-current="page"]) {
+        background-color: transparent !important;
+    }
+    #react-root header[role="banner"] nav[role="navigation"] > :is(a[role="link"],button[role="button"]).r-1habvwh:hover > div.r-xyw6el {
+        background-color: var(--xac-hover) !important;
+        border-radius: 9999px !important;
+    }
+    #react-root header[role="banner"] nav[role="navigation"] > :is(a[role="link"],button[role="button"]).r-1habvwh[aria-current="page"]:not(:hover) > div.r-xyw6el {
+        background-color: var(--xac-selected) !important;
+        border-radius: 9999px !important;
+    }
+
+    /* The More popup uses link rows, not role=menuitem. Use a single opaque
+       theme hover color to cover its native dark row background. */
+    #react-root [data-testid="Dropdown"] .r-18u37iz.r-1awozwy:has(> a[role="link"]):hover,
+    #react-root [data-testid="Dropdown"] a[role="link"]:hover {
+        background-color: color-mix(in srgb, var(--xac-popup) 88%, var(--xac-text)) !important;
+    }
+    #react-root [data-testid="Dropdown"] [role="separator"].r-gu4em3 {
+        background-color: var(--xac-border) !important;
+    }
+
+    /* Additional search shells seen inside popups and hover cards. */
+    #react-root :is([role="dialog"],[data-testid="HoverCard"]) .r-kemksi.r-1roi411.r-1phboty {
+        background-color: var(--xac-panel) !important;
+        border-color: var(--xac-border) !important;
     }
 }
