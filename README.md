@@ -6,7 +6,7 @@ Customize X/Twitter with an original, standalone **Stylus UserCSS**, designed an
 
 **Stable v0.1.0** · GPL-3.0-only
 
-Candidate branch 0.1.1-alpha.8: reworks Cyber Butterfly with medium steel-blue surfaces, luminous cyan, rose highlights and optional glass effects. Alpha 5 passed live review. The stable link below is unchanged.
+Candidate branch 0.1.1-alpha.8: reworks Cyber Butterfly with medium steel-blue surfaces, luminous cyan, rose highlights and opt-in glass effects. Alpha 5 passed live review. The stable link below is unchanged.
 
 ## Install
 
@@ -21,7 +21,7 @@ Install from one online source only to receive updates. Disable other conflictin
 [![Customization settings — illustrative mockup](assets/customization-options.png)](assets/customization-options.png)
 
 - **13 presets (candidate):** Original, AMOLED, Daylight, Ember, Hazard, Terminal, Jade, Arctic, Cyber Butterfly, Magenta, Dusty Rose, Blush Pink, Black Terminal Green.
-- **Glass effects (candidate):** Cyber Butterfly uses ambient gradients, reflective glass-like highlights and a restrained glow. Set Glass effects to Off for flat colors; the other twelve presets remain flat.
+- **Glass effects (candidate):** Opt in to ambient gradients, reflective glass-like highlights and a restrained glow with Glass effects (experimental) → On. Designed for Cyber Butterfly; Off is the safe default for every preset.
 - **9 independent color roles:** page, cards, accent, link, border, popup, button text, primary font and secondary font. Choose Custom as a role's source to use its picker.
 - Font family, custom font family, post/input font size and font colors.
 - Candidate: shared timeline banner and sidebar search opacity (0–100%) and backdrop blur (0–40 px).

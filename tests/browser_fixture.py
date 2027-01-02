@@ -120,7 +120,7 @@ def test():
         def value(selector, prop):
             return page.locator(selector).evaluate("(e,p)=>getComputedStyle(e).getPropertyValue(p).trim()", prop)
         for key,palette in palettes.items():
-            load({"xacPreset":key})
+            load({"xacPreset":key,"glass-mode":"on" if palette.get("glass") else "off"})
             c = palette["colors"]
             assert value("html","background-color") == rgb(c[0]), key
             # Gradients / glow only for Cyber Butterfly. The layer must
@@ -543,7 +543,7 @@ def test():
             assert "rgb(255, 0, 0)" in value("#button","box-shadow"), params
             assert value("html","background-image")=="none", params
             assert value("#compose","background-image")=="none",params
-        load({"xacPreset":"cyber-butterfly","timeline-opacity":40,"timeline-blur":18})
+        load({"xacPreset":"cyber-butterfly","glass-mode":"on","timeline-opacity":40,"timeline-blur":18})
         assert value("#timeline-sticky","backdrop-filter")=="blur(18px)"
         assert "gradient(" in value("#timeline-sticky","background-image")
 

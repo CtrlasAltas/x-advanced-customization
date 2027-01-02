@@ -5,7 +5,7 @@ All notable changes to X — Advanced Customization will be documented here.
 ## 0.1.1-alpha.8 — candidate (2027-01-02)
 
 - Rework Cyber Butterfly after live aesthetic feedback. Medium steel-blue and cyan surfaces, pale cyan primary actions, rose links and selected items.
-- Add optional optical finish: ambient canvas gradients, gentle metallic reflections across feed and sidebar, luminous action buttons, tinted translucent chrome using existing opacity/blur controls. Glass effects can be turned off in Stylus. Other presets retain native and existing themed values through an isolated cascade layer.
+- Add optional optical finish: ambient canvas gradients, gentle metallic reflections across feed and sidebar, luminous action buttons, tinted translucent chrome using existing opacity/blur controls. Glass effects are Off by default and explicitly enabled in Stylus. The selector switch never matches when disabled, preserving all native and existing themed values.
 - Add tests for preset isolation, Off behavior, disabled controls and gradient contrast. Refresh the illustrative palette chart. No image, script, animation, or extension dependency.
 
 ## 0.1.1-alpha.7 — candidate (2027-01-02)

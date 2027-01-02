@@ -116,14 +116,14 @@ class ConfigurationTests(unittest.TestCase):
 
     def test_optional_glass(self):
         options, _ = read_usercss()
-        self.assertEqual(options["glass-mode"][2], "preset")
+        self.assertEqual(options["glass-mode"][2], "off")
         for key in options["xacPreset"][1]:
             css = expand({"xacPreset":key})
-            self.assertEqual("--xac-glass-canvas:radial-gradient" in css,key=="cyber-butterfly")
-        off=expand({"xacPreset":"cyber-butterfly","glass-mode":"off"})
-        self.assertIn("--xac-glass-canvas:initial;",off)
-        self.assertIn("--xac-glass-button-shadow:initial;",off)
-        self.assertIn("@layer xac-glass",off)
+            self.assertIn(":root:not(:root) {\n            --xac-glass-canvas:",css)
+            self.assertNotIn(":root {\n            --xac-glass-canvas:",css)
+        on=expand({"xacPreset":"cyber-butterfly","glass-mode":"on"})
+        self.assertIn(":root {\n            --xac-glass-canvas:radial-gradient",on)
+        self.assertIn("@layer xac-glass",on)
 
     def test_timeline_banner_controls(self):
         options, _ = read_usercss()
