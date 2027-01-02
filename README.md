@@ -2,7 +2,7 @@
 
 An original, configurable **X/Twitter userstyle** for the **Stylus** browser extension, designed for Firefox. The project will combine appearance presets with independent customization controls.
 
-**Status:** Alpha 8 candidate — standalone UserCSS; live-site verification pending. No stable release.  
+**Status:** Alpha 9 candidate — standalone UserCSS; live-site verification pending. No stable release.  
 **License:** GPL-3.0-only
 
 ## Initial candidate features
@@ -32,7 +32,7 @@ The alpha is intentionally isolated on its candidate branch. Use the [testing gu
 
 ## Compatibility
 
-Install only the UserCSS through Stylus. No companion add-on, userscript, or separate installation is required or supported. X's Chat and Calls currently reset their design tokens inside shadow-root components; those internal surfaces may keep their native appearance. Other light-DOM elements remain the target of ongoing CSS-only coverage work. Alpha 8 is not a claim of full live-X coverage.
+Install only the UserCSS through Stylus. No companion add-on, userscript, or separate installation is required or supported. X's Chat and Calls currently reset their design tokens inside shadow-root components; those internal surfaces may keep their native appearance. Other light-DOM elements remain the target of ongoing CSS-only coverage work. Alpha 9 is not a claim of full live-X coverage.
 
 ## Feedback
 

@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           X — Advanced Customization
 @namespace      https://github.com/CtrlasAltas/x-advanced-customization
-@version        0.1.0-alpha.8
+@version        0.1.0-alpha.9
 @description    Original customizable appearance for X/Twitter with selectable palettes, independent colors, font and background controls.
 @author         CtrlasAltas
 @homepageURL    https://github.com/CtrlasAltas/x-advanced-customization
@@ -470,18 +470,20 @@
 
     /* 14 — Search: identify the actual input row, not focus-dependent shell
        classes or a particular popup route. The ring belongs to its outer pill. */
-    #react-root div:has(> div.r-42olwf.r-rs99b7 input.r-30o5oe) {
+    #react-root div:has(> div.r-42olwf input.r-30o5oe.r-1c4vpko.r-1dz5y72),
+    #react-root div.r-sdzlij.r-1777fci:has(input.r-30o5oe.r-1c4vpko.r-1dz5y72):not(.r-42olwf) {
         background-color: var(--xac-panel) !important;
         border-color: var(--xac-border) !important;
         border-radius: 9999px !important;
     }
-    #react-root div:has(> div.r-42olwf.r-rs99b7 input.r-30o5oe):focus-within {
+    #react-root div:has(> div.r-42olwf input.r-30o5oe.r-1c4vpko.r-1dz5y72):focus-within,
+    #react-root div.r-sdzlij.r-1777fci:has(input.r-30o5oe.r-1c4vpko.r-1dz5y72):not(.r-42olwf):focus-within {
         border-color: var(--xac-accent) !important;
         box-shadow: 0 0 0 1px var(--xac-accent) !important;
         outline: none !important;
     }
-    #react-root div.r-42olwf.r-rs99b7:has(input.r-30o5oe),
-    #react-root div.r-42olwf.r-rs99b7:has(input.r-30o5oe) :is(.r-1dqbpge,.css-146c3p1.r-16dba41,input.r-30o5oe) {
+    #react-root div.r-42olwf:has(input.r-30o5oe.r-1c4vpko.r-1dz5y72),
+    #react-root div.r-42olwf:has(input.r-30o5oe.r-1c4vpko.r-1dz5y72) :is(.r-1dqbpge,.css-146c3p1.r-16dba41,input.r-30o5oe) {
         background-color: transparent !important;
         border-color: transparent !important;
         box-shadow: none !important;
@@ -600,5 +602,124 @@
     #react-root [data-testid="GrokDrawer"] div.bg-primary:has([role="textbox"])
       button:not(.text-primary,.text-secondary,.css-g5y9jx):not(:disabled):not([aria-disabled="true"]):has(> span > svg[role="img"]) > span > svg[role="img"] {
         color: var(--xac-button-text) !important;
+    }
+
+    /* 16 — Alpha 9: poll composer, feedback, and embedded light-DOM screens.
+       January 2 audit. Target only the observed components; preserve prices,
+       destructive actions, media, like/repost states and verification colors. */
+    #react-root main div.r-rs99b7.r-z2wwpe:has(> select.r-30o5oe.r-ttdzmv) {
+        background-color: var(--xac-panel) !important;
+        border-color: var(--xac-border) !important;
+        color: var(--xac-text) !important;
+    }
+    #react-root main div.r-rs99b7.r-z2wwpe:has(> select.r-30o5oe.r-ttdzmv):focus-within {
+        border-color: var(--xac-accent) !important;
+        box-shadow: 0 0 0 1px var(--xac-accent) !important;
+    }
+    #react-root main div.r-rs99b7.r-z2wwpe > select.r-30o5oe.r-ttdzmv {
+        color: var(--xac-text) !important;
+        background-color: transparent !important;
+        color-scheme: var(--xac-scheme) !important;
+    }
+    #react-root main div.r-rs99b7.r-z2wwpe > select.r-30o5oe.r-ttdzmv:focus {
+        outline: none !important;
+    }
+    #react-root main div.r-rs99b7.r-z2wwpe > select.r-30o5oe.r-ttdzmv :is(option,optgroup) {
+        color: var(--xac-text) !important;
+        background-color: var(--xac-popup) !important;
+    }
+    #react-root main div.r-rs99b7.r-z2wwpe > select.r-30o5oe.r-ttdzmv option:checked {
+        color: var(--xac-selected-text) !important;
+        background-color: var(--xac-selected) !important;
+    }
+    #react-root main div.r-rs99b7.r-z2wwpe > select.r-30o5oe.r-ttdzmv :is(option,optgroup):disabled {
+        color: var(--xac-muted) !important;
+    }
+    #react-root main .r-ttdzmv.r-1867qdf > div.r-ly4kne.r-slzeqm > div.r-kemksi {
+        background-color: var(--xac-panel) !important;
+        border-color: var(--xac-border) !important;
+    }
+    #react-root main [data-testid="primaryColumn"] button.r-1loqt21.r-1xfd6ze.r-sga3zk.r-eg6o18:not(:has(img,video)) {
+        background-color: var(--xac-selected) !important;
+        border-color: var(--xac-border) !important;
+    }
+    #react-root main [data-testid="primaryColumn"]
+      button:is(.r-1ez5h0i.r-1peese0,.r-184id4b.r-1cc1md5) :is(div,span,svg):is(
+      [style^="color: rgb(29, 155, 240)"],[style*="; color: rgb(29, 155, 240)"]):not([role="img"]),
+    #react-root main article[data-testid="tweet"] button.r-fdjqy7.r-16dba41:is(
+      [style^="color: rgb(29, 155, 240)"],[style*="; color: rgb(29, 155, 240)"]) {
+        color: var(--xac-link) !important;
+    }
+    #react-root article[data-testid="tweet"] [data-testid="removeBookmark"] :is(div,span,svg) {
+        color: var(--xac-accent) !important;
+    }
+    #react-root article[data-testid="tweet"] [data-testid="removeBookmark"]:hover .r-ipm5af.r-sdzlij {
+        background-color: color-mix(in srgb, var(--xac-accent) 15%, transparent) !important;
+    }
+    #react-root [role="alert"][data-testid="toast"].r-l5o3uw {
+        background-color: var(--xac-accent) !important;
+        border-color: var(--xac-accent) !important;
+        color: var(--xac-button-text) !important;
+    }
+    #react-root [role="alert"][data-testid="toast"].r-l5o3uw :is(div,span,button,a) {
+        color: var(--xac-button-text) !important;
+    }
+    #react-root [role="tooltip"] {
+        background-color: var(--xac-popup) !important;
+        color: var(--xac-text) !important;
+        border-color: var(--xac-border) !important;
+    }
+
+    /* Creator Studio: nested app layout wrappers are not all at one depth.
+       Only the embedded app and its non-interactive layout containers qualify. */
+    #react-root main [data-testid="primaryColumn"].r-th6na > div.css-g5y9jx > div:not(.css-g5y9jx)
+      div:not(.css-g5y9jx):has(button):not(:is(button *,[role="button"] *,a *,[role="link"] *,[data-testid="videoPlayer"],[data-testid="videoPlayer"] *,[data-testid="tweetPhoto"],[data-testid="tweetPhoto"] *,article[data-testid="tweet"],article[data-testid="tweet"] *)) {
+        background-color: var(--xac-panel) !important;
+        color: var(--xac-text) !important;
+        border-color: var(--xac-border) !important;
+    }
+    #react-root main [data-testid="primaryColumn"].r-th6na > div.css-g5y9jx > div:not(.css-g5y9jx)
+      p:not(:is(button *,a *,[role="button"] *,[role="link"] *,[data-testid="videoPlayer"] *,[data-testid="tweetPhoto"] *,article[data-testid="tweet"] *)) {
+        color: var(--xac-text) !important;
+    }
+
+    /* Subscription modal: structural signature avoids unrelated dialogs.
+       Tune surfaces and CTA contrast without changing subscription content. */
+    #react-root div[role="dialog"]:not(.css-g5y9jx):has([role="radio"]):has(ul[role="list"] > li button)
+      div:has(button[aria-label="Close"]):has([role="radio"]):not(:has(ul[role="list"] > li button)) {
+        background-color: var(--xac-bg) !important;
+        border-color: var(--xac-border) !important;
+    }
+    #react-root div[role="dialog"]:not(.css-g5y9jx):has([role="radio"]):has(ul[role="list"] > li button) .text-primary {
+        color: var(--xac-text) !important;
+    }
+    #react-root div[role="dialog"]:not(.css-g5y9jx):has([role="radio"]):has(ul[role="list"] > li button) .text-secondary {
+        color: var(--xac-muted) !important;
+    }
+    #react-root div[role="dialog"]:not(.css-g5y9jx):has([role="radio"]):has(ul[role="list"] > li button)
+      div:has(> [role="radio"] + [role="radio"]) > span.bg-primary {
+        background-color: var(--xac-selected) !important;
+    }
+    #react-root div[role="dialog"]:not(.css-g5y9jx):has([role="radio"]):has(ul[role="list"] > li button)
+      [role="radio"][aria-checked="true"] {
+        color: var(--xac-selected-text) !important;
+    }
+    #react-root div[role="dialog"]:not(.css-g5y9jx):has([role="radio"]):has(ul[role="list"] > li button)
+      ul[role="list"] > li > div > div > button.text-primary:not(:disabled):not([aria-disabled="true"]) {
+        background-color: var(--xac-selected) !important;
+        background-image: none !important;
+        color: var(--xac-selected-text) !important;
+        border-color: var(--xac-border) !important;
+    }
+    #react-root div[role="dialog"]:not(.css-g5y9jx):has([role="radio"]):has(ul[role="list"] > li button)
+      ul[role="list"] > li > div > div > button:not(.text-primary):not(:disabled):not([aria-disabled="true"]) {
+        background-color: var(--xac-accent) !important;
+        background-image: none !important;
+        color: var(--xac-button-text) !important;
+        border-color: var(--xac-accent) !important;
+    }
+    #react-root div[role="dialog"]:not(.css-g5y9jx):has([role="radio"]):has(ul[role="list"] > li button)
+      ul[role="list"] > li > div > div > button:not(:disabled):not([aria-disabled="true"]) > span {
+        color: inherit !important;
     }
 }

@@ -2,6 +2,14 @@
 
 All notable changes to X — Advanced Customization will be documented here.
 
+## 0.1.0-alpha.9 — candidate (2027-01-02)
+
+- Address audited light-DOM poll length controls, remove-poll panel, composer action colors, bookmark state, confirmation toast, and post expansion action.
+- Extend Creator Studio layout coverage beyond a fixed nesting depth; target the subscription modal header, billing selector and plan CTAs.
+- Improve resilience to native search focus class changes; retain the rounded sidebar hover treatment.
+- Expand synthetic browser fixtures for all twelve palettes, media and semantic-color preservation.
+- Native Firefox dropdown rendering, focused live search, subscription badge/other uncovered details and locally reset Chat/Calls shadow DOM remain subject to live-site verification. Standalone Stylus only; no companion extension or stable publication.
+
 ## 0.1.0-alpha.8 — candidate (2027-01-02)
 
 - Enforce standalone Stylus-only installation; remove the experimental companion extension and its tests from this branch (preserved in Alpha 7 history).

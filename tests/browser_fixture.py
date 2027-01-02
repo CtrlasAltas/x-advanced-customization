@@ -27,6 +27,12 @@ HTML = """<!doctype html><meta charset="utf-8"><title>UserCSS fixture</title>
  <nav role="navigation"><button class="r-icoktb" aria-label="Previous" id="scroll-prev" style="background-color:rgba(15,20,25,.75)"><svg id="prev-icon" style="color:white"><path d="M0 0h8v8z"/></svg></button><button class="r-icoktb" aria-label="Next" disabled><svg id="next-icon" style="color:white"><path d="M0 0h8v8z"/></svg></button></nav>
  <form role="search"><div id="search-shell" class="r-kemksi r-1roi411"><svg id="search-icon" class="r-1bwzh9t"><path d="M0 0h8v8z"/></svg><input id="focused-search" role="combobox" data-testid="SearchBox_Search_Input"></div></form>
  <div id="separator" class="r-gu4em3 r-109y4c4"></div>
+ <div class="r-ttdzmv r-1867qdf"><div><div id="poll-select-shell" class="r-rs99b7 r-z2wwpe r-kemksi r-1roi411"><select id="poll-select" class="r-30o5oe r-ttdzmv" style="color:rgb(231,233,234);background:transparent"><option id="poll-selected" selected>1</option><option id="poll-option">2</option><option id="poll-disabled" disabled>3</option></select></div></div>
+ <div class="r-ly4kne r-slzeqm"><div id="poll-remove" class="r-kemksi"><button id="poll-destructive" style="color:rgb(244,33,46)">Remove poll</button></div></div>
+ <button id="poll-image" class="r-1loqt21 r-1xfd6ze r-sga3zk r-eg6o18" style="background:rgb(32,35,39)">Add image</button>
+ <button id="poll-existing-image" class="r-1loqt21 r-1xfd6ze r-sga3zk r-eg6o18" style="background:black"><img alt="Existing picture"></button>
+ <button class="r-1ez5h0i r-1peese0"><div id="poll-add" style="color: rgb(29, 155, 240)"><svg id="poll-add-icon" style="color: rgb(29, 155, 240)"><path d="M0 0h8v8z"/></svg></div></button>
+ </div><button class="r-184id4b r-1cc1md5"><div id="poll-reply" style="color: rgb(29, 155, 240)">Everyone can reply</div></button>
  <div role="status"><button class="r-l5o3uw" id="status-action"><span>New</span></button></div>
  <button data-testid="tweetButtonInline" id="disabled-native" aria-disabled="true" style="background-color: rgb(239, 243, 244)"><span>Disabled</span></button>
  <article data-testid="tweet" id="post"><button id="subscribe" class="r-15ysp7h r-4wgw6l" style="background-color: rgb(239, 243, 244)"><span>Subscribe</span></button>
@@ -39,6 +45,8 @@ HTML = """<!doctype html><meta charset="utf-8"><title>UserCSS fixture</title>
   <div data-testid="videoPlayer"><button aria-label="Previous" style="background-color:rgba(15,20,25,.75)"><svg id="video-icon" style="color:white"><path d="M0 0h8v8z"/></svg></button></div>
   <div role="link"><div id="notes-header" class="r-1kqtdi0 r-1mmae3n r-3o4zer r-eg6o18 r-g2wdr4" style="background:rgb(22,24,28)">Readers proposed context</div></div>
   <div id="avatar" class="r-kemksi">Avatar background</div>
+  <button data-testid="removeBookmark"><div id="bookmark-active" style="color:rgb(29,155,240)"><svg id="bookmark-icon"><path d="M0 0h8v8z"/></svg></div></button>
+  <button id="tweet-more" class="r-fdjqy7 r-16dba41" style="color: rgb(29, 155, 240)">Show more</button>
   <a><svg id="verification" role="img" class="r-1nao33i" style="color: rgb(29, 155, 240)"><path d="M0 0h8v8z"/></svg></a>
  </article>
  <input id="input" type="text" placeholder="Example" value="Example">
@@ -51,7 +59,7 @@ HTML = """<!doctype html><meta charset="utf-8"><title>UserCSS fixture</title>
  <div class="r-1rnoaur r-1p0dtai"><div id="drafts" class="r-16y2uox r-kemksi">Drafts</div></div>
  <div id="article-start" class="r-kemksi r-jzhu7e r-1xk7izq"><a id="write" role="link" href="/compose/articles" class="r-1j93nrh r-k200y" style="background-color: rgb(29, 155, 240)"><span>Write</span></a></div>
  </section>
- <div data-testid="primaryColumn" class="r-th6na"><div class="css-g5y9jx"><div class="app"><div id="creator" style="background:black"><div id="creator-inner" style="background:black"><div id="creator-deep" style="background:black"><h2 id="creator-heading" style="--x-fg-primary:white;color:var(--x-fg-primary)">Creator</h2></div></div></div></div></div></div>
+ <div data-testid="primaryColumn" class="r-th6na"><div class="css-g5y9jx"><div class="app"><div id="creator" style="background:black"><div id="creator-inner" style="background:black"><div id="creator-deep" style="background:black"><div><div id="creator-deeper" style="background:black"><h2 id="creator-heading" style="--x-fg-primary:white;color:var(--x-fg-primary)">Creator</h2><p id="creator-title" style="color:white">Programs</p><button><div id="creator-badge" style="background:rgb(38,38,38)">Status</div></button><div data-testid="videoPlayer"><div id="creator-video" style="background:black"><button>Play</button></div></div></div></div></div></div></div></div></div></div>
  </main><div role="dialog" id="popup">Example popup
  <div id="resilient-search" class="r-1777fci r-1phboty r-rs99b7 r-sdzlij r-1roi411 r-kemksi" style="border:1px solid rgb(29,155,240);background:black"><div class="r-1phboty r-42olwf r-rs99b7" style="background:black"><div><div class="r-1dqbpge" style="background:black;outline:1px solid blue"><div class="css-146c3p1 r-16dba41" style="background:black;box-shadow:0 0 0 2px blue"><input id="modal-search-input" class="r-30o5oe r-1c4vpko r-1dz5y72" style="background:black" placeholder="Search GIFs"></div></div></div></div></div>
  <div id="modal-inner" class="r-cl2sl0 r-1867qdf">Inner</div><div data-testid="tweetPhoto"><div id="modal-media" class="r-cl2sl0 r-1867qdf">Media</div></div>
@@ -62,6 +70,10 @@ HTML = """<!doctype html><meta charset="utf-8"><title>UserCSS fixture</title>
  </div>
  <div data-testid="HoverCard"><button id="account-row" data-testid="UserCell" role="button" style="background:rgb(22,24,28)">Account</button><div id="account-divider" class="r-gu4em3" role="separator"></div><a id="account-menu" role="menuitem" href="/settings" style="background:rgb(22,24,28)">Manage</a></div>
  <div data-testid="GrokDrawer"><div><div><div id="grok-composer" class="bg-primary" style="background:black"><div id="grok-input" role="textbox" class="text-primary" contenteditable="true" style="--x-fg-primary:white;color:var(--x-fg-primary)">Ask</div><div><button id="grok-muted" class="text-secondary" style="color:#999;background:transparent">Mode</button><button id="grok-voice" class="voice-action" style="background:white;color:black"><span><svg id="grok-voice-icon" role="img" style="color:black"><path d="M0 0h8v8z"/></svg></span></button></div></div></div></div></div>
+ <div data-testid="toast" role="alert" class="r-l5o3uw" id="bookmark-toast"><div id="toast-text" style="color:white">Bookmark added</div><button id="toast-action" style="color:white">Add to folder</button></div>
+ <div data-testid="toast" role="alert" id="error-toast" style="background:rgb(244,33,46)">An error occurred</div>
+ <div role="tooltip" id="bookmark-tooltip" style="background:rgb(77,77,77);color:white">Remove from bookmarks</div>
+ <div role="dialog" id="premium-dialog"><div id="premium-header" style="background:rgb(20,20,20)"><button aria-label="Close">Close</button><span class="text-primary" id="premium-title" style="color:white">Subscription</span><div><span class="bg-primary" id="premium-thumb" style="background:rgba(255,255,255,.1)"></span><span role="radio" aria-checked="true" class="text-secondary" id="premium-active" style="color:white">Monthly</span><span role="radio" aria-checked="false" class="text-secondary" id="premium-inactive" style="color:#999">Annual</span></div></div><ul role="list"><li><div><div><button id="premium-secondary" class="text-primary" style="background:rgb(38,38,38);color:white"><span>Choose</span></button></div></div></li><li><div><div><button id="premium-featured" style="background:linear-gradient(white,#ddd);color:black"><span id="premium-featured-text">Choose featured</span></button></div></div><button id="premium-info" style="background:transparent">Info</button></li></ul></div>
  <div id="shadow-host"></div><div id="foreign-host"></div>
  <div data-testid="Dropdown"><div class="r-18u37iz r-1awozwy"><a id="menu-link" role="link" href="/settings">Settings</a></div><div id="menu-separator" role="separator" class="r-gu4em3"></div></div>
 </div>"""
@@ -129,6 +141,41 @@ def test():
             assert value("#creator-inner","background-color") == rgb(c[1]), key
             assert value("#creator-deep","background-color") == rgb(c[1]), key
             assert value("#creator-heading","color") == rgb(c[3]), key
+            assert value("#creator-deeper","background-color") == rgb(c[1]), key
+            assert value("#creator-title","color") == rgb(c[3]), key
+            assert value("#creator-badge","background-color") == "rgb(38, 38, 38)", key
+            assert value("#creator-video","background-color") == "rgb(0, 0, 0)", key
+            assert value("#poll-select-shell","background-color") == rgb(c[1]), key
+            assert value("#poll-select","color") == rgb(c[3]), key
+            assert value("#poll-option","color") == rgb(c[3]), key
+            assert value("#poll-option","background-color") == rgb(c[1]), key
+            assert value("#poll-selected","background-color") == rgb(c[6]), key
+            assert value("#poll-disabled","color") == rgb(c[4]), key
+            page.locator("#poll-select").focus()
+            assert value("#poll-select-shell","border-top-color") == rgb(c[2]), key
+            assert value("#poll-remove","background-color") == rgb(c[1]), key
+            assert value("#poll-destructive","color") == "rgb(244, 33, 46)", key
+            assert value("#poll-image","background-color") == rgb(c[6]), key
+            assert value("#poll-existing-image","background-color") == "rgb(0, 0, 0)", key
+            assert value("#poll-add-icon","fill") == rgb(c[2]), key
+            assert value("#poll-reply","color") == rgb(c[2]), key
+            assert value("#bookmark-icon","fill") == rgb(c[2]), key
+            assert value("#tweet-more","color") == rgb(c[2]), key
+            assert value("#bookmark-toast","background-color") == rgb(c[2]), key
+            assert value("#toast-text","color") == value("#button","color"), key
+            assert value("#toast-action","color") == value("#button","color"), key
+            assert value("#error-toast","background-color") == "rgb(244, 33, 46)", key
+            assert value("#bookmark-tooltip","background-color") == rgb(c[1]), key
+            assert value("#premium-header","background-color") == rgb(c[0]), key
+            assert value("#premium-title","color") == rgb(c[3]), key
+            assert value("#premium-thumb","background-color") == rgb(c[6]), key
+            assert value("#premium-active","color") == rgb(c[7]), key
+            assert value("#premium-inactive","color") == rgb(c[4]), key
+            assert value("#premium-secondary","background-color") == rgb(c[6]), key
+            assert value("#premium-featured","background-color") == rgb(c[2]), key
+            assert value("#premium-featured","background-image") == "none", key
+            assert value("#premium-featured-text","color") == value("#button","color"), key
+            assert value("#premium-info","background-color") == "rgba(0, 0, 0, 0)", key
             assert value("#notes-header","background-color") == rgb(c[6]), key
             assert value("#notes-header","color") == rgb(c[7]), key
             page.locator("#notes-header").evaluate("(e)=>e.classList.remove('r-g2wdr4')")
@@ -151,6 +198,10 @@ def test():
             assert value("#modal-search-input","background-color") == "rgba(0, 0, 0, 0)", key
             assert value("#resilient-search .r-1dqbpge","outline-style") == "none", key
             assert value("#resilient-search .css-146c3p1","box-shadow") == "none", key
+            page.locator("#resilient-search > div").evaluate("(e)=>e.classList.remove('r-rs99b7')")
+            assert value("#resilient-search","background-color") == rgb(c[1]), key
+            assert value("#resilient-search","border-top-color") == rgb(c[2]), key
+            assert value("#resilient-search .r-1dqbpge","outline-style") == "none", key
             assert value("#account-row","background-color") == rgb(c[1]), key
             page.locator("#account-row").hover()
             assert value("#account-row","background-color") != "rgb(22, 24, 28)", key
