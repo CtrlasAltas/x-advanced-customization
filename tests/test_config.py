@@ -125,7 +125,8 @@ class ConfigurationTests(unittest.TestCase):
     def test_sidebar_visibility_controls(self):
         names = ("home", "explore", "notifications", "chat", "calls", "grok", "history",
                  "creator", "articles", "premium", "communities", "lists", "profile",
-                 "more", "post", "logo", "account", "footer")
+                 "more", "post", "logo", "account", "footer", "right-all", "right-search",
+                 "right-promotions", "right-news", "right-trends", "right-live", "right-people")
         options, body = read_usercss()
         self.assertEqual(set(names), {name.removeprefix("visibility-")
                                      for name in options if name.startswith("visibility-")})
@@ -134,7 +135,7 @@ class ConfigurationTests(unittest.TestCase):
             self.assertEqual(options[key][2], "show")
             self.assertEqual(body.count("/*[["+key+"]]*/"), 1)
             self.assertEqual(expand({key: "hide"}).count("display:none !important;"), 1)
-        self.assertEqual(expand({"visibility-"+n:"hide" for n in names}).count("display:none !important;"), 18)
+        self.assertEqual(expand({"visibility-"+n:"hide" for n in names}).count("display:none !important;"), 25)
 
     def test_font_color_controls_keep_saved_keys(self):
         options, _ = read_usercss()

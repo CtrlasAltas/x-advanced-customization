@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           X — Advanced Customization
 @namespace      https://github.com/CtrlasAltas/x-advanced-customization
-@version        0.1.1-alpha.2
+@version        0.1.1-alpha.3
 @description    Original customizable appearance for X/Twitter with selectable palettes, independent colors, font and background controls.
 @author         CtrlasAltas
 @homepageURL    https://github.com/CtrlasAltas/x-advanced-customization
@@ -48,7 +48,7 @@
 @var select visibility-history "Left sidebar: History / Bookmarks" {"show:Site default*":" ","hide:Hide":"display:none !important;"}
 @var select visibility-creator "Left sidebar: Creator Studio" {"show:Site default*":" ","hide:Hide":"display:none !important;"}
 @var select visibility-articles "Left sidebar: Articles" {"show:Site default*":" ","hide:Hide":"display:none !important;"}
-@var select visibility-premium "Left sidebar: Premium link / upsell" {"show:Site default*":" ","hide:Hide":"display:none !important;"}
+@var select visibility-premium "Left sidebar: Premium link" {"show:Site default*":" ","hide:Hide":"display:none !important;"}
 @var select visibility-communities "Left sidebar: Communities" {"show:Site default*":" ","hide:Hide":"display:none !important;"}
 @var select visibility-lists "Left sidebar: Lists" {"show:Site default*":" ","hide:Hide":"display:none !important;"}
 @var select visibility-profile "Left sidebar: Profile" {"show:Site default*":" ","hide:Hide":"display:none !important;"}
@@ -56,6 +56,13 @@
 @var select visibility-post "Left sidebar: Post button" {"show:Site default*":" ","hide:Hide":"display:none !important;"}
 @var select visibility-logo "Left sidebar: X logo" {"show:Site default*":" ","hide:Hide":"display:none !important;"}
 @var select visibility-account "Left sidebar: Account switcher" {"show:Site default*":" ","hide:Hide":"display:none !important;"}
+@var select visibility-right-all "Entire right sidebar" {"show:Site default*":" ","hide:Hide":"display:none !important;"}
+@var select visibility-right-search "Right sidebar: Search" {"show:Site default*":" ","hide:Hide":"display:none !important;"}
+@var select visibility-right-promotions "Right sidebar: Grok / Premium promotions" {"show:Site default*":" ","hide:Hide":"display:none !important;"}
+@var select visibility-right-news "Right sidebar: Today’s News" {"show:Site default*":" ","hide:Hide":"display:none !important;"}
+@var select visibility-right-trends "Right sidebar: What’s happening / Trends" {"show:Site default*":" ","hide:Hide":"display:none !important;"}
+@var select visibility-right-live "Right sidebar: Live on X / Spaces" {"show:Site default*":" ","hide:Hide":"display:none !important;"}
+@var select visibility-right-people "Right sidebar: People / Who to follow" {"show:Site default*":" ","hide:Hide":"display:none !important;"}
 @var select visibility-footer "Right sidebar footer" {"show:Site default*":" ","hide:Hide":"display:none !important;"}
 ==/UserStyle== */
 
@@ -253,8 +260,7 @@
     header[role="banner"] nav :is(a,button,[role="link"],[role="button"]):is([data-testid="AppTabBar_Bookmarks_Link"],[data-testid="SideNav_Bookmarks_Link"],[data-testid="AppTabBar_History_Link"],[data-testid="SideNav_History_Link"],[href="/i/history"],[href="/history"],[href="/i/bookmarks"],[href="/bookmarks"],[aria-label="History" i],[aria-label="Bookmarks" i]) { /*[[visibility-history]]*/ }
     header[role="banner"] nav :is(a,button,[role="link"],[role="button"]):is([data-testid="AppTabBar_CreatorStudio_Link"],[data-testid="SideNav_CreatorStudio_Link"],[href="/i/jf/creators/studio"],[href^="/i/jf/creators/studio?"],[href="/i/creators/studio"],[aria-label="Creator Studio" i]) { /*[[visibility-creator]]*/ }
     header[role="banner"] nav :is(a,button,[role="link"],[role="button"]):is([data-testid="AppTabBar_Articles_Link"],[data-testid="SideNav_Articles_Link"],[href="/compose/articles"],[href^="/compose/articles?"],[aria-label="Articles" i]) { /*[[visibility-articles]]*/ }
-    header[role="banner"] nav :is(a,button,[role="link"],[role="button"]):is([href="/i/premium_sign_up"],[href^="/i/premium_sign_up?"],[href="/i/premium"],[href="/premium"],[aria-label="Premium" i]),
-    [data-testid="sidebarColumn"] aside[aria-label*="Subscribe to Premium" i] { /*[[visibility-premium]]*/ }
+    header[role="banner"] nav :is(a,button,[role="link"],[role="button"]):is([href="/i/premium_sign_up"],[href^="/i/premium_sign_up?"],[href="/i/premium"],[href="/premium"],[aria-label="Premium" i]) { /*[[visibility-premium]]*/ }
     header[role="banner"] nav :is(a,button,[role="link"],[role="button"]):is([data-testid="AppTabBar_Communities_Link"],[href="/i/communities"],[href$="/communities"],[aria-label="Communities" i]) { /*[[visibility-communities]]*/ }
     header[role="banner"] nav :is(a,button,[role="link"],[role="button"]):is([data-testid="AppTabBar_Lists_Link"],[href="/i/lists"],[href$="/lists"],[aria-label="Lists" i]) { /*[[visibility-lists]]*/ }
     header[role="banner"] nav :is(a,button,[role="link"],[role="button"]):is([data-testid="AppTabBar_Profile_Link"],[data-testid="SideNav_Profile_Link"],[aria-label="Profile" i]) { /*[[visibility-profile]]*/ }
@@ -263,7 +269,32 @@
     header[role="banner"] [data-testid="SideNav_NewTweet_Button"] { /*[[visibility-post]]*/ }
     header[role="banner"] h1 a:is([href="/home"],[aria-label="X" i],[aria-label="Twitter" i]) { /*[[visibility-logo]]*/ }
     header[role="banner"] [data-testid="SideNav_AccountSwitcher_Button"] { /*[[visibility-account]]*/ }
-    [data-testid="sidebarColumn"] nav[aria-label="Footer" i] { /*[[visibility-footer]]*/ }
+    /* Right rail: target module shells rather than individual rows. Semantic
+       labels/identifiers first, audited card structures as fallbacks. */
+    [data-testid="sidebarColumn"] { /*[[visibility-right-all]]*/ }
+    [data-testid="sidebarColumn"] div.r-1h3ijdo.r-1h8ys4a:has(form[role="search"] [data-testid="SearchBox_Search_Input"]),
+    [data-testid="sidebarColumn"] form[role="search"]:has([data-testid="SearchBox_Search_Input"]) { /*[[visibility-right-search]]*/ }
+
+    [data-testid="sidebarColumn"] :is(aside[aria-label*="Subscribe to Premium" i],aside[aria-label*="Grok" i],aside.r-1wioyrx,[data-testid="premiumUpsell"],[data-testid="GrokBotUpsell"]),
+    [data-testid="sidebarColumn"] div.r-1ifxtd0.r-1phboty:has(:is(aside[aria-label*="Subscribe to Premium" i],aside[aria-label*="Grok" i],aside.r-1wioyrx,[data-testid="premiumUpsell"],[data-testid="GrokBotUpsell"],a[href^="/i/premium_sign_up"])) { /*[[visibility-right-promotions]]*/ }
+
+    [data-testid="sidebarColumn"] :is([aria-label="Today's News" i],[aria-label="Today’s News" i],[data-testid="newsSidebar"]),
+    [data-testid="sidebarColumn"] div.r-1ifxtd0.r-1phboty:has(:is([aria-label="Today's News" i],[aria-label="Today’s News" i],[data-testid="newsSidebar"])),
+    [data-testid="sidebarColumn"] div.r-1ifxtd0.r-1phboty:has(> div.r-13awgt0 > div.r-6koalj.r-eqz5dr > div[role="link"][data-testid]):not(:has(section,aside,[data-testid="trend"],[data-testid="UserCell"],[data-testid="placementTracking"])) { /*[[visibility-right-news]]*/ }
+
+    [data-testid="sidebarColumn"] section[role="region"]:has(:is([data-testid="trend"],a[href="/explore"],a[href^="/explore/tabs/trending"])),
+    [data-testid="sidebarColumn"] div.r-1ifxtd0.r-1phboty:has(section[role="region"] :is([data-testid="trend"],a[href="/explore"],a[href^="/explore/tabs/trending"])),
+    [data-testid="sidebarColumn"] :is([aria-label="Timeline: Trending now" i],[aria-label="What's happening" i],[aria-label="What’s happening" i]) { /*[[visibility-right-trends]]*/ }
+
+    [data-testid="sidebarColumn"] :is([aria-label="Live on X" i],[data-testid="sidebarSpaces"]),
+    [data-testid="sidebarColumn"] div.r-1ifxtd0.r-1phboty:has(:is([aria-label="Live on X" i],[data-testid="sidebarSpaces"],a[href^="/i/spaces/"])),
+    [data-testid="sidebarColumn"] div.r-1ifxtd0.r-1phboty:has(> [data-testid="placementTracking"] > button.r-1mmae3n.r-eqz5dr):not(:has(section,aside,[data-testid="trend"],[data-testid="UserCell"])) { /*[[visibility-right-live]]*/ }
+
+    [data-testid="sidebarColumn"] aside:has([data-testid="UserCell"]),
+    [data-testid="sidebarColumn"] :is(aside[aria-label="Who to follow" i],aside[aria-label="Relevant people" i],aside[aria-label="You might like" i]),
+    [data-testid="sidebarColumn"] div.r-1ifxtd0.r-1phboty:has(aside :is([data-testid="UserCell"],a[href*="/connect_people"])) { /*[[visibility-right-people]]*/ }
+    [data-testid="sidebarColumn"] div.r-1ifxtd0.r-1yadl64:has(:is(nav[aria-label="Footer" i],nav.r-1w6e6rj.r-3pj75a)),
+    [data-testid="sidebarColumn"] :is(nav[aria-label="Footer" i],nav.r-1w6e6rj.r-3pj75a) { /*[[visibility-footer]]*/ }
 
     /* 10 — Live DOM audit (Firefox, X dark mode). Scoped RNW color classes
        are fallbacks for colors that X sets in generated stylesheets instead of inline.
@@ -633,6 +664,21 @@
         border-color: transparent !important;
         outline: none !important;
         box-shadow: none !important;
+    }
+
+    /* The fixed right search backing was painted as an opaque rectangle.
+       Leave only the input pill, sharing the timeline glass controls. Never
+       apply blur to the overall wrapper or search results dropdown. */
+    #react-root [data-testid="sidebarColumn"] div.r-1h3ijdo.r-1h8ys4a:has(form[role="search"] [data-testid="SearchBox_Search_Input"]) {
+        background-color: transparent !important;
+        border-color: transparent !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+    }
+    #react-root [data-testid="sidebarColumn"] form[role="search"] :is(div:has(> div.r-42olwf [data-testid="SearchBox_Search_Input"]),div.r-1roi411:has([data-testid="SearchBox_Search_Input"])) {
+        background-color: color-mix(in srgb, var(--xac-surface) var(--xac-timeline-opacity), transparent) !important;
+        backdrop-filter: blur(var(--xac-timeline-blur)) !important;
+        border-radius: 9999px !important;
     }
 
     /* Navigation: match the actual inner pill rather than requiring the

@@ -2,6 +2,12 @@
 
 All notable changes to X — Advanced Customization will be documented here.
 
+## 0.1.1-alpha.3 — candidate (2027-01-02)
+
+- Add right-sidebar visibility controls for the entire column, search, promotions, news, trends, live/Spaces and people modules; retain the footer setting. Separate the left Premium setting from the right promotions setting.
+- Remove opaque backing on the fixed sidebar search; keep the rounded input, share the timeline opacity/blur settings, preserve focus and dropdown backgrounds.
+- Use audited shell structures and semantic fallback selectors. Related promotion and people variants share controls; unknown modules can be hidden with the whole-column switch. Local configuration tests passed; live verification of module-specific selectors is pending.
+
 ## 0.1.1-alpha.2 — candidate (2027-01-02)
 
 - Add independent timeline banner opacity (0–100%, default 85%) and backdrop blur (0–40 px, default 12 px) controls. Keep unrelated sticky headers, wallpaper settings and other components independent.

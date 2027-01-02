@@ -432,7 +432,7 @@ def test():
                 states = page.locator(sel).evaluate_all("(nodes)=>nodes.map(n=>getComputedStyle(n).display==='none')")
                 assert states and all(x == (k in hidden) for x in states), (k,hidden,states)
             assert (value("#more-direct","display")=="none") == ("more" in hidden)
-            assert (value('[data-testid="sidebarColumn"] aside',"display")=="none") == ("premium" in hidden)
+            assert (value('[data-testid="sidebarColumn"] aside',"display")=="none") == ("right-promotions" in hidden)
             assert page.locator("#content-nav :is(a,button)").evaluate_all("(nodes)=>nodes.every(n=>getComputedStyle(n).display!=='none')")
             assert value('main > [data-testid="SideNav_NewTweet_Button"]',"display")!="none"
         sidebar_load({})
@@ -442,6 +442,55 @@ def test():
             assert_sidebar({control})
         sidebar_load({"visibility-"+k:"hide" for k in selectors})
         assert_sidebar(set(selectors))
+
+        # Right rail fixture with the audited sticky search and card-shell
+        # variants. Keep unrelated main content and search results intact.
+        right_modules = {
+            "right-search": '<div id="right-search" class="r-1h3ijdo r-1h8ys4a r-kemksi" style="background:black;border:1px solid black;box-shadow:0 0 2px black"><form role="search"><div><div id="right-pill" class="r-kemksi r-1roi411 r-sdzlij r-1777fci" style="border:1px solid black"><div class="r-42olwf"><input id="right-query" data-testid="SearchBox_Search_Input" role="combobox"></div></div></div><div role="listbox" id="right-results">Suggestions</div></form></div>',
+            "right-promotions": '<aside id="right-promotions" class="r-1wioyrx">Offer</aside>',
+            "right-news": '<div id="right-news" class="r-1ifxtd0 r-1phboty"><h2>News</h2><div class="r-13awgt0"><div class="r-6koalj r-eqz5dr"><div role="link" data-testid="fixture-news-link">Example</div></div></div></div>',
+            "right-trends": '<div id="right-trends" class="r-1ifxtd0 r-1phboty"><section role="region"><h2>Trends</h2><div data-testid="trend">Example</div><a href="/explore">More</a></section></div>',
+            "right-live": '<div id="right-live" class="r-1ifxtd0 r-1phboty"><h2>Live</h2><div data-testid="placementTracking"><button class="r-1mmae3n r-eqz5dr">Example</button></div></div>',
+            "right-people": '<div id="right-people" class="r-1ifxtd0 r-1phboty"><aside><h2>People</h2><div data-testid="UserCell">Example</div></aside></div>',
+            "footer": '<div id="right-footer" class="r-1ifxtd0 r-1yadl64"><nav class="r-1w6e6rj r-3pj75a">Footer</nav></div>',
+        }
+        def right_load(params):
+            page.set_content('<!doctype html><style>.r-kemksi{background:black}</style><div id="react-root"><header role="banner"><nav><a id="left-premium" href="/i/premium_sign_up">Premium</a></nav></header><main><div data-testid="primaryColumn"><article id="right-feed">Feed</article><form role="search"><div class="r-1roi411" id="main-search"><input data-testid="SearchBox_Search_Input"></div></form></div><div id="right-rail" data-testid="sidebarColumn">'+''.join(right_modules.values())+'<div id="unknown-card">Other module</div></div></main></div>')
+            page.add_style_tag(content=unscoped_fixture_css(expand(params)))
+        def check_right(hidden):
+            for key in right_modules:
+                sel="#right-footer" if key=="footer" else "#"+key
+                assert (value(sel,"display")=="none") == (key in hidden), (key,hidden)
+            assert value("#right-feed","display")!="none"
+            assert value("#main-search","display")!="none"
+            assert value("#left-premium","display")!="none"
+            assert value("#unknown-card","display")!="none"
+        right_load({})
+        check_right(set())
+        for control in right_modules:
+            right_load({"visibility-"+control:"hide"})
+            check_right({control})
+        right_load({"visibility-"+k:"hide" for k in right_modules})
+        check_right(set(right_modules))
+        right_load({"visibility-right-all":"hide"})
+        assert value("#right-rail","display")=="none"
+        assert value("#right-feed","display")!="none"
+        assert value("#left-premium","display")!="none"
+        right_load({"visibility-premium":"hide"})
+        assert value("#left-premium","display")=="none"
+        assert value("#right-promotions","display")!="none"
+        for key in palettes:
+            right_load({"xacPreset":key,"timeline-opacity":40,"timeline-blur":18})
+            assert value("#right-search","background-color")=="rgba(0, 0, 0, 0)", key
+            assert value("#right-search","box-shadow")=="none", key
+            assert value("#right-search","backdrop-filter")=="none", key
+            assert "/ 0.4)" in value("#right-pill","background-color"), key
+            assert value("#right-pill","backdrop-filter")=="blur(18px)", key
+            assert value("#right-pill","border-top-left-radius")=="9999px", key
+            assert value("#right-results","background-color")==rgb(palettes[key]["colors"][1]), key
+            assert value("#main-search","backdrop-filter")=="none", key
+            page.locator("#right-query").focus()
+            assert value("#right-pill","border-top-color")==rgb(palettes[key]["colors"][2]), key
 
         # Standalone CSS reaches inherited tokens, but cannot override locally
         # reset tokens inside a shadow root (the real X Chat/Calls audit).
@@ -498,7 +547,7 @@ def test():
         page.set_viewport_size({"width":360,"height":700})
         assert page.locator("#post").is_visible()
         browser.close()
-        print("PASS: Standalone CSS: 12 palettes, 9 independent overrides, focused search, navigation, embedded light DOM, semantic colors, 18 independent visibility controls, inherited primitive aliases and literal shadow boundary in synthetic browser fixture (" + engine + ")")
+        print("PASS: Standalone CSS: 12 palettes, 9 independent overrides, focused search, navigation, embedded light DOM, semantic colors, 25 independent visibility controls, inherited primitive aliases and literal shadow boundary in synthetic browser fixture (" + engine + ")")
 
 
 if __name__ == "__main__":
