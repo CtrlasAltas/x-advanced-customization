@@ -42,6 +42,12 @@ HTML = """<!doctype html><meta charset="utf-8"><title>UserCSS fixture</title>
   <span id="semantic" style="color: rgb(249, 24, 128)">Semantic indicator</span>
   <svg id="inline-icon" class="r-1bwzh9t r-ad9o1y"><path d="M0 0h8v8z"/></svg>
   <button class="r-12sks89 r-ad9o1y"><span id="inline-action" style="color: rgb(29, 155, 240)">Translate example</span></button>
+  <nav role="navigation" style="display:flex;gap:8px"><div data-testid="ScrollSnap-List" role="tablist">Images</div>
+    <button id="carousel-prev" class="r-icoktb" aria-label="Previous" style="background:rgba(15,20,25,.75) linear-gradient(black,black);filter:brightness(.5);border:1px solid transparent;border-radius:50%;width:32px;height:32px;position:relative"><div style="background:black;color:white;"><svg id="carousel-prev-icon" style="color:white;width:16px;height:16px"><path d="M0 0h8v8z"/></svg></div></button>
+    <button id="carousel-next" data-testid="ScrollSnap-NextButton" aria-label="Next" style="background:rgba(15,20,25,.75);border-radius:50%;width:32px;height:32px"><span style="color:white"><svg id="carousel-next-icon" style="color:white;width:16px;height:16px"><path d="M0 0h8v8z"/></svg></span></button>
+    <button id="carousel-disabled" aria-label="Previous" aria-disabled="true" style="background:black;opacity:.5"><svg id="carousel-disabled-icon" style="color:white;width:16px;height:16px"><path d="M0 0h8v8z"/></svg></button>
+    <style>#carousel-prev::before {content:"";position:absolute;inset:0;background:rgba(0,0,0,.8);border-radius:50%;pointer-events:none} #carousel-prev:hover {background:black} #carousel-prev:hover div {background:black;color:white}</style>
+  </nav>
   <div data-testid="videoPlayer"><button aria-label="Previous" style="background-color:rgba(15,20,25,.75)"><svg id="video-icon" style="color:white"><path d="M0 0h8v8z"/></svg></button></div>
   <div role="link"><div id="notes-header" class="r-1kqtdi0 r-1mmae3n r-3o4zer r-eg6o18 r-g2wdr4" style="background:rgb(22,24,28)">Readers proposed context</div></div>
   <div id="avatar" class="r-kemksi">Avatar background</div>
@@ -135,6 +141,17 @@ def test():
             assert value("#scroll-prev","background-color") == rgb(c[1]), key
             assert value("#prev-icon","fill") == rgb(c[3]), key
             assert value("#next-icon","fill") == rgb(c[4]), key
+            assert value("#carousel-prev","background-color") == rgb(c[2]), key
+            assert value("#carousel-next","background-color") == rgb(c[2]), key
+            assert value("#carousel-prev","background-image") == "none", key
+            assert value("#carousel-prev","filter") == "none", key
+            assert value("#carousel-prev-icon","fill") == value("#button span","color"), key
+            assert value("#carousel-next-icon","fill") == value("#button span","color"), key
+            assert value("#carousel-prev div","background-color") == "rgba(0, 0, 0, 0)", key
+            assert page.locator("#carousel-prev").evaluate("(e)=>getComputedStyle(e,'::before').backgroundColor") == "rgba(0, 0, 0, 0)", key
+            assert value("#carousel-disabled","background-color") == rgb(c[1]), key
+            assert value("#carousel-disabled","opacity") == "0.5", key
+            assert value("#carousel-disabled-icon","fill") == rgb(c[4]), key
             assert value("#timestamp","color") == rgb(c[4]), key
             assert value("#inline-icon","fill") == rgb(c[4]), key
             assert value("#inline-action","color") == rgb(c[2]), key
@@ -280,6 +297,10 @@ def test():
             assert value("#menu-separator","background-color") == rgb(c[5]), key
             page.locator("#menu-link").hover()
             assert value("#menu-link","background-color") != "rgba(0, 0, 0, 0)", key
+            page.locator("#carousel-prev").hover()
+            assert value("#carousel-prev","background-color") != "rgb(0, 0, 0)", key
+            assert value("#carousel-prev-icon","fill") == value("#button span","color"), key
+            assert value("#carousel-prev div","background-color") == "rgba(0, 0, 0, 0)", key
             page.mouse.move(899,699)
         override_selectors = {"bg":("html","background-color"),"surface":("#post","background-color"),
           "accent":("#button","background-color"),"text":("#primary","color"),"muted":("#muted","color"),
