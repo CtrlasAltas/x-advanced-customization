@@ -2,6 +2,15 @@
 
 All notable changes to X — Advanced Customization will be documented here.
 
+## 0.1.1 — stable (2027-01-02)
+
+- New Cyber Butterfly preset and optional experimental glass effects for all presets (off by default).
+- Adjustable timeline and sticky sidebar search transparency and backdrop blur; remove the opaque search backing.
+- Seven new right-sidebar visibility controls, bringing the total to 25.
+- Fix initial floating Chat icon, new-posts indicator hover/pressed states, carousel navigation states and ordinary blue verification marks.
+- Document custom wallpaper setup and refresh illustrative configuration and palette previews.
+- Promote the maintainer-approved Alpha 8 CSS without behavior changes.
+
 ## 0.1.1-alpha.8 — candidate (2027-01-02)
 
 - Rework Cyber Butterfly after live aesthetic feedback. Medium steel-blue and cyan surfaces, pale cyan primary actions, rose links and selected items.
