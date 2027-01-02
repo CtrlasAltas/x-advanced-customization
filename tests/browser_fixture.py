@@ -38,6 +38,7 @@ HTML = """<!doctype html><meta charset="utf-8"><title>UserCSS fixture</title>
   <svg id="inline-icon" class="r-1bwzh9t r-ad9o1y"><path d="M0 0h8v8z"/></svg>
   <button class="r-12sks89 r-ad9o1y"><span id="inline-action" style="color: rgb(29, 155, 240)">Translate example</span></button>
   <div data-testid="videoPlayer"><button aria-label="Previous" style="background-color:rgba(15,20,25,.75)"><svg id="video-icon" style="color:white"><path d="M0 0h8v8z"/></svg></button></div>
+  <div role="link"><div id="notes-header" class="r-1kqtdi0 r-1mmae3n r-3o4zer r-eg6o18 r-g2wdr4" style="background:rgb(22,24,28)">Readers proposed context</div></div>
   <div id="avatar" class="r-kemksi">Avatar background</div>
   <a><svg id="verification" role="img" class="r-1nao33i" style="color: rgb(29, 155, 240)"><path d="M0 0h8v8z"/></svg></a>
  </article>
@@ -51,14 +52,18 @@ HTML = """<!doctype html><meta charset="utf-8"><title>UserCSS fixture</title>
  <div class="r-1rnoaur r-1p0dtai"><div id="drafts" class="r-16y2uox r-kemksi">Drafts</div></div>
  <div id="article-start" class="r-kemksi r-jzhu7e r-1xk7izq"><a id="write" role="link" href="/compose/articles" class="r-1j93nrh r-k200y" style="background-color: rgb(29, 155, 240)"><span>Write</span></a></div>
  </section>
- <div data-testid="primaryColumn" class="r-th6na"><div class="css-g5y9jx"><div class="app"><div id="creator" style="background:black"><div id="creator-inner" style="background:black">Creator</div></div></div></div></div>
+ <div data-testid="primaryColumn" class="r-th6na"><div class="css-g5y9jx"><div class="app"><div id="creator" style="background:black"><div id="creator-inner" style="background:black"><div id="creator-deep" style="background:black"><h2 id="creator-heading" style="color:var(--x-fg-primary,white)">Creator</h2></div></div></div></div></div></div>
  </main><div role="dialog" id="popup">Example popup
+ <div id="resilient-search" class="r-1777fci r-1phboty r-rs99b7 r-sdzlij r-1roi411 r-kemksi" style="border:1px solid rgb(29,155,240);background:black"><div class="r-42olwf" style="background:black"><div><div><div><input id="modal-search-input" style="background:black" placeholder="Search GIFs"></div></div></div></div></div>
  <div id="modal-inner" class="r-cl2sl0 r-1867qdf">Inner</div><div data-testid="tweetPhoto"><div id="modal-media" class="r-cl2sl0 r-1867qdf">Media</div></div>
  <div data-testid="sheetDialog"><div id="timeline-row" class="r-kemksi r-1el8sus r-1mmae3n">Timeline</div></div>
  <button><div id="done" style="color: rgb(29, 155, 240)">Done</div></button>
  <div id="checkbox" class="r-d045u9 r-l5o3uw r-vhj8yc">Checked</div>
  <div data-testid="mask" id="mask" style="background-color:rgba(91,112,131,.4)"></div>
- </div><div id="shadow-host"></div><div id="foreign-host"></div>
+ </div>
+ <div data-testid="HoverCard"><button id="account-row" data-testid="UserCell" role="button" style="background:rgb(22,24,28)">Account</button><div id="account-divider" class="r-gu4em3" role="separator"></div><a id="account-menu" role="menuitem" href="/settings" style="background:rgb(22,24,28)">Manage</a></div>
+ <div data-testid="GrokDrawer"><div><div><div id="grok-composer" class="bg-primary" style="background:black"><div id="grok-input" role="textbox" class="text-primary" contenteditable="true" style="color:white">Ask</div><div><button id="grok-muted" class="text-secondary" style="color:#999;background:transparent">Mode</button><button id="grok-voice" class="voice-action" style="background:white;color:black"><svg id="grok-voice-icon" style="color:black"><path d="M0 0h8v8z"/></svg></button></div></div></div></div></div>
+ <div id="shadow-host"></div><div id="foreign-host"></div>
  <div data-testid="Dropdown"><div class="r-18u37iz r-1awozwy"><a id="menu-link" role="link" href="/settings">Settings</a></div><div id="menu-separator" role="separator" class="r-gu4em3"></div></div>
 </div>"""
 
@@ -123,6 +128,30 @@ def test():
             assert value("#article-start","background-color") == rgb(c[1]), key
             assert value("#creator","background-color") == rgb(c[1]), key
             assert value("#creator-inner","background-color") == rgb(c[1]), key
+            assert value("#creator-deep","background-color") == rgb(c[1]), key
+            assert value("#creator-heading","color") == rgb(c[3]), key
+            assert value("#notes-header","background-color") == rgb(c[6]), key
+            assert value("#notes-header","color") == rgb(c[7]), key
+            assert value("#grok-composer","background-color") == rgb(c[0]), key
+            assert value("#grok-input","color") == rgb(c[3]), key
+            assert value("#grok-muted","color") == rgb(c[4]), key
+            assert value("#grok-muted","background-color") == "rgba(0, 0, 0, 0)", key
+            assert value("#grok-voice","background-color") == rgb(c[2]), key
+            assert value("#grok-voice-icon","fill") == value("#button","color"), key
+            assert value("#account-divider","background-color") == rgb(c[5]), key
+            assert value("#resilient-search","background-color") == rgb(c[1]), key
+            # Reproduce X's observed focus-time generated class replacement.
+            page.locator("#modal-search-input").focus()
+            page.locator("#resilient-search").evaluate("(e)=>{e.classList.remove('r-1roi411','r-kemksi');e.classList.add('r-native-focus')}")
+            assert value("#resilient-search","background-color") == rgb(c[1]), key
+            assert value("#resilient-search","border-top-color") == rgb(c[2]), key
+            assert value("#resilient-search","box-shadow") != "none", key
+            assert value("#modal-search-input","outline-style") == "none", key
+            assert value("#modal-search-input","background-color") == "rgba(0, 0, 0, 0)", key
+            page.locator("#account-row").hover()
+            assert value("#account-row","background-color") != "rgb(22, 24, 28)", key
+            page.locator("#account-menu").hover()
+            assert value("#account-menu","background-color") != "rgb(22, 24, 28)", key
             assert value("#settings-header","background-color") != "rgba(0, 0, 0, 0.65)", key
             assert value("#settings-indicator","border-right-color") == rgb(c[2]), key
             assert value("#subscribe","background-color") == rgb(c[2]), key
