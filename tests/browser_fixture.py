@@ -381,6 +381,29 @@ def test():
         }""")
         assert value("#shadow-host .primitive","color") == "rgb(55, 87, 137)"
         assert value("#shadow-host .primitive-input","color") == "rgb(152, 118, 84)"
+        # Chat's audited empty-state bubble consumes hsl(var(--color-gray-0)).
+        # Model both reachable host inheritance and an internal reset; the
+        # latter reproduces the observed no-change result. No theme workaround
+        # is injected across the shadow root, and the media colors stay intact.
+        page.evaluate("""() => {
+          const root=document.querySelector('#shadow-host').shadowRoot;
+          const style=document.createElement('style');
+          style.textContent='.bubble{background-color:hsl(var(--color-gray-0))}.local-gray{--color-gray-0:223 14% 10%}';
+          root.append(style);
+          for(const [id,cls] of [['reachable-gray','bubble'],['local-gray','bubble local-gray']]){
+            const e=document.createElement('div');e.id=id;e.className=cls;root.append(e);
+          }
+          document.querySelector('#shadow-host').style.setProperty('--color-gray-0','210 35% 20%');
+        }""")
+        bubble_before=value("#local-gray","background-color")
+        reachable_before=value("#reachable-gray","background-color")
+        # A plain rgb() variable probe is not appropriate for hsl(var(...)).
+        # Use a valid HSL channel tuple instead, and assert the two cases.
+        page.add_style_tag(content=':root, body, body :where(*) {--color-gray-0:120 100% 25% !important}')
+        assert value("#reachable-gray","background-color")=="rgb(0, 128, 0)"
+        assert value("#reachable-gray","background-color")!=reachable_before
+        assert value("#local-gray","background-color")==bubble_before
+        assert value("#foreign-host div","background-color")=="rgb(0, 0, 0)"
         page.set_viewport_size({"width":360,"height":700})
         assert page.locator("#post").is_visible()
         browser.close()
