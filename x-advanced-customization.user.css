@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           X — Advanced Customization
 @namespace      https://github.com/CtrlasAltas/x-advanced-customization
-@version        0.1.0-alpha.9
+@version        0.1.0-alpha.10
 @description    Original customizable appearance for X/Twitter with selectable palettes, independent colors, font and background controls.
 @author         CtrlasAltas
 @homepageURL    https://github.com/CtrlasAltas/x-advanced-customization
@@ -398,18 +398,18 @@
         background-color: color-mix(in srgb, var(--xac-bg) 56%, transparent) !important;
     }
     #react-root :is(form[role="search"],[role="combobox"],[role="dialog"],[data-testid="HoverCard"],[data-testid="sheetDialog"])
-      .r-1roi411:has(input:not([type="checkbox"]):not([type="radio"])) {
+      .r-1roi411:has(input:is([role="combobox"],[type="search"],[data-testid="SearchBox_Search_Input"],.r-30o5oe.r-1c4vpko.r-1dz5y72)) {
         background-color: var(--xac-panel) !important;
         border-color: var(--xac-border) !important;
         border-radius: 9999px !important;
     }
     #react-root :is(form[role="search"],[role="combobox"],[role="dialog"],[data-testid="HoverCard"],[data-testid="sheetDialog"])
-      .r-1roi411:has(input:not([type="checkbox"]):not([type="radio"])):focus-within {
+      .r-1roi411:has(input:is([role="combobox"],[type="search"],[data-testid="SearchBox_Search_Input"],.r-30o5oe.r-1c4vpko.r-1dz5y72)):focus-within {
         border-color: var(--xac-accent) !important;
         box-shadow: 0 0 0 1px var(--xac-accent) !important;
     }
     #react-root :is(form[role="search"],[role="combobox"],[role="dialog"],[data-testid="HoverCard"],[data-testid="sheetDialog"])
-      .r-1roi411:has(input:not([type="checkbox"]):not([type="radio"])) input:focus {
+      .r-1roi411:has(input:is([role="combobox"],[type="search"],[data-testid="SearchBox_Search_Input"],.r-30o5oe.r-1c4vpko.r-1dz5y72)) input:focus {
         outline: none !important;
         background-color: transparent !important;
     }
@@ -607,32 +607,32 @@
     /* 16 — Alpha 9: poll composer, feedback, and embedded light-DOM screens.
        January 2 audit. Target only the observed components; preserve prices,
        destructive actions, media, like/repost states and verification colors. */
-    #react-root main div.r-rs99b7.r-z2wwpe:has(> select.r-30o5oe.r-ttdzmv) {
+    #react-root :is(main,[role="dialog"]) div.r-rs99b7.r-z2wwpe:has(> select.r-30o5oe.r-ttdzmv) {
         background-color: var(--xac-panel) !important;
         border-color: var(--xac-border) !important;
         color: var(--xac-text) !important;
     }
-    #react-root main div.r-rs99b7.r-z2wwpe:has(> select.r-30o5oe.r-ttdzmv):focus-within {
+    #react-root :is(main,[role="dialog"]) div.r-rs99b7.r-z2wwpe:has(> select.r-30o5oe.r-ttdzmv):focus-within {
         border-color: var(--xac-accent) !important;
         box-shadow: 0 0 0 1px var(--xac-accent) !important;
     }
-    #react-root main div.r-rs99b7.r-z2wwpe > select.r-30o5oe.r-ttdzmv {
+    #react-root :is(main,[role="dialog"]) div.r-rs99b7.r-z2wwpe > select.r-30o5oe.r-ttdzmv {
         color: var(--xac-text) !important;
         background-color: transparent !important;
         color-scheme: var(--xac-scheme) !important;
     }
-    #react-root main div.r-rs99b7.r-z2wwpe > select.r-30o5oe.r-ttdzmv:focus {
+    #react-root :is(main,[role="dialog"]) div.r-rs99b7.r-z2wwpe > select.r-30o5oe.r-ttdzmv:focus {
         outline: none !important;
     }
-    #react-root main div.r-rs99b7.r-z2wwpe > select.r-30o5oe.r-ttdzmv :is(option,optgroup) {
+    #react-root :is(main,[role="dialog"]) div.r-rs99b7.r-z2wwpe > select.r-30o5oe.r-ttdzmv :is(option,optgroup) {
         color: var(--xac-text) !important;
         background-color: var(--xac-popup) !important;
     }
-    #react-root main div.r-rs99b7.r-z2wwpe > select.r-30o5oe.r-ttdzmv option:checked {
+    #react-root :is(main,[role="dialog"]) div.r-rs99b7.r-z2wwpe > select.r-30o5oe.r-ttdzmv option:checked {
         color: var(--xac-selected-text) !important;
         background-color: var(--xac-selected) !important;
     }
-    #react-root main div.r-rs99b7.r-z2wwpe > select.r-30o5oe.r-ttdzmv :is(option,optgroup):disabled {
+    #react-root :is(main,[role="dialog"]) div.r-rs99b7.r-z2wwpe > select.r-30o5oe.r-ttdzmv :is(option,optgroup):disabled {
         color: var(--xac-muted) !important;
     }
     #react-root main .r-ttdzmv.r-1867qdf > div.r-ly4kne.r-slzeqm > div.r-kemksi {
@@ -721,5 +721,121 @@
     #react-root div[role="dialog"]:not(.css-g5y9jx):has([role="radio"]):has(ul[role="list"] > li button)
       ul[role="list"] > li > div > div > button:not(:disabled):not([aria-disabled="true"]) > span {
         color: inherit !important;
+    }
+
+    /* 17 — Schedule and profile: reuse the native select wrapper and keep
+       ordinary edit fields at the site's native radius, not the search pill. */
+    #react-root :is(main,[role="dialog"]) div.r-rs99b7.r-z2wwpe:has(> select.r-30o5oe.r-ttdzmv) svg.r-1bwzh9t {
+        color: var(--xac-muted) !important;
+    }
+    #react-root :is(main,[role="dialog"]) div.r-rs99b7.r-z2wwpe:has(> select.r-30o5oe.r-ttdzmv):focus-within svg.r-1bwzh9t {
+        color: var(--xac-accent) !important;
+    }
+    #react-root [role="dialog"] .r-1roi411:has(:is(input,textarea).r-30o5oe.r-homxoj) {
+        background-color: var(--xac-panel) !important;
+        border-color: var(--xac-border) !important;
+    }
+    #react-root [role="dialog"] .r-1roi411:has(:is(input,textarea).r-30o5oe.r-homxoj):focus-within {
+        border-color: var(--xac-accent) !important;
+        box-shadow: 0 0 0 1px var(--xac-accent) !important;
+    }
+    #react-root [role="dialog"] .r-1roi411:has(:is(input,textarea).r-30o5oe.r-homxoj) :is(input,textarea).r-homxoj:focus {
+        outline: none !important;
+    }
+
+    /* White Save/Confirm header actions. The native shape and disabled
+       behavior stay intact; style both the background and its label. */
+    #react-root [role="dialog"] .r-1h3ijdo .r-s8bhmr
+      button.r-15ysp7h.r-4wgw6l[style*="background-color: rgb(239, 243, 244)"]:not(:disabled):not([aria-disabled="true"]) {
+        background-color: var(--xac-accent) !important;
+        border-color: var(--xac-accent) !important;
+        color: var(--xac-button-text) !important;
+    }
+    #react-root [role="dialog"] .r-1h3ijdo .r-s8bhmr
+      button.r-15ysp7h.r-4wgw6l[style*="background-color: rgb(239, 243, 244)"]:not(:disabled):not([aria-disabled="true"]) :is(div,span) {
+        color: var(--xac-button-text) !important;
+    }
+    #react-root [role="dialog"] .r-1h3ijdo .r-s8bhmr
+      button.r-15ysp7h.r-4wgw6l[style*="background-color: rgb(239, 243, 244)"]:is(:disabled,[aria-disabled="true"]) {
+        background-color: var(--xac-selected) !important;
+        border-color: var(--xac-border) !important;
+        color: var(--xac-selected-text) !important;
+    }
+    #react-root [role="dialog"] .r-1h3ijdo .r-s8bhmr
+      button.r-15ysp7h.r-4wgw6l[style*="background-color: rgb(239, 243, 244)"]:is(:disabled,[aria-disabled="true"]) :is(div,span) {
+        color: var(--xac-selected-text) !important;
+    }
+    #react-root [role="dialog"] div.r-1xfd6ze.r-g2wdr4.r-labphf
+      :is(button.r-1qi8awa.r-2yi16[style*="background-color: rgb(51, 54, 57)"]):not(:disabled):not([aria-disabled="true"]) {
+        background-color: var(--xac-accent) !important;
+        border-color: var(--xac-accent) !important;
+        color: var(--xac-button-text) !important;
+    }
+    #react-root [role="dialog"] div.r-1xfd6ze.r-g2wdr4.r-labphf
+      button.r-1qi8awa.r-2yi16[style*="background-color: rgb(51, 54, 57)"]:not(:disabled):not([aria-disabled="true"]) :is(div,span,svg):not([role="img"]) {
+        color: var(--xac-button-text) !important;
+    }
+    #react-root [role="dialog"] div.r-1xfd6ze.r-g2wdr4.r-labphf {
+        background-color: var(--xac-selected) !important;
+        border-color: var(--xac-border) !important;
+    }
+
+    /* The compact Grok/Premium offer is a separate embedded light-DOM panel,
+       not the multi-plan subscription selector. Its two-column signature is
+       the observed card, benefits list and CTA. Preserve price and logo art. */
+    #react-root div[role="dialog"]:not(.css-g5y9jx)
+      div.bg-primary[class~="dark:bg-secondary"]:has(ul > li):has(> div button),
+    #react-root div[role="dialog"]:not(.css-g5y9jx)
+      div.bg-primary[class~="dark:bg-secondary"]:has(ul > li):has(> div button) :where(*) {
+        --x-bg-primary: var(--xac-bg) !important;
+        --x-bg-secondary: var(--xac-bg) !important;
+        --x-fg-primary: var(--xac-text) !important;
+        --x-fg-secondary: var(--xac-muted) !important;
+        --x-fg-tertiary: var(--xac-muted) !important;
+        --x-fg-brand: var(--xac-link) !important;
+        --x-fg-inverted: var(--xac-button-text) !important;
+        --x-btn-primary: var(--xac-accent) !important;
+        --x-border-normal: var(--xac-border) !important;
+    }
+    #react-root div[role="dialog"]:not(.css-g5y9jx)
+      div.bg-primary[class~="dark:bg-secondary"]:has(ul > li):has(> div button) {
+        background-color: var(--xac-bg) !important;
+        border-color: var(--xac-border) !important;
+        color: var(--xac-text) !important;
+    }
+    #react-root div[role="dialog"]:not(.css-g5y9jx)
+      div.bg-primary[class~="dark:bg-secondary"]:has(ul > li):has(> div button) .text-primary {
+        color: var(--xac-text) !important;
+    }
+    #react-root div[role="dialog"]:not(.css-g5y9jx)
+      div.bg-primary[class~="dark:bg-secondary"]:has(ul > li):has(> div button) .text-secondary {
+        color: var(--xac-muted) !important;
+    }
+    #react-root div[role="dialog"]:not(.css-g5y9jx)
+      div.bg-primary[class~="dark:bg-secondary"]:has(ul > li):has(> div button)
+      > div button:not([class]):has(> span):not(:is(ul *)):not(:disabled):not([aria-disabled="true"]) {
+        background-color: var(--xac-accent) !important;
+        background-image: none !important;
+        border-color: var(--xac-accent) !important;
+        color: var(--xac-button-text) !important;
+    }
+    #react-root div[role="dialog"]:not(.css-g5y9jx)
+      div.bg-primary[class~="dark:bg-secondary"]:has(ul > li):has(> div button)
+      > div button:not([class]):has(> span):not(:is(ul *)):not(:disabled):not([aria-disabled="true"]) > span {
+        color: var(--xac-button-text) !important;
+    }
+
+    /* Media viewer: tint the surround, not the actual image/video. Keep
+       native white controls legible even in the Daylight preset by limiting
+       the tint to 40%; the reply column receives the full panel color. */
+    #react-root [role="dialog"] > div.r-11yh6sk.r-18u37iz.r-buy8e9,
+    #react-root [role="dialog"] > div.r-11yh6sk.r-18u37iz.r-buy8e9
+      > div.r-16y2uox.r-1wbh5a2 > div.r-11yh6sk.r-buy8e9 {
+        background-color: color-mix(in srgb, var(--xac-bg) 40%, black) !important;
+    }
+    #react-root [role="dialog"] > div.r-11yh6sk.r-18u37iz.r-buy8e9
+      > div.r-1dqxon3.r-1hycxz.r-th6na.r-kemksi {
+        background-color: var(--xac-panel) !important;
+        border-color: var(--xac-border) !important;
     }
 }

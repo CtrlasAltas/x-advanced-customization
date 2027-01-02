@@ -2,6 +2,15 @@
 
 All notable changes to X — Advanced Customization will be documented here.
 
+## 0.1.0-alpha.10 — candidate (2027-01-02)
+
+- Reuse the audited native poll select wrapper in Schedule dialogs; improve dropdown arrow and focus colors.
+- Theme Save/Confirm header actions, preserving disabled states, and the Edit Photo card. Restrict rounded search styles to search inputs; preserve ordinary profile form geometry.
+- Theme the compact Grok/Premium offer card and CTA, leaving offer details and artwork unchanged.
+- Theme the media viewer reply column and tint its surround while preserving media and native white-control contrast.
+- Expand synthetic Firefox regression coverage for all of the above.
+- Chat, Calls and floating chat locally reset their shadow-root colors; no exposed styling hook verified in supplied audits. Standalone Stylus remains the requirement. Live-site rendering is pending; no stable publication.
+
 ## 0.1.0-alpha.9 — candidate (2027-01-02)
 
 - Address audited light-DOM poll length controls, remove-poll panel, composer action colors, bookmark state, confirmation toast, and post expansion action.

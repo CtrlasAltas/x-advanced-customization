@@ -74,6 +74,13 @@ HTML = """<!doctype html><meta charset="utf-8"><title>UserCSS fixture</title>
  <div data-testid="toast" role="alert" id="error-toast" style="background:rgb(244,33,46)">An error occurred</div>
  <div role="tooltip" id="bookmark-tooltip" style="background:rgb(77,77,77);color:white">Remove from bookmarks</div>
  <div role="dialog" id="premium-dialog"><div id="premium-header" style="background:rgb(20,20,20)"><button aria-label="Close">Close</button><span class="text-primary" id="premium-title" style="color:white">Subscription</span><div><span class="bg-primary" id="premium-thumb" style="background:rgba(255,255,255,.1)"></span><span role="radio" aria-checked="true" class="text-secondary" id="premium-active" style="color:white">Monthly</span><span role="radio" aria-checked="false" class="text-secondary" id="premium-inactive" style="color:#999">Annual</span></div></div><ul role="list"><li><div><div><button id="premium-secondary" class="text-primary" style="background:rgb(38,38,38);color:white"><span>Choose</span></button></div></div></li><li><div><div><button id="premium-featured" style="background:linear-gradient(white,#ddd);color:black"><span id="premium-featured-text">Choose featured</span></button></div></div><button id="premium-info" style="background:transparent">Info</button></li></ul></div>
+ <div role="dialog" id="schedule-dialog"><div class="r-1h3ijdo"><div class="r-s8bhmr"><div><button id="schedule-confirm" class="r-15ysp7h r-4wgw6l" style="background-color: rgb(239, 243, 244)"><span id="schedule-confirm-text" style="color:rgb(231,233,234)">Confirm</span></button></div></div></div>
+ <div role="group"><div id="schedule-select-shell" class="r-1roi411 r-rs99b7 r-z2wwpe r-kemksi" style="border-radius:4px"><svg id="schedule-select-arrow" class="r-1bwzh9t"><path d="M0 0h8v8z"/></svg><select id="schedule-select" class="r-30o5oe r-ttdzmv"><option selected>January</option><option id="schedule-option">February</option></select></div></div></div>
+ <div role="dialog" id="profile-dialog"><div class="r-1h3ijdo"><div class="r-s8bhmr"><button id="profile-save" class="r-15ysp7h r-4wgw6l" aria-disabled="true" style="background-color: rgb(239, 243, 244)"><span id="profile-save-text" style="color:rgb(231,233,234)">Save</span></button></div></div>
+ <div id="profile-edit-card" class="r-1xfd6ze r-g2wdr4 r-labphf" style="background:rgb(22,24,28)"><button id="profile-edit-photo" class="r-1qi8awa r-2yi16" style="background-color: rgb(51, 54, 57)"><span>Edit photo</span></button></div>
+ <div id="profile-input-shell" class="r-1roi411" style="border-radius:4px"><input id="profile-input" class="r-30o5oe r-homxoj" value="Name"></div><div id="profile-bio-shell" class="r-1roi411" style="border-radius:4px"><textarea id="profile-bio" class="r-30o5oe r-homxoj">Bio</textarea></div></div>
+ <div role="dialog" id="offer-dialog"><div id="offer-panel" class="bg-primary dark:bg-secondary" style="background:rgb(20,20,20);color:white"><div><div><span id="offer-price" class="text-primary" style="color:white">1</span></div><div><button id="offer-cta" style="background:white;color:black"><span id="offer-cta-label" style="color:black">Choose</span></button></div><button id="offer-details" class="text-primary" style="background:transparent;color:white">Details</button></div><ul><li><span class="text-primary">Feature</span><span id="offer-description" class="text-secondary" style="color:rgb(153,153,153)">Description</span><span id="offer-art" style="background:white">Logo art</span></li></ul></div></div>
+ <div role="dialog" id="media-dialog"><div id="media-layout" class="r-11yh6sk r-18u37iz r-buy8e9" style="background:rgba(0,0,0,.9)"><div class="r-16y2uox r-1wbh5a2"><div id="media-canvas" class="r-11yh6sk r-buy8e9" style="background-color:rgba(0, 0, 0, 0.9)"><div data-testid="tweetPhoto" id="viewer-photo" style="background:rgb(20,20,20)"></div><button style="background:rgba(0,0,0,.75)"><svg id="viewer-icon" style="color:white"><path d="M0 0h8v8z"/></svg></button></div></div><div id="media-replies" class="r-1dqxon3 r-1hycxz r-th6na r-kemksi"></div></div></div>
  <div id="shadow-host"></div><div id="foreign-host"></div>
  <div data-testid="Dropdown"><div class="r-18u37iz r-1awozwy"><a id="menu-link" role="link" href="/settings">Settings</a></div><div id="menu-separator" role="separator" class="r-gu4em3"></div></div>
 </div>"""
@@ -176,6 +183,37 @@ def test():
             assert value("#premium-featured","background-image") == "none", key
             assert value("#premium-featured-text","color") == value("#button","color"), key
             assert value("#premium-info","background-color") == "rgba(0, 0, 0, 0)", key
+            assert value("#schedule-select-shell","background-color") == rgb(c[1]), key
+            assert value("#schedule-select-shell","border-top-left-radius") == "4px", key
+            assert value("#schedule-select","color") == rgb(c[3]), key
+            assert value("#schedule-option","background-color") == rgb(c[1]), key
+            assert value("#schedule-select-arrow","fill") == rgb(c[4]), key
+            page.locator("#schedule-select").focus()
+            assert value("#schedule-select-shell","border-top-color") == rgb(c[2]), key
+            assert value("#schedule-select-arrow","fill") == rgb(c[2]), key
+            assert value("#schedule-confirm","background-color") == rgb(c[2]), key
+            assert value("#schedule-confirm-text","color") == value("#button","color"), key
+            assert value("#profile-save","background-color") == rgb(c[6]), key
+            assert value("#profile-save-text","color") == rgb(c[7]), key
+            assert value("#profile-save","background-color") != "rgb(239, 243, 244)", key
+            assert value("#profile-edit-card","background-color") == rgb(c[6]), key
+            assert value("#profile-edit-photo","background-color") == rgb(c[2]), key
+            assert value("#profile-input-shell","border-top-left-radius") == "4px", key
+            assert value("#profile-bio-shell","border-top-left-radius") == "4px", key
+            page.locator("#profile-bio").focus()
+            assert value("#profile-bio-shell","border-top-color") == rgb(c[2]), key
+            assert value("#offer-panel","background-color") == rgb(c[0]), key
+            assert value("#offer-price","color") == rgb(c[3]), key
+            assert value("#offer-description","color") == rgb(c[4]), key
+            assert value("#offer-cta","background-color") == rgb(c[2]), key
+            assert value("#offer-cta-label","color") == value("#button","color"), key
+            assert value("#offer-details","background-color") == "rgba(0, 0, 0, 0)", key
+            assert value("#offer-art","background-color") == "rgb(255, 255, 255)", key
+            assert value("#media-layout","background-color") == value("#media-canvas","background-color"), key
+            assert value("#media-canvas","background-color") != "rgba(0, 0, 0, 0.9)", key
+            assert value("#media-replies","background-color") == rgb(c[1]), key
+            assert value("#viewer-photo","background-color") == "rgb(20, 20, 20)", key
+            assert value("#viewer-icon","fill") == "rgb(255, 255, 255)", key
             assert value("#notes-header","background-color") == rgb(c[6]), key
             assert value("#notes-header","color") == rgb(c[7]), key
             page.locator("#notes-header").evaluate("(e)=>e.classList.remove('r-g2wdr4')")
