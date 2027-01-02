@@ -31,6 +31,28 @@ Install from one online source only to receive updates. Disable other conflictin
 
 Both illustrations are purpose-built configuration/palette mockups, not screenshots of X or Stylus.
 
+## Custom background image
+
+1. Open X, click the Stylus icon, then the gear next to **X — Advanced Customization**.
+2. Set **Background image** to **Custom image**.
+3. In **Custom image (CSS url(...), or none)**, enter a direct link to your image using this format (replace the example address with your own):
+
+   ```css
+   url("https://example.com/wallpaper.jpg")
+   ```
+
+   Use a direct, browser-accessible HTTPS image URL, not a link to a gallery or webpage. The image is loaded by your browser from that address; it is not uploaded to this theme or included in the repository. Use images you have permission to use. Some hosts restrict embedding, so not every URL will work.
+
+4. Adjust the three wallpaper controls:
+
+   | Setting | What it does |
+   | --- | --- |
+   | Wallpaper dimming | 0% shows the image at full strength; 100% hides it behind the theme background color. |
+   | Wallpaper blur | Softens the image, from no blur (0 px) up to 40 px. |
+   | Card opacity with wallpaper | 100% makes feed/sidebar cards solid; lower values let more of the wallpaper show through. |
+
+The image stays fixed, centered and scaled to cover the viewport; it may be cropped on different screen sizes. For a first setup, try 55% dimming, 4 px blur and 80% card opacity, then adjust for readability. To restore the regular theme, set **Background image** to **Off**. The chosen preset and custom colors remain in effect.
+
 ## Compatibility and feedback
 
 The maintainer confirmed the Alpha 14 candidate works in live Firefox/Stylus before this stable release. Automated synthetic Firefox checks cover all thirteen candidate presets; these are not exhaustive tests of the live website. X may change its interface or reset colors inside isolated components. Black Terminal Green intentionally uses subdued contrast; custom colors can improve readability. Native status colors, media, and interaction behavior are preserved where possible.
