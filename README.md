@@ -20,15 +20,13 @@ Install from one online source only to receive updates. Disable other conflictin
 [![Customization settings — illustrative mockup](assets/customization-options.png)](assets/customization-options.png)
 
 - **13 presets:** Original, AMOLED, Daylight, Ember, Hazard, Terminal, Jade, Arctic, Cyber Butterfly, Magenta, Dusty Rose, Blush Pink, Black Terminal Green.
-- **Glass effects (experimental):** Opt in to ambient gradients, reflective glass-like highlights and a restrained glow with Glass effects (experimental) → On. Works with every preset; designed for Cyber Butterfly. Off is the safe default for every preset.
+- **Glass effects (experimental):** Opt in to ambient gradients, reflective glass-like highlights and a restrained glow with Glass effects (experimental) → On. Works with every preset; designed for Cyber Butterfly. Off by default.
 - **9 independent color roles:** page, cards, accent, link, border, popup, button text, primary font and secondary font. Choose Custom as a role's source to use its picker.
 - Font family, custom font family, post/input font size and font colors.
 - Shared timeline banner and sidebar search opacity (0–100%) and backdrop blur (0–40 px).
 - Optional wallpaper with adjustable dimming, blur and card opacity. Supply your own authorized image URL.
-- **25 visibility controls:** 17 left navigation, 7 new right-sidebar controls and existing footer. Right-sidebar promotions and people cards each have a category control; the whole right sidebar can also be hidden. All default to site behavior.
+- **25 visibility controls:** 17 left navigation, 7 right-sidebar controls and a footer control. Right-sidebar promotions and people cards each have a category control; the whole right sidebar can also be hidden. All default to site behavior.
 - Themed timeline, search, menus, dialogs, polls, media viewer, carousel arrows, Creator Studio, Chat, Calls and floating Chat.
-
-Both illustrations are purpose-built configuration/palette mockups, not screenshots of X or Stylus.
 
 ## Custom background image
 
@@ -54,7 +52,7 @@ The image stays fixed, centered and scaled to cover the viewport; it may be crop
 
 ## Compatibility and feedback
 
-The maintainer confirmed the Alpha 8 candidate works in live Firefox/Stylus. Automated synthetic Firefox checks cover all thirteen presets; these are not exhaustive tests of the live website. X may change its interface or reset colors inside isolated components. Black Terminal Green intentionally uses subdued contrast; custom colors can improve readability. Native status colors, media, and interaction behavior are preserved where possible.
+Designed for Firefox with Stylus. X interface changes may leave some elements unthemed. Black Terminal Green uses intentionally subdued contrast; custom colors can improve readability.
 
 [Report an issue](https://github.com/CtrlasAltas/x-advanced-customization/issues/new) with your browser and Stylus versions, preset, affected interface and a privacy-redacted screenshot. Never include sign-in information, cookies or private messages.
 
