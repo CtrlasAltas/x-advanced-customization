@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           X — Advanced Customization
 @namespace      https://github.com/CtrlasAltas/x-advanced-customization
-@version        0.1.0-alpha.4
+@version        0.1.0-alpha.5
 @description    Original customizable appearance for X/Twitter with selectable palettes, independent colors, font and background controls.
 @author         CtrlasAltas
 @homepageURL    https://github.com/CtrlasAltas/x-advanced-customization
@@ -391,4 +391,74 @@
         background-color: var(--xac-panel) !important;
         border-color: var(--xac-border) !important;
     }
+    /* 13 — Expanded X audit: dialogs, search focus, settings and article surfaces. */
+    #react-root :is([role="dialog"],[data-testid="HoverCard"],[data-testid="sheetDialog"]) div.r-cl2sl0,
+    #react-root :is([role="dialog"],[data-testid="sheetDialog"]) .r-kemksi:is(.r-184en5c,.r-3pj75a.r-w7s2jr,.r-1el8sus.r-1mmae3n) {
+        background-color: var(--xac-popup) !important;
+        border-color: var(--xac-border) !important;
+    }
+    #react-root [data-testid="mask"] {
+        background-color: color-mix(in srgb, var(--xac-bg) 56%, transparent) !important;
+    }
+    #react-root :is(form[role="search"],[role="combobox"],[role="dialog"],[data-testid="HoverCard"],[data-testid="sheetDialog"])
+      .r-1roi411:has(input:not([type="checkbox"]):not([type="radio"])) {
+        background-color: var(--xac-panel) !important;
+        border-color: var(--xac-border) !important;
+        border-radius: 9999px !important;
+    }
+    #react-root :is(form[role="search"],[role="combobox"],[role="dialog"],[data-testid="HoverCard"],[data-testid="sheetDialog"])
+      .r-1roi411:has(input:not([type="checkbox"]):not([type="radio"])):focus-within {
+        border-color: var(--xac-accent) !important;
+        box-shadow: 0 0 0 1px var(--xac-accent) !important;
+    }
+    #react-root :is(form[role="search"],[role="combobox"],[role="dialog"],[data-testid="HoverCard"],[data-testid="sheetDialog"])
+      .r-1roi411:has(input:not([type="checkbox"]):not([type="radio"])) input:focus {
+        outline: none !important;
+        background-color: transparent !important;
+    }
+    #react-root main .r-1e5uvyk.r-1h3ijdo.r-5zmot {
+        background-color: color-mix(in srgb, var(--xac-surface) 85%, transparent) !important;
+    }
+    #react-root main [role="tablist"] > .r-g2wdr4 > .r-184en5c.r-1p0dtai.r-633pao {
+        border-color: var(--xac-accent) !important;
+    }
+    #react-root main section[role="region"] .r-1rnoaur.r-1p0dtai > .r-16y2uox.r-kemksi,
+    #react-root main section[role="region"] > .r-kemksi.r-jzhu7e.r-1xk7izq {
+        background-color: var(--xac-panel) !important;
+    }
+    /* Creator Studio's embedded light-DOM app shell. Exact observed hierarchy,
+       excluding ordinary React Native Web feed elements. */
+    #react-root main [data-testid="primaryColumn"].r-th6na > div.css-g5y9jx > div:not(.css-g5y9jx) > div:not(.css-g5y9jx),
+    #react-root main [data-testid="primaryColumn"].r-th6na > div.css-g5y9jx > div:not(.css-g5y9jx) > div:not(.css-g5y9jx) > div:not(.css-g5y9jx) {
+        background-color: var(--xac-panel) !important;
+        color: var(--xac-text) !important;
+        border-color: var(--xac-border) !important;
+    }
+
+    /* Observed blue text actions, not verification marks, reaction counts or media. */
+    #react-root :is([role="dialog"],[data-testid="HoverCard"],[role="listbox"],[data-testid="Dropdown"],form[role="search"])
+      :is(button,button :is(div,span,svg)):is([style^="color: rgb(29, 155, 240)"],[style*="; color: rgb(29, 155, 240)"]):not([role="img"]),
+    #react-root [data-testid="primaryColumn"] button.r-1pl7oy7 .r-q4m81j[style^="color: rgb(29, 155, 240)"],
+    #react-root [data-testid="HoverCard"] .r-hdaws3[style*="background-color: rgb(29, 155, 240)"] {
+        color: var(--xac-link) !important;
+    }
+    #react-root [data-testid="HoverCard"] .r-hdaws3[style*="background-color: rgb(29, 155, 240)"],
+    #react-root [role="dialog"] .r-d045u9.r-l5o3uw.r-vhj8yc {
+        background-color: var(--xac-accent) !important;
+        border-color: var(--xac-accent) !important;
+        color: var(--xac-button-text) !important;
+    }
+    /* White Subscribe and blue Article Write action: match the audited buttons. */
+    #react-root article[data-testid="tweet"] button.r-15ysp7h.r-4wgw6l[style*="background-color: rgb(239, 243, 244)"]:not(:disabled):not([aria-disabled="true"]),
+    #react-root main section[role="region"] a[role="link"].r-1j93nrh.r-k200y[style*="background-color: rgb(29, 155, 240)"]:not([aria-disabled="true"]) {
+        background-color: var(--xac-accent) !important;
+        border-color: var(--xac-accent) !important;
+        color: var(--xac-button-text) !important;
+    }
+    #react-root :is(article[data-testid="tweet"] button.r-15ysp7h.r-4wgw6l[style*="background-color: rgb(239, 243, 244)"]:not(:disabled),
+      main section[role="region"] a[role="link"].r-1j93nrh.r-k200y[style*="background-color: rgb(29, 155, 240)"]):not([aria-disabled="true"])
+      :is(div,span,svg):not([role="img"]) {
+        color: var(--xac-button-text) !important;
+    }
+
 }
