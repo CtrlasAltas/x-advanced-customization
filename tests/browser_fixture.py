@@ -127,7 +127,7 @@ def test():
             assert value("#button","background-color") == rgb(c[2]), key
             assert value("#primary","color") == rgb(c[3]), key
             assert value("#muted","color") == rgb(c[4]), key
-            assert value("#link","color") == rgb(c[2]), key
+            assert value("#link","color") == rgb(palette.get("link", c[2])), key
             assert value("#popup","background-color") == rgb(c[1]), key
             assert value("#home","background-color") == rgb(c[6]), key
             assert value("#disabled","background-color") == "rgb(100, 100, 100)", key
@@ -191,7 +191,7 @@ def test():
             assert value("#carousel-disabled-icon","fill") == rgb(c[4]), key
             assert value("#timestamp","color") == rgb(c[4]), key
             assert value("#inline-icon","fill") == rgb(c[4]), key
-            assert value("#inline-action","color") == rgb(c[2]), key
+            assert value("#inline-action","color") == rgb(palette.get("link", c[2])), key
             assert value("#video-icon","fill") == "rgb(255, 255, 255)", key
             assert value("#modal-inner","background-color") == rgb(c[1]), key
             assert value("#modal-media","background-color") == "rgb(20, 20, 20)", key
@@ -218,10 +218,10 @@ def test():
             assert value("#poll-destructive","color") == "rgb(244, 33, 46)", key
             assert value("#poll-image","background-color") == rgb(c[6]), key
             assert value("#poll-existing-image","background-color") == "rgb(0, 0, 0)", key
-            assert value("#poll-add-icon","fill") == rgb(c[2]), key
-            assert value("#poll-reply","color") == rgb(c[2]), key
+            assert value("#poll-add-icon","fill") == rgb(palette.get("link", c[2])), key
+            assert value("#poll-reply","color") == rgb(palette.get("link", c[2])), key
             assert value("#bookmark-icon","fill") == rgb(c[2]), key
-            assert value("#tweet-more","color") == rgb(c[2]), key
+            assert value("#tweet-more","color") == rgb(palette.get("link", c[2])), key
             assert value("#bookmark-toast","background-color") == rgb(c[2]), key
             assert value("#toast-text","color") == value("#button","color"), key
             assert value("#toast-action","color") == value("#button","color"), key
@@ -315,7 +315,7 @@ def test():
             assert value("#settings-indicator","border-right-color") == rgb(c[2]), key
             assert value("#subscribe","background-color") == rgb(c[2]), key
             assert value("#write","background-color") == rgb(c[2]), key
-            assert value("#done","color") == rgb(c[2]), key
+            assert value("#done","color") == rgb(palette.get("link", c[2])), key
             assert value("#checkbox","background-color") == rgb(c[2]), key
             page.locator("#focused-search").focus()
             assert value("#search-shell","border-top-color") == rgb(c[2]), key
@@ -578,7 +578,7 @@ def test():
         page.set_viewport_size({"width":360,"height":700})
         assert page.locator("#post").is_visible()
         browser.close()
-        print("PASS: Standalone CSS: 12 palettes, 9 independent overrides, focused search, navigation, embedded light DOM, semantic colors, 25 independent visibility controls, inherited primitive aliases and literal shadow boundary in synthetic browser fixture (" + engine + ")")
+        print("PASS: Standalone CSS: 13 palettes, 9 independent overrides, focused search, navigation, embedded light DOM, semantic colors, 25 independent visibility controls, inherited primitive aliases and literal shadow boundary in synthetic browser fixture (" + engine + ")")
 
 
 if __name__ == "__main__":

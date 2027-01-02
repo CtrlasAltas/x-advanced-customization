@@ -2,6 +2,12 @@
 
 All notable changes to X — Advanced Customization will be documented here.
 
+## 0.1.1-alpha.6 — candidate (2027-01-02)
+
+- Add Cyber Butterfly, a dark preset inspired by sampled midnight-blue, electric cyan, icy white and dusty pink colors. Cyan accents, pink links and rose selected states are independently customizable through existing controls.
+- Preserve the original twelve palettes and all Alpha 5 CSS behavior; Alpha 5 passed maintainer live review.
+- Expand palette and contrast tests; refresh the illustrative palette chart. Reference image is not distributed.
+
 ## 0.1.1-alpha.5 — candidate (2027-01-02)
 
 - Theme ordinary blue account verification marks using the configured accent in the feed, sidebar and other audited account rows. Preserve gold/gray account categories and unrelated artwork.

@@ -77,13 +77,14 @@ class ConfigurationTests(unittest.TestCase):
         palettes = json.loads(PALETTES.read_text(encoding="utf-8"))
         options, _ = read_usercss()
         self.assertEqual(set(options["xacPreset"][1]), set(palettes))
-        self.assertEqual(len(palettes), 12)
+        self.assertEqual(len(palettes), 13)
         names = ["bg", "surface", "accent", "text", "muted", "border", "selected", "selected-text", "warning"]
         for key, palette in palettes.items():
             with self.subTest(preset=key):
                 expanded = expand({"xacPreset": key})
                 for name, value in zip(names, palette["colors"]):
                     self.assertIn(f"--xac-preset-{name}:{value};", expanded)
+                self.assertIn(f"--xac-preset-link:{palette.get('link', palette['colors'][2])};", expanded)
                 self.assertIn("--xac-scheme:" + ("dark" if palette["dark"] else "light") + ";", expanded)
 
     def test_independent_colors(self):
@@ -158,7 +159,8 @@ class ConfigurationTests(unittest.TestCase):
         for key,p in palettes.items():
             bg,surface,accent,text,muted,border,selected,selected_text,warning = p["colors"]
             ratios = [contrast(text,surface),contrast(muted,surface),
-                      contrast(accent,surface),contrast(selected_text,selected)]
+                      contrast(accent,surface),contrast(selected_text,selected),
+                      contrast(p.get("link",accent),surface)]
             if key == "black-terminal-green":
                 # Artistic legacy palette, intentionally unchanged. Record the
                 # limitations without silently changing the shared theme colors.

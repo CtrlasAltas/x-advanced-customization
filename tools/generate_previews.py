@@ -19,25 +19,30 @@ def start(title,sub):
     text(48,30,"X — ADVANCED CUSTOMIZATION",22,ACCENT,True)
     text(48,67,title,53,WHITE,True);text(50,139,sub,23,MUTED)
 def save(name):
-    text(50,H-48,"CtrlasAltas  •  v0.1.0  •  Illustrative mockup, not a live screenshot",18,MUTED)
+    version="v0.1.1-alpha.6" if name=="theme-palettes.png" else "v0.1.0"
+    text(50,H-48,f"CtrlasAltas  •  {version}  •  Illustrative mockup, not a live screenshot",18,MUTED)
     im.save(ROOT/'assets'/name,optimize=True)
-start("12 built-in palettes","Choose a preset, then customize each color individually.")
+start(f"{len(P)} built-in palettes","Choose a preset, then customize each color individually.")
 for i,(key,pal) in enumerate(P.items()):
-    x=48+(i%4)*381;y=198+(i//4)*286
+    row,col=divmod(i,5)
+    count=min(5,len(P)-row*5)
+    x=(W-(count*300-10))//2+col*300;y=198+row*286
     bg,sur,acc,tx,mut,bd,sel,st,warn=pal['colors']
     btn="#FFFFFF" if key in ['daylight','blush-pink','black-terminal-green'] else "#000000"
-    box(x,y,360,264,bg,bd,17)
+    box(x,y,290,264,bg,bd,17)
     # external label contrast retained even in the intentionally dim terminal palette
-    box(x+10,y+10,340,42,"#182224",None,10)
+    box(x+10,y+10,270,42,"#182224",None,10)
     text(x+21,y+19,pal['label'],19 if len(pal['label'])>17 else 22,WHITE,True)
-    box(x+16,y+64,328,141,sur,bd,10)
+    box(x+16,y+64,258,150,sur,bd,10)
     text(x+29,y+75,"Sample headline",22,tx,True)
     text(x+29,y+109,"Secondary text · 2 min",16,mut)
-    box(x+29,y+147,112,40,acc,None,18);text(x+48,y+156,"Action",17,btn,True)
-    box(x+155,y+147,164,40,sel,None,10);text(x+170,y+156,"Selected",17,st)
-    for j,c in enumerate([bg,sur,acc,tx,mut,bd]):
-        box(x+16+j*55,y+215,49,32,c,"#63746c",6)
+    text(x+29,y+192,"Sample link",15,pal.get("link",acc))
+    box(x+29,y+147,98,40,acc,None,18);text(x+41,y+156,"Action",17,btn,True)
+    box(x+135,y+147,125,40,sel,None,10);text(x+148,y+156,"Selected",17,st)
+    for j,c in enumerate([bg,sur,acc,tx,mut,pal.get("link",acc)]):
+        box(x+16+j*43,y+215,38,32,c,"#63746c",6)
 save("theme-palettes.png")
+W,H=1600,1120
 start("Make it yours","A guide to the settings exposed in Stylus — choose presets or fine-tune individual controls.")
 # Window-style layout; intentionally distinct from the extension's actual UI
 box(48,204,1504,828,"#182224","#3a534a",24)

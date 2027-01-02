@@ -119,6 +119,22 @@
       "#F1C47C"
     ]
   },
+  "cyber-butterfly": {
+    "label": "Cyber Butterfly",
+    "dark": true,
+    "colors": [
+      "#081118",
+      "#0C2633",
+      "#21C7E3",
+      "#DDF7F7",
+      "#9BBCCB",
+      "#1B4D61",
+      "#563047",
+      "#F5DAE9",
+      "#F1C47C"
+    ],
+    "link": "#E99CC9"
+  },
   "magenta": {
     "label": "Magenta",
     "dark": true,

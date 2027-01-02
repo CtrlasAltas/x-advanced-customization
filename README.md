@@ -2,11 +2,11 @@
 
 Customize X/Twitter with an original, standalone **Stylus UserCSS**, designed and tested with Firefox.
 
-[![Twelve available palettes — illustrative mockup](assets/theme-palettes.png)](assets/theme-palettes.png)
+[![Thirteen available palettes — illustrative mockup](assets/theme-palettes.png)](assets/theme-palettes.png)
 
 **Stable v0.1.0** · GPL-3.0-only
 
-Candidate branch 0.1.1-alpha.5: right-sidebar module visibility, translucent search pill, circular navigation states and themed blue verification badges. The stable link below is unchanged.
+Candidate branch 0.1.1-alpha.6: adds Cyber Butterfly, a dark cyan-and-pink palette inspired by a cyberpunk reference image. Alpha 5 passed live review. The stable link below is unchanged.
 
 ## Install
 
@@ -20,7 +20,7 @@ Install from one online source only to receive updates. Disable other conflictin
 
 [![Customization settings — illustrative mockup](assets/customization-options.png)](assets/customization-options.png)
 
-- **12 presets:** Original, AMOLED, Daylight, Ember, Hazard, Terminal, Jade, Arctic, Magenta, Dusty Rose, Blush Pink, Black Terminal Green.
+- **13 presets (candidate):** Original, AMOLED, Daylight, Ember, Hazard, Terminal, Jade, Arctic, Cyber Butterfly, Magenta, Dusty Rose, Blush Pink, Black Terminal Green.
 - **9 independent color roles:** page, cards, accent, link, border, popup, button text, primary font and secondary font. Choose Custom as a role's source to use its picker.
 - Font family, custom font family, post/input font size and font colors.
 - Candidate: shared timeline banner and sidebar search opacity (0–100%) and backdrop blur (0–40 px).
@@ -32,7 +32,7 @@ Both illustrations are purpose-built configuration/palette mockups, not screensh
 
 ## Compatibility and feedback
 
-The maintainer confirmed the Alpha 14 candidate works in live Firefox/Stylus before this stable release. Automated synthetic Firefox checks cover all twelve presets; these are not exhaustive tests of the live website. X may change its interface or reset colors inside isolated components. Black Terminal Green intentionally uses subdued contrast; custom colors can improve readability. Native status colors, media, and interaction behavior are preserved where possible.
+The maintainer confirmed the Alpha 14 candidate works in live Firefox/Stylus before this stable release. Automated synthetic Firefox checks cover all thirteen candidate presets; these are not exhaustive tests of the live website. X may change its interface or reset colors inside isolated components. Black Terminal Green intentionally uses subdued contrast; custom colors can improve readability. Native status colors, media, and interaction behavior are preserved where possible.
 
 [Report an issue](https://github.com/CtrlasAltas/x-advanced-customization/issues/new) with your browser and Stylus versions, preset, affected interface and a privacy-redacted screenshot. Never include sign-in information, cookies or private messages.
 
