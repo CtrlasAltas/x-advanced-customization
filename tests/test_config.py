@@ -133,16 +133,16 @@ class ConfigurationTests(unittest.TestCase):
             else:
                 self.assertGreaterEqual(min(ratios), 4.5, (key, ratios))
 
-    def test_shadow_bridge_manifest_scope(self):
-        manifest = json.loads((ROOT / "tools/shadow-bridge/manifest.json").read_text())
-        self.assertEqual(len(manifest["content_scripts"]), 1)
-        script = manifest["content_scripts"][0]
-        self.assertEqual(script["matches"], ["https://x.com/*","https://*.x.com/*",
-                                            "https://twitter.com/*","https://*.twitter.com/*"])
-        self.assertEqual(script["js"], ["bridge.js"])
-        self.assertFalse(script.get("all_frames", False))
-        for key in ("permissions","host_permissions","background","web_accessible_resources"):
-            self.assertNotIn(key, manifest)
+    def test_standalone_usercss(self):
+        _, body = read_usercss()
+        self.assertIn('--x-bg-primary: var(--xac-bg)', body)
+        self.assertIn('--x-fg-primary: var(--xac-text)', body)
+        # No script import, extension dependency or external stylesheet.
+        self.assertNotRegex(body, r"(?i)@import|javascript:|moz-extension:")
+        fixture = (ROOT / "tests" / "browser_fixture.py").read_text()
+        self.assertNotIn("run_extension_fixture", fixture)
+        self.assertNotIn("bridge.js", fixture)
+        self.assertFalse((ROOT / "tools/shadow-bridge").exists())
 
     def test_all_variables_referenced(self):
         options, body = read_usercss()

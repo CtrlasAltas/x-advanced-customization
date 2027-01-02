@@ -4,7 +4,6 @@ Not a live-X or Firefox/Stylus test. SPDX-License-Identifier: GPL-3.0-only
 """
 import json
 import os
-from pathlib import Path
 from playwright.sync_api import sync_playwright
 from test_config import PALETTES, expand, unscoped_fixture_css
 
@@ -18,7 +17,7 @@ HTML = """<!doctype html><meta charset="utf-8"><title>UserCSS fixture</title>
   <a href="/notifications"><svg id="navigation-icon" class="r-1nao33i"><path d="M0 0h8v8z"/></svg><span class="r-l5o3uw" id="badge">1</span></a>
   <a id="home" href="/" aria-current="page">Home</a>
   <a id="hover-row" role="link" class="r-1habvwh" href="/explore"><div id="hover-pill" class="r-xyw6el" style="border-radius:9999px;padding:8px">Explore</div></a>
-  <a id="grok" href="/i/grok">Grok</a>
+  <a id="grok" href="/i/grok">Grok</a><div><a id="hover-row-variant" role="link" href="/explore"><div id="hover-pill-variant" class="r-xyw6el" style="border-radius:9999px;padding:8px">Explore variant</div></a></div>
   <a id="premium" href="/i/premium_sign_up">Premium</a>
   <a id="compose" data-testid="SideNav_NewTweet_Button" href="/compose/post"><span>Post</span></a>
 </nav></header><main role="main"><div data-testid="primaryColumn">
@@ -52,9 +51,9 @@ HTML = """<!doctype html><meta charset="utf-8"><title>UserCSS fixture</title>
  <div class="r-1rnoaur r-1p0dtai"><div id="drafts" class="r-16y2uox r-kemksi">Drafts</div></div>
  <div id="article-start" class="r-kemksi r-jzhu7e r-1xk7izq"><a id="write" role="link" href="/compose/articles" class="r-1j93nrh r-k200y" style="background-color: rgb(29, 155, 240)"><span>Write</span></a></div>
  </section>
- <div data-testid="primaryColumn" class="r-th6na"><div class="css-g5y9jx"><div class="app"><div id="creator" style="background:black"><div id="creator-inner" style="background:black"><div id="creator-deep" style="background:black"><h2 id="creator-heading" style="color:var(--x-fg-primary,white)">Creator</h2></div></div></div></div></div></div>
+ <div data-testid="primaryColumn" class="r-th6na"><div class="css-g5y9jx"><div class="app"><div id="creator" style="background:black"><div id="creator-inner" style="background:black"><div id="creator-deep" style="background:black"><h2 id="creator-heading" style="--x-fg-primary:white;color:var(--x-fg-primary)">Creator</h2></div></div></div></div></div></div>
  </main><div role="dialog" id="popup">Example popup
- <div id="resilient-search" class="r-1777fci r-1phboty r-rs99b7 r-sdzlij r-1roi411 r-kemksi" style="border:1px solid rgb(29,155,240);background:black"><div class="r-42olwf" style="background:black"><div><div><div><input id="modal-search-input" style="background:black" placeholder="Search GIFs"></div></div></div></div></div>
+ <div id="resilient-search" class="r-1777fci r-1phboty r-rs99b7 r-sdzlij r-1roi411 r-kemksi" style="border:1px solid rgb(29,155,240);background:black"><div class="r-1phboty r-42olwf r-rs99b7" style="background:black"><div><div class="r-1dqbpge" style="background:black;outline:1px solid blue"><div class="css-146c3p1 r-16dba41" style="background:black;box-shadow:0 0 0 2px blue"><input id="modal-search-input" class="r-30o5oe r-1c4vpko r-1dz5y72" style="background:black" placeholder="Search GIFs"></div></div></div></div></div>
  <div id="modal-inner" class="r-cl2sl0 r-1867qdf">Inner</div><div data-testid="tweetPhoto"><div id="modal-media" class="r-cl2sl0 r-1867qdf">Media</div></div>
  <div data-testid="sheetDialog"><div id="timeline-row" class="r-kemksi r-1el8sus r-1mmae3n">Timeline</div></div>
  <button><div id="done" style="color: rgb(29, 155, 240)">Done</div></button>
@@ -62,7 +61,7 @@ HTML = """<!doctype html><meta charset="utf-8"><title>UserCSS fixture</title>
  <div data-testid="mask" id="mask" style="background-color:rgba(91,112,131,.4)"></div>
  </div>
  <div data-testid="HoverCard"><button id="account-row" data-testid="UserCell" role="button" style="background:rgb(22,24,28)">Account</button><div id="account-divider" class="r-gu4em3" role="separator"></div><a id="account-menu" role="menuitem" href="/settings" style="background:rgb(22,24,28)">Manage</a></div>
- <div data-testid="GrokDrawer"><div><div><div id="grok-composer" class="bg-primary" style="background:black"><div id="grok-input" role="textbox" class="text-primary" contenteditable="true" style="color:white">Ask</div><div><button id="grok-muted" class="text-secondary" style="color:#999;background:transparent">Mode</button><button id="grok-voice" class="voice-action" style="background:white;color:black"><svg id="grok-voice-icon" style="color:black"><path d="M0 0h8v8z"/></svg></button></div></div></div></div></div>
+ <div data-testid="GrokDrawer"><div><div><div id="grok-composer" class="bg-primary" style="background:black"><div id="grok-input" role="textbox" class="text-primary" contenteditable="true" style="--x-fg-primary:white;color:var(--x-fg-primary)">Ask</div><div><button id="grok-muted" class="text-secondary" style="color:#999;background:transparent">Mode</button><button id="grok-voice" class="voice-action" style="background:white;color:black"><span><svg id="grok-voice-icon" role="img" style="color:black"><path d="M0 0h8v8z"/></svg></span></button></div></div></div></div></div>
  <div id="shadow-host"></div><div id="foreign-host"></div>
  <div data-testid="Dropdown"><div class="r-18u37iz r-1awozwy"><a id="menu-link" role="link" href="/settings">Settings</a></div><div id="menu-separator" role="separator" class="r-gu4em3"></div></div>
 </div>"""
@@ -132,6 +131,8 @@ def test():
             assert value("#creator-heading","color") == rgb(c[3]), key
             assert value("#notes-header","background-color") == rgb(c[6]), key
             assert value("#notes-header","color") == rgb(c[7]), key
+            page.locator("#notes-header").evaluate("(e)=>e.classList.remove('r-g2wdr4')")
+            assert value("#notes-header","background-color") == rgb(c[6]), key
             assert value("#grok-composer","background-color") == rgb(c[0]), key
             assert value("#grok-input","color") == rgb(c[3]), key
             assert value("#grok-muted","color") == rgb(c[4]), key
@@ -142,12 +143,15 @@ def test():
             assert value("#resilient-search","background-color") == rgb(c[1]), key
             # Reproduce X's observed focus-time generated class replacement.
             page.locator("#modal-search-input").focus()
-            page.locator("#resilient-search").evaluate("(e)=>{e.classList.remove('r-1roi411','r-kemksi');e.classList.add('r-native-focus')}")
+            page.locator("#resilient-search").evaluate("(e)=>{e.className='r-native-focus';e.style.borderColor='rgb(29,155,240)'}")
             assert value("#resilient-search","background-color") == rgb(c[1]), key
             assert value("#resilient-search","border-top-color") == rgb(c[2]), key
             assert value("#resilient-search","box-shadow") != "none", key
             assert value("#modal-search-input","outline-style") == "none", key
             assert value("#modal-search-input","background-color") == "rgba(0, 0, 0, 0)", key
+            assert value("#resilient-search .r-1dqbpge","outline-style") == "none", key
+            assert value("#resilient-search .css-146c3p1","box-shadow") == "none", key
+            assert value("#account-row","background-color") == rgb(c[1]), key
             page.locator("#account-row").hover()
             assert value("#account-row","background-color") != "rgb(22, 24, 28)", key
             page.locator("#account-menu").hover()
@@ -171,6 +175,9 @@ def test():
             assert value("#hover-row","background-color") == "rgba(0, 0, 0, 0)", key
             assert value("#hover-pill","background-color") != "rgba(0, 0, 0, 0)", key
             assert value("#hover-pill","border-top-left-radius") == "9999px", key
+            page.locator("#hover-pill-variant").hover()
+            assert value("#hover-row-variant","background-color") == "rgba(0, 0, 0, 0)", key
+            assert value("#hover-pill-variant","background-color") != "rgba(0, 0, 0, 0)", key
             assert value("#menu-separator","background-color") == rgb(c[5]), key
             page.locator("#menu-link").hover()
             assert value("#menu-link","background-color") != "rgba(0, 0, 0, 0)", key
@@ -192,34 +199,29 @@ def test():
         assert "linear-gradient" in page.locator("html").evaluate("(e)=>getComputedStyle(e,'::before').backgroundImage")
         assert page.locator("html").evaluate("(e)=>getComputedStyle(e,'::before').filter") == "blur(5px)"
         assert page.locator("html").evaluate("(e)=>getComputedStyle(e,'::before').opacity") == "0.7"
-        # Exercise the actual bridge against a synthetic open shadow root with
-        # reset native tokens, and a foreign root with no X token contract.
+        # Standalone CSS reaches inherited tokens, but cannot override locally
+        # reset tokens inside a shadow root (the real X Chat/Calls audit).
         load({"xacPreset":"magenta"})
         page.evaluate("""() => {
           const shadow = document.querySelector('#shadow-host').attachShadow({mode:'open'});
-          shadow.innerHTML = '<style>.native{--x-bg-primary:#000;--x-fg-primary:#fff;--x-fg-warning:#f80;background:var(--x-bg-primary);color:var(--x-fg-primary)}.warning{color:var(--x-fg-warning)}</style><div class="native">Fixture<span class="warning">Warning</span></div>';
+          shadow.innerHTML = '<style>.inherited{background:var(--x-bg-primary);color:var(--x-fg-primary)}.native{--x-bg-primary:#000;--x-fg-primary:#fff;--x-fg-warning:#f80;background:var(--x-bg-primary);color:var(--x-fg-primary)}.warning{color:var(--x-fg-warning)}</style><div class="inherited">Inherited</div><div class="native">Locally reset<span class="warning">Warning</span></div>';
           const foreign=document.querySelector('#foreign-host').attachShadow({mode:'open'});
           foreign.innerHTML='<div style="background:black">Foreign</div>';
         }""")
-        bridge = Path(__file__).resolve().parents[1] / "tools/shadow-bridge/bridge.js"
-        page.evaluate(bridge.read_text(encoding="utf-8"))
-        assert value("#shadow-host .native","background-color") == rgb(palettes["magenta"]["colors"][0])
-        assert value("#shadow-host .native","color") == rgb(palettes["magenta"]["colors"][3])
+        assert value("#shadow-host .inherited","background-color") == rgb(palettes["magenta"]["colors"][0])
+        assert value("#shadow-host .inherited","color") == rgb(palettes["magenta"]["colors"][3])
+        assert value("#shadow-host .native","background-color") == "rgb(0, 0, 0)"
+        assert value("#shadow-host .native","color") == "rgb(255, 255, 255)"
         assert value("#shadow-host .warning","color") == "rgb(255, 136, 0)"
         assert value("#foreign-host div","background-color") == "rgb(0, 0, 0)"
         page.evaluate("""() => document.documentElement.style.setProperty('--xac-bg','#123456')""")
-        assert value("#shadow-host .native","background-color") == "rgb(18, 52, 86)"
-        page.evaluate("""() => document.documentElement.style.setProperty('--xac-bg','', '')""")
-        page.evaluate("""() => document.querySelectorAll('head style').forEach(e => e.remove())""")
-        page.wait_for_timeout(2800)
+        assert value("#shadow-host .inherited","background-color") == "rgb(18, 52, 86)"
         assert value("#shadow-host .native","background-color") == "rgb(0, 0, 0)"
         page.set_viewport_size({"width":360,"height":700})
         assert page.locator("#post").is_visible()
         browser.close()
-        print("PASS: 12 palettes, 9 independent overrides, semantic states, optional typography, wallpaper and visibility in synthetic browser fixture (" + engine + ")")
-    if engine == "firefox":
-        from extension_fixture import run_extension_fixture
-        run_extension_fixture()
+        print("PASS: Standalone CSS: 12 palettes, 9 independent overrides, focused search, navigation, embedded light DOM, semantic colors and documented shadow boundary in synthetic browser fixture (" + engine + ")")
+
 
 if __name__ == "__main__":
     test()

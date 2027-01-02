@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           X — Advanced Customization
 @namespace      https://github.com/CtrlasAltas/x-advanced-customization
-@version        0.1.0-alpha.7
+@version        0.1.0-alpha.8
 @description    Original customizable appearance for X/Twitter with selectable palettes, independent colors, font and background controls.
 @author         CtrlasAltas
 @homepageURL    https://github.com/CtrlasAltas/x-advanced-customization
@@ -468,70 +468,137 @@
     }
 
 
-    /* 14 — January 2 live audit: keep the search shell matched even when X
-       swaps the generated border/background classes on focus. */
-    #react-root :is(form[role="search"],[role="combobox"],[role="dialog"],[data-testid="HoverCard"],[data-testid="sheetDialog"])
-      .r-1777fci.r-1phboty.r-rs99b7.r-sdzlij:has(> .r-42olwf input) {
+    /* 14 — Search: identify the actual input row, not focus-dependent shell
+       classes or a particular popup route. The ring belongs to its outer pill. */
+    #react-root div:has(> div.r-42olwf.r-rs99b7 input.r-30o5oe) {
         background-color: var(--xac-panel) !important;
         border-color: var(--xac-border) !important;
         border-radius: 9999px !important;
     }
-    #react-root :is(form[role="search"],[role="combobox"],[role="dialog"],[data-testid="HoverCard"],[data-testid="sheetDialog"])
-      .r-1777fci.r-1phboty.r-rs99b7.r-sdzlij:has(> .r-42olwf input):focus-within {
+    #react-root div:has(> div.r-42olwf.r-rs99b7 input.r-30o5oe):focus-within {
         border-color: var(--xac-accent) !important;
         box-shadow: 0 0 0 1px var(--xac-accent) !important;
         outline: none !important;
     }
-    #react-root :is(form[role="search"],[role="combobox"],[role="dialog"],[data-testid="HoverCard"],[data-testid="sheetDialog"])
-      .r-1777fci.r-1phboty.r-rs99b7.r-sdzlij:has(> .r-42olwf input) > .r-42olwf,
-    #react-root :is(form[role="search"],[role="combobox"],[role="dialog"],[data-testid="HoverCard"],[data-testid="sheetDialog"])
-      .r-1777fci.r-1phboty.r-rs99b7.r-sdzlij > .r-42olwf input {
+    #react-root div.r-42olwf.r-rs99b7:has(input.r-30o5oe),
+    #react-root div.r-42olwf.r-rs99b7:has(input.r-30o5oe) :is(.r-1dqbpge,.css-146c3p1.r-16dba41,input.r-30o5oe) {
         background-color: transparent !important;
         border-color: transparent !important;
         box-shadow: none !important;
         outline: none !important;
     }
+    /* Also cover focus on the observed input itself when X moves the input
+       to a different form wrapper. Keep unrelated keyboard focus untouched. */
+    #react-root :is(form[role="search"],[role="dialog"],[role="combobox"],[data-testid="HoverCard"],[data-testid="sheetDialog"])
+      input.r-30o5oe.r-1c4vpko.r-1dz5y72:focus {
+        background-color: transparent !important;
+        border-color: transparent !important;
+        outline: none !important;
+        box-shadow: none !important;
+    }
 
-    /* Community Notes has a separate dark header inside its link card.
-       Keep the status distinct, without changing semantic icon colors. */
-    #react-root main [role="link"] > div.r-1kqtdi0.r-1mmae3n.r-3o4zer.r-eg6o18.r-g2wdr4 {
+    /* Navigation: match the actual inner pill rather than requiring the
+       outer row to be a direct child or carry one generated width class. */
+    #react-root header[role="banner"] nav[role="navigation"]
+      :is(a[role="link"],button[role="button"]):has(> div.r-xyw6el):is(:hover,[aria-current="page"]) {
+        background-color: transparent !important;
+    }
+    #react-root header[role="banner"] nav[role="navigation"]
+      :is(a[role="link"],button[role="button"]):has(> div.r-xyw6el):hover > div.r-xyw6el {
+        background-color: var(--xac-hover) !important;
+        border-radius: 9999px !important;
+    }
+    #react-root header[role="banner"] nav[role="navigation"]
+      :is(a[role="link"],button[role="button"]):has(> div.r-xyw6el)[aria-current="page"]:not(:hover) > div.r-xyw6el {
+        background-color: var(--xac-selected) !important;
+        border-radius: 9999px !important;
+    }
+
+    /* Community Notes: same observed card header on timeline and post. */
+    #react-root [role="link"] > div.r-1kqtdi0.r-1mmae3n.r-3o4zer.r-eg6o18 {
         background-color: var(--xac-selected) !important;
         border-color: var(--xac-border) !important;
         color: var(--xac-selected-text) !important;
     }
 
-    /* Account switcher: full menu rows use a themed opaque hover. */
+    /* Account switcher: cover normal, hover, pressed and keyboard states.
+       Do not recolor avatar artwork or active-account check marks. */
     #react-root [data-testid="HoverCard"]:has([data-testid="UserCell"])
-      :is([data-testid="UserCell"],[role="menuitem"]):is(:hover,:focus-visible) {
+      :is([data-testid="UserCell"],[role="menuitem"]) {
+        background-color: var(--xac-popup) !important;
+    }
+    #react-root [data-testid="HoverCard"]:has([data-testid="UserCell"])
+      :is([data-testid="UserCell"],[role="menuitem"]):is(:hover,:active,:focus-visible) {
         background-color: color-mix(in srgb, var(--xac-popup) 88%, var(--xac-text)) !important;
     }
     #react-root [data-testid="HoverCard"]:has([data-testid="UserCell"]) [role="separator"].r-gu4em3 {
         background-color: var(--xac-border) !important;
     }
 
-    /* Grok drawer is a light-DOM app with its own native color classes. Scope
-       the palette to the observed composer, not the whole site or media. */
-    #react-root [data-testid="GrokDrawer"] div.bg-primary:has([role="textbox"]) {
-        background-color: var(--xac-bg) !important;
-        color: var(--xac-text) !important;
-        border-color: var(--xac-border) !important;
+    /* 15 — Native design tokens: standalone CSS only. Apply inherited
+       variables at the React root, and override local resets in the audited
+       Grok drawer / embedded light-DOM app. CSS cannot cross a shadow root
+       that defines its own token values; no script or companion dependency. */
+    #react-root,
+    #react-root [data-testid="GrokDrawer"],
+    #react-root [data-testid="GrokDrawer"] :where(*),
+    #react-root main [data-testid="primaryColumn"].r-th6na > div.css-g5y9jx > div:not(.css-g5y9jx),
+    #react-root main [data-testid="primaryColumn"].r-th6na > div.css-g5y9jx > div:not(.css-g5y9jx) :where(*) {
+        --x-bg-primary: var(--xac-bg) !important;
+        --x-bg-secondary: var(--xac-surface) !important;
+        --x-bg-tertiary: color-mix(in srgb, var(--xac-surface) 92%, var(--xac-text)) !important;
+        --x-bg-quaternary: color-mix(in srgb, var(--xac-surface) 85%, var(--xac-text)) !important;
+        --x-bg-inputs: var(--xac-surface) !important;
+        --x-bg-sheets: var(--xac-popup) !important;
+        --x-bg-modal: var(--xac-popup) !important;
+        --x-fg-primary: var(--xac-text) !important;
+        --x-fg-secondary: var(--xac-muted) !important;
+        --x-fg-tertiary: var(--xac-muted) !important;
+        --x-fg-inverted: var(--xac-button-text) !important;
+        --x-fg-brand: var(--xac-link) !important;
+        --x-fg-on-brand: var(--xac-button-text) !important;
+        --x-ring: var(--xac-accent) !important;
+        --x-btn-primary: var(--xac-accent) !important;
+        --x-btn-primary-hover: color-mix(in srgb, var(--xac-accent) 90%, var(--xac-text)) !important;
+        --x-btn-primary-pressed: color-mix(in srgb, var(--xac-accent) 80%, var(--xac-text)) !important;
+        --x-btn-secondary: var(--xac-surface) !important;
+        --x-btn-brand: var(--xac-accent) !important;
+        --x-border-normal: var(--xac-border) !important;
+        --x-border-divider: var(--xac-border) !important;
+        --x-border-active: var(--xac-accent) !important;
+        --x-tooltip-bg: var(--xac-popup) !important;
+        --x-tooltip-fg: var(--xac-text) !important;
+        --x-hover-faint: var(--xac-hover) !important;
+        --x-hover-subtle: color-mix(in srgb, var(--xac-text) 10%, transparent) !important;
     }
-    #react-root [data-testid="GrokDrawer"] div.bg-primary:has([role="textbox"]) :is(.text-primary,[role="textbox"]) {
+    #react-root [data-testid="GrokDrawer"] .bg-primary,
+    #react-root main [data-testid="primaryColumn"].r-th6na > div.css-g5y9jx > div:not(.css-g5y9jx) .bg-primary {
+        background-color: var(--xac-bg) !important;
+    }
+    #react-root [data-testid="GrokDrawer"] .bg-secondary,
+    #react-root main [data-testid="primaryColumn"].r-th6na > div.css-g5y9jx > div:not(.css-g5y9jx) .bg-secondary {
+        background-color: var(--xac-surface) !important;
+    }
+    #react-root [data-testid="GrokDrawer"] :is(.text-primary,[role="textbox"]),
+    #react-root main [data-testid="primaryColumn"].r-th6na > div.css-g5y9jx > div:not(.css-g5y9jx) .text-primary {
         color: var(--xac-text) !important;
         caret-color: var(--xac-accent) !important;
     }
-    #react-root [data-testid="GrokDrawer"] div.bg-primary:has([role="textbox"]) .text-secondary,
-    #react-root [data-testid="GrokDrawer"] div.bg-primary:has([role="textbox"]) [role="textbox"]::placeholder {
+    #react-root [data-testid="GrokDrawer"] .text-secondary,
+    #react-root main [data-testid="primaryColumn"].r-th6na > div.css-g5y9jx > div:not(.css-g5y9jx) .text-secondary {
         color: var(--xac-muted) !important;
     }
+
+    /* Audited voice action has an SVG with role=img wrapped in a span.
+       Restrict the fallback to that exact composer control structure. */
     #react-root [data-testid="GrokDrawer"] div.bg-primary:has([role="textbox"])
-      button:last-child:not(.text-primary,.text-secondary,.css-g5y9jx):not(:disabled):not([aria-disabled="true"]):has(svg) {
+      button:not(.text-primary,.text-secondary,.css-g5y9jx):not(:disabled):not([aria-disabled="true"]):has(> span > svg[role="img"]) {
         background-color: var(--xac-accent) !important;
-        color: var(--xac-button-text) !important;
         border-color: var(--xac-accent) !important;
+        color: var(--xac-button-text) !important;
     }
     #react-root [data-testid="GrokDrawer"] div.bg-primary:has([role="textbox"])
-      button:last-child:not(.text-primary,.text-secondary,.css-g5y9jx):not(:disabled):not([aria-disabled="true"]):has(svg) svg:not([role="img"]) {
+      button:not(.text-primary,.text-secondary,.css-g5y9jx):not(:disabled):not([aria-disabled="true"]):has(> span > svg[role="img"]) > span > svg[role="img"] {
         color: var(--xac-button-text) !important;
     }
 }

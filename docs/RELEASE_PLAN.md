@@ -6,7 +6,7 @@
 - Retrieve the current authoritative Once Human Web Timers palette definitions before implementing presets. Preserve the actual colors, and include our Black Terminal Green appearance.
 - Prefer durable semantic selectors when practical; scope rules carefully to X/Twitter domains.
 - Keep configurable options meaningful, modular and independently overrideable.
-- No scripts, analytics or data collection. Let users supply their own background images instead of bundling others' unlicensed assets.
+- Standalone Stylus UserCSS only: no companion extension, userscript, scripts, analytics or data collection. Locally reset Shadow DOM colors that cannot be reached with CSS must be documented instead of hidden or altered with global filters. Let users supply their own background images instead of bundling others' unlicensed assets.
 - Document unthemed or incompatible elements honestly. Keep screenshots privacy-safe.
 
 ## Alpha

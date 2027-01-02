@@ -1,4 +1,4 @@
-# Architecture and quick feature map — Alpha 1 candidate
+# Architecture and quick feature map — Alpha 8 candidate
 
 Canonical source on this candidate branch: `x-advanced-customization.user.css`. It is an original, CSS-only UserCSS with Stylus's USO preprocessor. The stable main target is deliberately not yet published. No scripts, collected data, bundled external images or protected source are used.
 
@@ -20,6 +20,6 @@ The presets preserve the 11 selected Once Human Web Timers palette values and Bl
 
 Configuration uses single-line JSON `@var select` declaration snippets with stable option keys and `@var color/range/text` inputs. Switch any individual color's source to Custom before changing its picker. Default font and visibility choices emit no declarations.
 
-Live X's current DOM and Firefox/Stylus installation have not yet been verified. Semantic selectors are candidate targets and should be checked against the actual affected interface before promotion; avoid generated class names and broad property overrides. User images are optional, supplied by the user, and may be limited by browser/site image rules. The style uses the chosen palette independently of X's own theme settings, so unthemed components may differ until tested.
+Historical privacy-filtered live DOM audits guide the selectors, but the latest candidate has not been verified on live X. Native design tokens are mapped in the light DOM and inherited where a component permits it; an internally reset shadow-root token cannot be overridden by document CSS. No companion extension or script is permitted. Semantic selectors are candidate targets and should be checked against the actual affected interface before promotion; avoid generated class names and broad property overrides. User images are optional, supplied by the user, and may be limited by browser/site image rules. The style uses the chosen palette independently of X's own theme settings, so unthemed components may differ until tested.
 
 See [testing](TESTING.md) and [release plan](RELEASE_PLAN.md).
