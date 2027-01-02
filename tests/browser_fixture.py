@@ -123,6 +123,17 @@ def test():
             load({"xacPreset":key})
             c = palette["colors"]
             assert value("html","background-color") == rgb(c[0]), key
+            # Gradients / glow only for Cyber Butterfly. The layer must
+            # revert to pre-existing author values for every other preset.
+            for target in ("html","#post","#button","#compose","#posted-bubble","#timeline-sticky"):
+                actual=value(target,"background-image")
+                assert ("gradient(" in actual) == palette.get("glass",False),(key,target,actual)
+            assert (value("#button","box-shadow")!="none") == palette.get("glass",False),key
+            assert value("#avatar","background-image")=="none",key
+            assert value("#disabled","background-image")=="none",key
+            if palette.get("glass"):
+                assert value("#button","color")==rgb(palette["button_text"]),key
+
             assert value("#post","background-color") == rgb(c[1]), key
             assert value("#button","background-color") == rgb(c[2]), key
             assert value("#primary","color") == rgb(c[3]), key
@@ -522,6 +533,19 @@ def test():
             assert value("#main-search","backdrop-filter")=="none", key
             page.locator("#right-query").focus()
             assert value("#right-pill","border-top-color")==rgb(palettes[key]["colors"][2]), key
+
+        # Test that Off restores both a native graphic and a native shadow,
+        # rather than forcing flat values on all existing presets.
+        for params in ({"xacPreset":"arctic"},{"xacPreset":"cyber-butterfly","glass-mode":"off"}):
+            load(params)
+            page.add_style_tag(content='#post{background-image:linear-gradient(red,blue)!important} #button{box-shadow:0 0 2px red!important}')
+            assert "gradient(" in value("#post","background-image"), params
+            assert "rgb(255, 0, 0)" in value("#button","box-shadow"), params
+            assert value("html","background-image")=="none", params
+            assert value("#compose","background-image")=="none",params
+        load({"xacPreset":"cyber-butterfly","timeline-opacity":40,"timeline-blur":18})
+        assert value("#timeline-sticky","backdrop-filter")=="blur(18px)"
+        assert "gradient(" in value("#timeline-sticky","background-image")
 
         # Standalone CSS reaches inherited tokens, but cannot override locally
         # reset tokens inside a shadow root (the real X Chat/Calls audit).

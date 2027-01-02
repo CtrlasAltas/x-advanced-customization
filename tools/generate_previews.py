@@ -1,7 +1,7 @@
 """Generate original illustrative previews from the checked-in palette data."""
 from pathlib import Path
 import json
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageColor
 ROOT = Path(__file__).resolve().parents[1]
 P = json.loads((ROOT/'tests/palettes.json').read_text())
 W,H = 1600,1120
@@ -12,6 +12,21 @@ def text(x,y,s,size=22,color=WHITE,bold=False):
     d.text((x,y),s,font=font(size,bold),fill=color)
 def box(x,y,w,h,fill,outline=None,r=14):
     d.rounded_rectangle((x,y,x+w,y+h),radius=r,fill=fill,outline=outline,width=2 if outline else 1)
+def gradbox(x,y,w,h,base,light,pink,outline,r,highlight=.10,shadow=.07):
+    # Small illustrative metallic gradient, not a screenshot.
+    a,b,c=map(ImageColor.getrgb,(base,light,pink))
+    g=Image.new("RGB",(w+1,h+1))
+    pixels=[]
+    for j in range(h+1):
+        for i in range(w+1):
+            u,v=i/w,j/h
+            t=highlight*max(0,1-(u*.65+v*.85))
+            q=shadow*max(0,(u+v-1))
+            pixels.append(tuple(round(A*(1-t-q)+B*t+C*q) for A,B,C in zip(a,b,c)))
+    g.putdata(pixels)
+    mask=Image.new("L",g.size);ImageDraw.Draw(mask).rounded_rectangle((0,0,w,h),radius=r,fill=255)
+    im.paste(g,(x,y),mask)
+    if outline:d.rounded_rectangle((x,y,x+w,y+h),radius=r,outline=outline,width=2)
 def line(x,y,x2,c=LINE):d.line((x,y,x2,y),fill=c,width=2)
 def start(title,sub):
     global im,d
@@ -19,7 +34,7 @@ def start(title,sub):
     text(48,30,"X — ADVANCED CUSTOMIZATION",22,ACCENT,True)
     text(48,67,title,53,WHITE,True);text(50,139,sub,23,MUTED)
 def save(name):
-    version="v0.1.1-alpha.7" if name=="theme-palettes.png" else "v0.1.0"
+    version="v0.1.1-alpha.8" if name=="theme-palettes.png" else "v0.1.0"
     text(50,H-48,f"CtrlasAltas  •  {version}  •  Illustrative mockup, not a live screenshot",18,MUTED)
     im.save(ROOT/'assets'/name,optimize=True)
 start(f"{len(P)} built-in palettes","Choose a preset, then customize each color individually.")
@@ -28,16 +43,20 @@ for i,(key,pal) in enumerate(P.items()):
     count=min(5,len(P)-row*5)
     x=(W-(count*300-10))//2+col*300;y=198+row*286
     bg,sur,acc,tx,mut,bd,sel,st,warn=pal['colors']
-    btn="#FFFFFF" if not pal["dark"] or key == "black-terminal-green" else "#000000"
-    box(x,y,290,264,bg,bd,17)
+    btn=pal.get("button_text","#FFFFFF" if not pal["dark"] or key == "black-terminal-green" else "#000000")
+    if pal.get("glass"):gradbox(x,y,290,264,bg,acc,pal["link"],bd,17)
+    else:box(x,y,290,264,bg,bd,17)
     # external label contrast retained even in the intentionally dim terminal palette
     box(x+10,y+10,270,42,"#182224",None,10)
     text(x+21,y+19,pal['label'],19 if len(pal['label'])>17 else 22,WHITE,True)
-    box(x+16,y+64,258,150,sur,bd,10)
+    if pal.get("glass"):gradbox(x+16,y+64,258,150,sur,acc,pal["link"],bd,10)
+    else:box(x+16,y+64,258,150,sur,bd,10)
     text(x+29,y+75,"Sample headline",22,tx,True)
     text(x+29,y+109,"Secondary text · 2 min",16,mut)
     text(x+29,y+192,"Sample link",15,pal.get("link",acc))
-    box(x+29,y+147,98,40,acc,None,18);text(x+41,y+156,"Action",17,btn,True)
+    if pal.get("glass"):gradbox(x+29,y+147,98,40,acc,"#ffffff",pal["link"],None,18,.27,.22)
+    else:box(x+29,y+147,98,40,acc,None,18)
+    text(x+41,y+156,"Action",17,btn,True)
     box(x+135,y+147,125,40,sel,None,10);text(x+148,y+156,"Selected",17,st)
     for j,c in enumerate([bg,sur,acc,tx,mut,pal.get("link",acc)]):
         box(x+16+j*43,y+215,38,32,c,"#63746c",6)

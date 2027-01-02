@@ -121,19 +121,21 @@
   },
   "cyber-butterfly": {
     "label": "Cyber Butterfly",
-    "dark": false,
+    "dark": true,
     "colors": [
-      "#BBCBD3",
-      "#AFE0EA",
-      "#125A6D",
-      "#173943",
-      "#36545F",
-      "#80A9B8",
-      "#E9B5CE",
-      "#4C2940",
-      "#884822"
+      "#435363",
+      "#31576A",
+      "#A9F2FC",
+      "#ECF7FA",
+      "#D6E5EA",
+      "#557583",
+      "#744B67",
+      "#FCE4EF",
+      "#F7D09C"
     ],
-    "link": "#80325E"
+    "link": "#FFD2E7",
+    "button_text": "#102E3C",
+    "glass": true
   },
   "magenta": {
     "label": "Magenta",

@@ -85,6 +85,8 @@ class ConfigurationTests(unittest.TestCase):
                 for name, value in zip(names, palette["colors"]):
                     self.assertIn(f"--xac-preset-{name}:{value};", expanded)
                 self.assertIn(f"--xac-preset-link:{palette.get('link', palette['colors'][2])};", expanded)
+                if "button_text" in palette:
+                    self.assertIn(f"--xac-preset-button-text:{palette['button_text']};", expanded)
                 self.assertIn("--xac-scheme:" + ("dark" if palette["dark"] else "light") + ";", expanded)
 
     def test_independent_colors(self):
@@ -111,6 +113,17 @@ class ConfigurationTests(unittest.TestCase):
                       "font-family:var(--xac-user-font) !important;","font-size:var(--xac-user-font-size) !important;",
                       "display:none !important;"):
             self.assertIn(value, custom)
+
+    def test_optional_glass(self):
+        options, _ = read_usercss()
+        self.assertEqual(options["glass-mode"][2], "preset")
+        for key in options["xacPreset"][1]:
+            css = expand({"xacPreset":key})
+            self.assertEqual("--xac-glass-canvas:radial-gradient" in css,key=="cyber-butterfly")
+        off=expand({"xacPreset":"cyber-butterfly","glass-mode":"off"})
+        self.assertIn("--xac-glass-canvas:initial;",off)
+        self.assertIn("--xac-glass-button-shadow:initial;",off)
+        self.assertIn("@layer xac-glass",off)
 
     def test_timeline_banner_controls(self):
         options, _ = read_usercss()
@@ -163,7 +176,13 @@ class ConfigurationTests(unittest.TestCase):
                       contrast(p.get("link",accent),surface)]
             if key == "cyber-butterfly":
                 ratios += [contrast(c,bg) for c in (text,muted,accent,p.get("link",accent))]
-                ratios += [contrast("#FFFFFF",accent)]
+                ratios += [contrast(p["button_text"],accent)]
+                # Conservative bright-edge bound: canvas 10% cyan + 6% pink
+                # never fully overlap in actual gradients; check 11% cyan.
+                def mix(a,b,f):
+                    return "#" + "".join(f"{round(int(a[i:i+2],16)*(1-f)+int(b[i:i+2],16)*f):02x}" for i in (1,3,5))
+                for base in (bg,surface):
+                    ratios += [contrast(c,mix(base,accent,.11)) for c in (text,muted,accent,p["link"])]
             if key == "black-terminal-green":
                 # Artistic legacy palette, intentionally unchanged. Record the
                 # limitations without silently changing the shared theme colors.
