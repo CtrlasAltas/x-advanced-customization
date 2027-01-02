@@ -303,23 +303,28 @@ def test():
         load({"xacPreset":"magenta"})
         page.evaluate("""() => {
           const shadow = document.querySelector('#shadow-host').attachShadow({mode:'open'});
-          shadow.innerHTML = '<style>.inherited{background:var(--x-bg-primary);color:var(--x-fg-primary)}.native{--x-bg-primary:#000;--x-fg-primary:#fff;--x-fg-warning:#f80;background:var(--x-bg-primary);color:var(--x-fg-primary)}.warning{color:var(--x-fg-warning)}</style><div class="inherited">Inherited</div><div class="native">Locally reset<span class="warning">Warning</span></div>';
+          shadow.innerHTML = '<style>.inherited{background:var(--x-bg-primary);color:var(--x-fg-primary)}.native{--x-bg-primary:#000;--x-fg-primary:#fff;--x-fg-warning:#f80;background:var(--x-bg-primary);color:var(--x-fg-primary)}.warning{color:var(--x-fg-warning)}.primitive{--x-bg-primary:var(--x-black);--x-fg-primary:var(--x-white);--x-bg-inputs:var(--x-neutral-900);background:var(--x-bg-primary);color:var(--x-fg-primary)}.primitive-input{background:var(--x-bg-inputs);color:var(--x-neutral-400)}</style><div class="inherited">Inherited</div><div class="primitive">Primitive alias<div class="primitive-input">Input</div></div><div class="native">Locally reset<span class="warning">Warning</span></div>';
           const foreign=document.querySelector('#foreign-host').attachShadow({mode:'open'});
           foreign.innerHTML='<div style="background:black">Foreign</div>';
         }""")
         assert value("#shadow-host .inherited","background-color") == rgb(palettes["magenta"]["colors"][0])
         assert value("#shadow-host .inherited","color") == rgb(palettes["magenta"]["colors"][3])
+        assert value("#shadow-host .primitive","background-color") == rgb(palettes["magenta"]["colors"][0])
+        assert value("#shadow-host .primitive","color") == rgb(palettes["magenta"]["colors"][3])
+        assert value("#shadow-host .primitive-input","background-color") == rgb(palettes["magenta"]["colors"][1])
+        assert value("#shadow-host .primitive-input","color") == rgb(palettes["magenta"]["colors"][4])
         assert value("#shadow-host .native","background-color") == "rgb(0, 0, 0)"
         assert value("#shadow-host .native","color") == "rgb(255, 255, 255)"
         assert value("#shadow-host .warning","color") == "rgb(255, 136, 0)"
         assert value("#foreign-host div","background-color") == "rgb(0, 0, 0)"
         page.evaluate("""() => document.documentElement.style.setProperty('--xac-bg','#123456')""")
         assert value("#shadow-host .inherited","background-color") == "rgb(18, 52, 86)"
+        assert value("#shadow-host .primitive","background-color") == "rgb(18, 52, 86)"
         assert value("#shadow-host .native","background-color") == "rgb(0, 0, 0)"
         page.set_viewport_size({"width":360,"height":700})
         assert page.locator("#post").is_visible()
         browser.close()
-        print("PASS: Standalone CSS: 12 palettes, 9 independent overrides, focused search, navigation, embedded light DOM, semantic colors and documented shadow boundary in synthetic browser fixture (" + engine + ")")
+        print("PASS: Standalone CSS: 12 palettes, 9 independent overrides, focused search, navigation, embedded light DOM, semantic colors and inherited primitive aliases and literal shadow boundary in synthetic browser fixture (" + engine + ")")
 
 
 if __name__ == "__main__":

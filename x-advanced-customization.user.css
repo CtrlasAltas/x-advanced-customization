@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           X — Advanced Customization
 @namespace      https://github.com/CtrlasAltas/x-advanced-customization
-@version        0.1.0-alpha.11
+@version        0.1.0-alpha.12
 @description    Original customizable appearance for X/Twitter with selectable palettes, independent colors, font and background controls.
 @author         CtrlasAltas
 @homepageURL    https://github.com/CtrlasAltas/x-advanced-customization
@@ -537,10 +537,37 @@
         background-color: var(--xac-border) !important;
     }
 
+    /* Primitive palette for embedded X applications. Shadow components may
+       declare their own semantic tokens using inherited neutral primitives;
+       supplying the actual color scale in the document avoids trying to
+       override those semantic declarations across a shadow boundary.
+       Reference for the token family: Twitter Dark to Dim (boymoder),
+       https://userstyles.world/style/26534/twitter-dark-to-dim .
+       Independently derived palette mapping; no third-party stylesheet code.
+       Only custom properties here, not universal background/color rules. */
+    :root, body, body :where(*) {
+        --x-black: var(--xac-bg) !important;
+        --x-white: var(--xac-text) !important;
+        --x-neutral-000: var(--xac-text) !important;
+        --x-neutral-050: color-mix(in srgb, var(--xac-text) 95%, var(--xac-muted)) !important;
+        --x-neutral-100: color-mix(in srgb, var(--xac-text) 75%, var(--xac-muted)) !important;
+        --x-neutral-200: color-mix(in srgb, var(--xac-text) 50%, var(--xac-muted)) !important;
+        --x-neutral-300: color-mix(in srgb, var(--xac-text) 25%, var(--xac-muted)) !important;
+        --x-neutral-400: var(--xac-muted) !important;
+        --x-neutral-500: color-mix(in srgb, var(--xac-muted) 65%, var(--xac-border)) !important;
+        --x-neutral-600: color-mix(in srgb, var(--xac-muted) 30%, var(--xac-border)) !important;
+        --x-neutral-700: var(--xac-border) !important;
+        --x-neutral-800: color-mix(in srgb, var(--xac-surface) 75%, var(--xac-border)) !important;
+        --x-neutral-900: var(--xac-surface) !important;
+        --x-neutral-1000: color-mix(in srgb, var(--xac-bg) 80%, var(--xac-surface)) !important;
+        --x-neutral-1100: var(--xac-bg) !important;
+    }
+
     /* 15 — Native design tokens: standalone CSS only. Apply inherited
        variables at the React root, and override local resets in the audited
        Grok drawer / embedded light-DOM app. CSS cannot cross a shadow root
-       that defines its own token values; no script or companion dependency. */
+       that defines literal colors; inherited primitives may still be consumed.
+       No script or companion dependency. */
     #react-root,
     #react-root [data-testid="GrokDrawer"],
     #react-root [data-testid="GrokDrawer"] :where(*),

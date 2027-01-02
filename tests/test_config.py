@@ -144,6 +144,17 @@ class ConfigurationTests(unittest.TestCase):
         self.assertNotIn("bridge.js", fixture)
         self.assertFalse((ROOT / "tools/shadow-bridge").exists())
 
+    def test_primitive_palette(self):
+        for preset in json.loads(PALETTES.read_text(encoding="utf-8")):
+            css = expand({"xacPreset": preset})
+            self.assertIn("--x-black: var(--xac-bg) !important", css)
+            self.assertIn("--x-white: var(--xac-text) !important", css)
+            for level in ("000", "050", "100", "200", "300", "400", "500",
+                          "600", "700", "800", "900", "1000", "1100"):
+                self.assertIn("--x-neutral-" + level + ":", css)
+        self.assertIn("--x-neutral-900: var(--xac-surface)", css)
+        self.assertIn("--x-neutral-400: var(--xac-muted)", css)
+
     def test_all_variables_referenced(self):
         options, body = read_usercss()
         found = set(re.findall(r"/\*\[\[([\w-]+)\]\]\*/", body))
