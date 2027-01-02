@@ -2,6 +2,12 @@
 
 All notable changes to X — Advanced Customization will be documented here.
 
+## 0.1.1-alpha.1 — candidate (2027-01-02)
+
+- Theme the initial collapsed Chat launcher, including its icon and border, before the drawer is opened.
+- Remove the opaque timeline tab-list layer so the existing translucent header shows through; retain a translucent selected-tab highlight and native blur/fades.
+- Add synthetic regressions for all twelve palettes, independent popup/text/border overrides and unrelated tabs and buttons. Local configuration tests passed; synthetic Firefox and live Firefox/Stylus review pending.
+
 ## 0.1.0 — stable (2027-01-02)
 
 - First stable standalone Stylus release, promoted from the maintainer-confirmed Alpha 14 candidate. No stylesheet behavior or palette changes during promotion.

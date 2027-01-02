@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           X — Advanced Customization
 @namespace      https://github.com/CtrlasAltas/x-advanced-customization
-@version        0.1.0
+@version        0.1.1-alpha.1
 @description    Original customizable appearance for X/Twitter with selectable palettes, independent colors, font and background controls.
 @author         CtrlasAltas
 @homepageURL    https://github.com/CtrlasAltas/x-advanced-customization
@@ -317,6 +317,18 @@
         border-color: var(--xac-border) !important;
     }
 
+    /* Initial light-DOM floating Chat launcher, before the drawer is mounted.
+       Match the audited fixed drawer and launcher identities, not Chat rows. */
+    #react-root div.r-173mn98.r-1va2g9v > button[aria-label="Chat"].r-173mn98.r-1e5uvyk.r-5zmot {
+        background-color: var(--xac-popup) !important;
+        border-color: var(--xac-border) !important;
+        color: var(--xac-text) !important;
+    }
+    #react-root div.r-173mn98.r-1va2g9v > button[aria-label="Chat"].r-173mn98.r-1e5uvyk.r-5zmot svg:not([role="img"]) {
+        color: var(--xac-text) !important;
+        fill: currentColor !important;
+    }
+
     /* Native blue indicators, status button, and settings toggles. */
     #react-root [role="tab"] .r-hdaws3[style*="background-color: rgb(29, 155, 240)"],
     #react-root nav a .r-l5o3uw,
@@ -358,6 +370,17 @@
        Avatar rings, media controls, verification and reaction colors stay native. */
     #react-root [data-testid="primaryColumn"] .r-1e5uvyk.r-5zmot {
         background-color: color-mix(in srgb, var(--xac-surface) 85%, transparent) !important;
+    }
+    /* Timeline navigation: expose the existing translucent header behind the
+       scrollable tab list, matching the native add-timeline area. Preserve
+       native backdrop-filter, gradient/fade, selection and media carousels. */
+    #react-root [data-testid="primaryColumn"] nav[role="navigation"].r-ndvcnb.r-rull8r
+      [data-testid="ScrollSnap-List"][role="tablist"]:not(article *) {
+        background-color: transparent !important;
+    }
+    #react-root [data-testid="primaryColumn"] nav[role="navigation"].r-ndvcnb.r-rull8r
+      [data-testid="ScrollSnap-List"][role="tablist"]:not(article *) [role="tab"][aria-selected="true"] {
+        background-color: color-mix(in srgb, var(--xac-selected) 65%, transparent) !important;
     }
     #react-root [data-testid="primaryColumn"] nav[role="navigation"]
       button.r-icoktb:is([aria-label="Previous"],[aria-label="Next"]) {

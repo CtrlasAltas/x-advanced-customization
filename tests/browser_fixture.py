@@ -21,9 +21,12 @@ HTML = """<!doctype html><meta charset="utf-8"><title>UserCSS fixture</title>
   <a id="premium" href="/i/premium_sign_up">Premium</a>
   <a id="compose" data-testid="SideNav_NewTweet_Button" href="/compose/post"><span>Post</span></a>
 </nav></header><main role="main"><div data-testid="primaryColumn">
- <div role="tablist"><button role="tab" aria-selected="true">Selected<div id="tab-indicator" class="r-hdaws3" style="background-color: rgb(29, 155, 240)"></div></button></div>
+ <div id="ordinary-tabs" role="tablist"><button role="tab" aria-selected="true">Selected<div id="tab-indicator" class="r-hdaws3" style="background-color: rgb(29, 155, 240)"></div></button></div>
  <div id="sticky" class="r-kemksi r-184en5c">Sticky</div>
  <div id="sticky-glass" class="r-1e5uvyk r-5zmot" style="background-color:rgba(0,0,0,.65)">Header</div>
+ <div id="timeline-sticky" class="r-1e5uvyk r-5zmot" style="background-color:rgba(0,0,0,.65);backdrop-filter:blur(12px)">
+   <div><div class="r-qklmqi r-rull8r"><div class="r-bcqeeo"><nav role="navigation" class="r-ndvcnb r-rull8r"><div><div><div id="timeline-tabs" data-testid="ScrollSnap-List" role="tablist"><button id="timeline-selected" role="tab" aria-selected="true">Selected topic</button><button id="timeline-unselected" role="tab" style="background:transparent">Topic</button></div></div></div></nav></div><div class="r-1h3ijdo r-bt5hs4"><button id="timeline-add" style="background:transparent">+</button></div></div></div>
+ </div>
  <nav role="navigation"><button class="r-icoktb" aria-label="Previous" id="scroll-prev" style="background-color:rgba(15,20,25,.75)"><svg id="prev-icon" style="color:white"><path d="M0 0h8v8z"/></svg></button><button class="r-icoktb" aria-label="Next" disabled><svg id="next-icon" style="color:white"><path d="M0 0h8v8z"/></svg></button></nav>
  <form role="search"><div id="search-shell" class="r-kemksi r-1roi411"><svg id="search-icon" class="r-1bwzh9t"><path d="M0 0h8v8z"/></svg><input id="focused-search" role="combobox" data-testid="SearchBox_Search_Input"></div></form>
  <div id="separator" class="r-gu4em3 r-109y4c4"></div>
@@ -42,7 +45,7 @@ HTML = """<!doctype html><meta charset="utf-8"><title>UserCSS fixture</title>
   <span id="semantic" style="color: rgb(249, 24, 128)">Semantic indicator</span>
   <svg id="inline-icon" class="r-1bwzh9t r-ad9o1y"><path d="M0 0h8v8z"/></svg>
   <button class="r-12sks89 r-ad9o1y"><span id="inline-action" style="color: rgb(29, 155, 240)">Translate example</span></button>
-  <nav role="navigation" style="display:flex;gap:8px"><div data-testid="ScrollSnap-List" role="tablist">Images</div>
+  <nav role="navigation" style="display:flex;gap:8px"><div id="media-tabs" data-testid="ScrollSnap-List" role="tablist">Images</div>
     <button id="carousel-prev" class="r-icoktb" aria-label="Previous" style="background:rgba(15,20,25,.75) linear-gradient(black,black);filter:brightness(.5);border:1px solid transparent;border-radius:50%;width:32px;height:32px;position:relative"><div style="background:black;color:white;"><svg id="carousel-prev-icon" style="color:white;width:16px;height:16px"><path d="M0 0h8v8z"/></svg></div></button>
     <button id="carousel-next" data-testid="ScrollSnap-NextButton" aria-label="Next" style="background:rgba(15,20,25,.75);border-radius:50%;width:32px;height:32px"><span style="color:white"><svg id="carousel-next-icon" style="color:white;width:16px;height:16px"><path d="M0 0h8v8z"/></svg></span></button>
     <button id="carousel-disabled" aria-label="Previous" aria-disabled="true" style="background:black;opacity:.5"><svg id="carousel-disabled-icon" style="color:white;width:16px;height:16px"><path d="M0 0h8v8z"/></svg></button>
@@ -75,6 +78,8 @@ HTML = """<!doctype html><meta charset="utf-8"><title>UserCSS fixture</title>
  <div data-testid="mask" id="mask" style="background-color:rgba(91,112,131,.4)"></div>
  </div>
  <div data-testid="HoverCard"><button id="account-row" data-testid="UserCell" role="button" style="background:rgb(22,24,28)">Account</button><div id="account-divider" class="r-gu4em3" role="separator"></div><a id="account-menu" role="menuitem" href="/settings" style="background:rgb(22,24,28)">Manage</a></div>
+ <div class="r-12vffkv"><div class="r-12vffkv"><div class="r-173mn98 r-1va2g9v"><button id="initial-chat-launcher" role="button" aria-label="Chat" class="r-173mn98 r-1e5uvyk r-5zmot" style="background-color:rgba(0,0,0,.65);border:1px solid rgb(75,78,82);backdrop-filter:blur(12px)"><svg id="initial-chat-icon" class="r-1nao33i"><path d="M0 0h8v8z"/></svg></button></div></div></div>
+ <button id="ordinary-chat-button" aria-label="Chat" style="background-color:rgba(0,0,0,.65)">Chat</button>
  <div data-testid="GrokDrawer"><div><div><div id="grok-composer" class="bg-primary" style="background:black"><div id="grok-input" role="textbox" class="text-primary" contenteditable="true" style="--x-fg-primary:white;color:var(--x-fg-primary)">Ask</div><div><button id="grok-muted" class="text-secondary" style="color:#999;background:transparent">Mode</button><button id="grok-voice" class="voice-action" style="background:white;color:black"><span><svg id="grok-voice-icon" role="img" style="color:black"><path d="M0 0h8v8z"/></svg></span></button></div></div></div></div></div>
  <div data-testid="toast" role="alert" class="r-l5o3uw" id="bookmark-toast"><div id="toast-text" style="color:white">Bookmark added</div><button id="toast-action" style="color:white">Add to folder</button></div>
  <div data-testid="toast" role="alert" id="error-toast" style="background:rgb(244,33,46)">An error occurred</div>
@@ -138,6 +143,20 @@ def test():
             assert value("#avatar","background-color") == "rgb(0, 0, 0)", key
             assert value("#verification","fill") == "rgb(29, 155, 240)", key
             assert value("#sticky-glass","background-color") != "rgba(0, 0, 0, 0.65)", key
+            assert value("#initial-chat-launcher","background-color") == rgb(c[1]), key
+            assert value("#initial-chat-launcher","border-top-color") == rgb(c[5]), key
+            assert value("#initial-chat-icon","fill") == rgb(c[3]), key
+            assert value("#initial-chat-launcher","backdrop-filter") == "blur(12px)", key
+            assert value("#ordinary-chat-button","background-color") == "rgba(0, 0, 0, 0.65)", key
+            assert value("#timeline-sticky","background-color") == value("#sticky-glass","background-color"), key
+            assert value("#timeline-sticky","backdrop-filter") == "blur(12px)", key
+            assert value("#timeline-tabs","background-color") == "rgba(0, 0, 0, 0)", key
+            assert value("#timeline-add","background-color") == "rgba(0, 0, 0, 0)", key
+            assert value("#timeline-unselected","background-color") == "rgba(0, 0, 0, 0)", key
+            assert "/ 0.65)" in value("#timeline-selected","background-color"), key
+            assert value("#timeline-selected","color") == rgb(c[7]), key
+            assert value("#ordinary-tabs","background-color") == rgb(c[1]), key
+            assert value("#media-tabs","background-color") == rgb(c[1]), key
             assert value("#scroll-prev","background-color") == rgb(c[1]), key
             assert value("#prev-icon","fill") == rgb(c[3]), key
             assert value("#next-icon","fill") == rgb(c[4]), key
@@ -309,6 +328,12 @@ def test():
         for role,(selector,prop) in override_selectors.items():
             load({"xacPreset":"daylight","mode-"+role:"custom","color-"+role:"#123456"})
             assert value(selector,prop) == "rgb(18, 52, 86)", (role,selector,prop,value(selector,prop))
+            if role == "popup":
+                assert value("#initial-chat-launcher","background-color") == "rgb(18, 52, 86)"
+            if role == "text":
+                assert value("#initial-chat-icon","fill") == "rgb(18, 52, 86)"
+            if role == "border":
+                assert value("#initial-chat-launcher","border-top-color") == "rgb(18, 52, 86)"
         load({"font-mode":"consolas","font-size-mode":"custom","font-size":19,"visibility-grok":"hide",
               "visibility-footer":"hide","wallpaper-mode":"on","wallpaper-image":'linear-gradient(red, blue)',
               "wallpaper-overlay":30,"wallpaper-blur":5,"panel-opacity":85})
