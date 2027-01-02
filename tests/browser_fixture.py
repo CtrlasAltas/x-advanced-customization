@@ -27,7 +27,7 @@ HTML = """<!doctype html><meta charset="utf-8"><title>UserCSS fixture</title>
  <div id="sticky" class="r-kemksi r-184en5c">Sticky</div>
  <div id="sticky-glass" class="r-1e5uvyk r-5zmot" style="background-color:rgba(0,0,0,.65)">Header</div>
  <div id="timeline-sticky" class="r-1e5uvyk r-5zmot" style="background-color:rgba(0,0,0,.65);backdrop-filter:blur(12px)">
-   <div><div class="r-qklmqi r-rull8r"><div class="r-bcqeeo"><nav role="navigation" class="r-ndvcnb r-rull8r"><div><div><div id="timeline-tabs" data-testid="ScrollSnap-List" role="tablist"><button id="timeline-selected" role="tab" aria-selected="true">Selected topic</button><button id="timeline-unselected" role="tab" style="background:transparent">Topic</button></div></div></div></nav></div><div class="r-1h3ijdo r-bt5hs4"><button id="timeline-add" style="background:transparent">+</button></div></div></div>
+   <div><div class="r-qklmqi r-rull8r"><div class="r-bcqeeo"><nav role="navigation" class="r-ndvcnb r-rull8r"><div><div><div id="timeline-tabs" data-testid="ScrollSnap-List" role="tablist"><button id="timeline-selected" role="tab" aria-selected="true">Selected topic</button><button id="timeline-unselected" role="tab" style="background:transparent">Topic</button></div></div></div><div class="r-1537yvj r-184en5c r-orgf3d"><button id="timeline-prev" class="r-icoktb" style="background:black"><svg id="timeline-prev-icon" class="r-jwli3a" width="12" height="12"><path d="M0 0h8v8z"/></svg></button></div><div data-testid="ScrollSnap-NextButton"><button id="timeline-next" style="background:black">Next</button></div></nav></div><div class="r-1h3ijdo r-bt5hs4"><button id="timeline-add" style="background:transparent">+</button></div></div></div>
  </div>
  <nav role="navigation"><button class="r-icoktb" aria-label="Previous" id="scroll-prev" style="background-color:rgba(15,20,25,.75)"><svg id="prev-icon" style="color:white"><path d="M0 0h8v8z"/></svg></button><button class="r-icoktb" aria-label="Next" disabled><svg id="next-icon" style="color:white"><path d="M0 0h8v8z"/></svg></button></nav>
  <form role="search"><div id="search-shell" class="r-kemksi r-1roi411"><svg id="search-icon" class="r-1bwzh9t"><path d="M0 0h8v8z"/></svg><input id="focused-search" role="combobox" data-testid="SearchBox_Search_Input"></div></form>
@@ -65,7 +65,7 @@ HTML = """<!doctype html><meta charset="utf-8"><title>UserCSS fixture</title>
  <input id="input" type="text" placeholder="Example" value="Example">
  <button data-testid="tweetButton" id="button"><span>Action</span></button>
  <button data-testid="tweetButtonInline" id="disabled" disabled style="background-color: rgb(100, 100, 100)">Disabled</button>
- </div><aside data-testid="sidebarColumn"><section>Sidebar</section><h2 id="sidebar-title" class="r-jwli3a">Heading</h2><div data-testid="UserCell"><button id="native-follow" style="background-color: rgb(239, 243, 244)"><span>Follow</span></button></div><nav aria-label="Footer" id="footer">Footer</nav></aside>
+ </div><aside data-testid="sidebarColumn"><section>Sidebar</section><nav role="navigation"><div data-testid="ScrollSnap-List">Outside feed</div><button id="sidebar-carousel" aria-label="Next" style="background:black">Next</button><button id="sidebar-carousel-other" style="background:black">Other</button></nav><h2 id="sidebar-title" class="r-jwli3a">Heading</h2><div data-testid="UserCell"><button id="native-follow" style="background-color: rgb(239, 243, 244)"><span>Follow</span></button></div><nav aria-label="Footer" id="footer">Footer</nav></aside>
  <section role="region">
  <div id="settings-header" class="r-1e5uvyk r-1h3ijdo r-5zmot" style="background-color:rgba(0,0,0,.65)">Header</div>
  <div role="tablist"><div class="r-g2wdr4"><div id="settings-indicator" class="r-184en5c r-1p0dtai r-633pao" style="border-right:2px solid rgb(29,155,240)">Setting</div></div></div>
@@ -95,7 +95,7 @@ HTML = """<!doctype html><meta charset="utf-8"><title>UserCSS fixture</title>
  <div id="profile-edit-card" class="r-1xfd6ze r-g2wdr4 r-labphf" style="background:rgb(22,24,28)"><button id="profile-edit-photo" class="r-1qi8awa r-2yi16" style="background-color: rgb(51, 54, 57)"><span>Edit photo</span></button></div>
  <div id="profile-input-shell" class="r-1roi411" style="border-radius:4px"><input id="profile-input" class="r-30o5oe r-homxoj" value="Name"></div><div id="profile-bio-shell" class="r-1roi411" style="border-radius:4px"><textarea id="profile-bio" class="r-30o5oe r-homxoj">Bio</textarea></div></div>
  <div role="dialog" id="offer-dialog"><div id="offer-panel" class="bg-primary dark:bg-secondary" style="background:rgb(20,20,20);color:white"><div><div><span id="offer-price" class="text-primary" style="color:white">1</span></div><div><button id="offer-cta" style="background:white;color:black"><span id="offer-cta-label" style="color:black">Choose</span></button></div><button id="offer-details" class="text-primary" style="background:transparent;color:white">Details</button></div><ul><li><span class="text-primary">Feature</span><span id="offer-description" class="text-secondary" style="color:rgb(153,153,153)">Description</span><span id="offer-art" style="background:white">Logo art</span></li></ul></div></div>
- <div role="dialog" id="media-dialog"><div id="media-layout" class="r-11yh6sk r-18u37iz r-buy8e9" style="background:rgba(0,0,0,.9)"><div class="r-16y2uox r-1wbh5a2"><div id="media-canvas" class="r-11yh6sk r-buy8e9" style="background-color:rgba(0, 0, 0, 0.9)"><div data-testid="tweetPhoto" id="viewer-photo" style="background:rgb(20,20,20)"><div data-testid="videoPlayer"><button id="viewer-video-button" class="r-1qi8awa r-2yi16 r-sdzlij" style="background-color: rgba(0, 0, 0, 0.75)"><svg id="viewer-video-icon" style="color:white"><path d="M0 0h8v8z"/></svg></button></div></div><button id="viewer-close" class="r-1qi8awa r-2yi16 r-sdzlij" style="background-color: rgba(0, 0, 0, 0.75)"><svg id="viewer-icon" style="color:white"><path d="M0 0h8v8z"/></svg></button><div role="group" class="r-10m99ii r-h3s6tt"><button data-testid="reply"><div id="viewer-action" style="color: rgb(255, 255, 255)"><svg id="viewer-action-icon"><path d="M0 0h8v8z"/></svg><span id="viewer-count">10</span></div></button><button data-testid="unlike"><div id="viewer-liked" style="color: rgb(249, 24, 128)">Liked</div></button><button data-testid="unretweet"><div id="viewer-reposted" style="color: rgb(0, 186, 124)">Reposted</div></button></div></div></div><div id="media-replies" class="r-1dqxon3 r-1hycxz r-th6na r-kemksi"></div></div></div>
+ <div role="dialog" id="media-dialog"><div id="media-layout" class="r-11yh6sk r-18u37iz r-buy8e9" style="background:rgba(0,0,0,.9)"><div class="r-16y2uox r-1wbh5a2"><div id="media-canvas" class="r-11yh6sk r-buy8e9" style="background-color:rgba(0, 0, 0, 0.9)"><div data-testid="tweetPhoto" id="viewer-photo" style="background:rgb(20,20,20)"><div data-testid="videoPlayer"><button id="viewer-video-button" class="r-1qi8awa r-2yi16 r-sdzlij" style="background-color: rgba(0, 0, 0, 0.75)"><svg id="viewer-video-icon" style="color:white"><path d="M0 0h8v8z"/></svg></button></div></div><button id="viewer-next" aria-label="Next photo" style="background:rgb(0,0,0)"><svg id="viewer-next-icon" width="12" height="12" style="color:white"><path d="M0 0h8v8z"/></svg></button><button id="viewer-close" class="r-1qi8awa r-2yi16 r-sdzlij" style="background-color: rgba(0, 0, 0, 0.75)"><svg id="viewer-icon" style="color:white"><path d="M0 0h8v8z"/></svg></button><div role="group" class="r-10m99ii r-h3s6tt"><button data-testid="reply"><div id="viewer-action" style="color: rgb(255, 255, 255)"><svg id="viewer-action-icon"><path d="M0 0h8v8z"/></svg><span id="viewer-count">10</span></div></button><button data-testid="unlike"><div id="viewer-liked" style="color: rgb(249, 24, 128)">Liked</div></button><button data-testid="unretweet"><div id="viewer-reposted" style="color: rgb(0, 186, 124)">Reposted</div></button></div></div></div><div id="media-replies" class="r-1dqxon3 r-1hycxz r-th6na r-kemksi"></div></div></div>
  <div id="shadow-host"></div><div id="foreign-host"></div>
  <div data-testid="Dropdown"><div class="r-18u37iz r-1awozwy"><a id="menu-link" role="link" href="/settings">Settings</a></div><div id="menu-separator" role="separator" class="r-gu4em3"></div></div>
 </div>"""
@@ -161,6 +161,11 @@ def test():
             assert value("#timeline-sticky","backdrop-filter") == "blur(12px)", key
             assert value("#timeline-tabs","background-color") == "rgba(0, 0, 0, 0)", key
             assert value("#timeline-add","background-color") == "rgba(0, 0, 0, 0)", key
+            assert value("#timeline-prev","background-color") == rgb(c[2]), key
+            assert value("#timeline-next","background-color") == rgb(c[2]), key
+            assert value("#timeline-prev-icon","fill") == value("#button","color"), key
+            assert value("#sidebar-carousel","background-color") == rgb(c[2]), key
+            assert value("#sidebar-carousel-other","background-color") == "rgb(0, 0, 0)", key
             assert value("#timeline-unselected","background-color") == "rgba(0, 0, 0, 0)", key
             assert "/ 0.65)" in value("#timeline-selected","background-color"), key
             assert value("#timeline-selected","color") == rgb(c[7]), key
@@ -259,6 +264,8 @@ def test():
             assert value("#media-replies","background-color") == rgb(c[1]), key
             assert value("#viewer-photo","background-color") == "rgb(20, 20, 20)", key
             assert value("#viewer-close","background-color") == rgb(c[1]), key
+            assert value("#viewer-next","background-color") == rgb(c[1]), key
+            assert value("#viewer-next-icon","fill") == rgb(c[3]), key
             assert value("#viewer-icon","fill") == rgb(c[3]), key
             assert value("#viewer-action-icon","fill") == rgb(c[3]), key
             assert value("#viewer-count","color") == rgb(c[3]), key
@@ -325,6 +332,20 @@ def test():
             assert value("#menu-separator","background-color") == rgb(c[5]), key
             page.locator("#menu-link").hover()
             assert value("#menu-link","background-color") != "rgba(0, 0, 0, 0)", key
+            for control in ("#timeline-prev","#timeline-next","#sidebar-carousel","#carousel-prev"):
+                btn=page.locator(control)
+                btn.hover()
+                hover=value(control,"background-color")
+                assert hover != "rgb(0, 0, 0)", (key,control)
+                page.mouse.down()
+                assert value(control,"background-color") != hover, (key,control)
+                page.mouse.up()
+            page.locator("#viewer-next").hover()
+            assert value("#viewer-next","background-color") == rgb(c[6]), key
+            assert value("#viewer-next-icon","fill") == rgb(c[7]), key
+            page.mouse.down()
+            assert value("#viewer-next","background-color") != rgb(c[6]), key
+            page.mouse.up()
             page.locator("#carousel-prev").hover()
             assert value("#carousel-prev","background-color") != "rgb(0, 0, 0)", key
             assert value("#carousel-prev-icon","fill") == value("#button span","color"), key
@@ -484,7 +505,12 @@ def test():
             assert value("#right-search","background-color")=="rgba(0, 0, 0, 0)", key
             assert value("#right-search","box-shadow")=="none", key
             assert value("#right-search","backdrop-filter")=="none", key
-            assert "/ 0.4)" in value("#right-pill","background-color"), key
+            rgba=page.locator("#right-pill").evaluate("""e => {
+                const c=document.createElement('canvas').getContext('2d');
+                c.fillStyle=getComputedStyle(e).backgroundColor; c.fillRect(0,0,1,1);
+                return c.getImageData(0,0,1,1).data[3]/255;
+            }""")
+            assert abs(rgba-.4)<.005, (key,value("#right-pill","background-color"),rgba)
             assert value("#right-pill","backdrop-filter")=="blur(18px)", key
             assert value("#right-pill","border-top-left-radius")=="9999px", key
             assert value("#right-results","background-color")==rgb(palettes[key]["colors"][1]), key

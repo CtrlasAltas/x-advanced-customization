@@ -6,7 +6,7 @@ Customize X/Twitter with an original, standalone **Stylus UserCSS**, designed an
 
 **Stable v0.1.0** · GPL-3.0-only
 
-Candidate branch 0.1.1-alpha.3: right-sidebar module visibility and translucent search pill, plus the timeline banner and Posted indicator fixes. The stable link below is unchanged.
+Candidate branch 0.1.1-alpha.4: right-sidebar module visibility, translucent search pill, and circular timeline/media navigation states. The stable link below is unchanged.
 
 ## Install
 

@@ -2,6 +2,12 @@
 
 All notable changes to X — Advanced Customization will be documented here.
 
+## 0.1.1-alpha.4 — candidate (2027-01-02)
+
+- Correct search pill CSS specificity identified by Alpha 3 synthetic Firefox testing.
+- Generalize circular scroll navigation across audited ScrollSnap containers (including topic tabs and media galleries), including normal, hovered, pressed and disabled states. Match full-screen photo viewer controls independently of native background color. Preserve player controls and native positioning.
+- Expand browser fixture for timeline, non-feed carousel and full-screen viewer states, including native-colored wrappers. Local configuration tests passed; live-site review pending.
+
 ## 0.1.1-alpha.3 — candidate (2027-01-02)
 
 - Add right-sidebar visibility controls for the entire column, search, promotions, news, trends, live/Spaces and people modules; retain the footer setting. Separate the left Premium setting from the right promotions setting.

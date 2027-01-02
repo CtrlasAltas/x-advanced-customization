@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           X — Advanced Customization
 @namespace      https://github.com/CtrlasAltas/x-advanced-customization
-@version        0.1.1-alpha.3
+@version        0.1.1-alpha.4
 @description    Original customizable appearance for X/Twitter with selectable palettes, independent colors, font and background controls.
 @author         CtrlasAltas
 @homepageURL    https://github.com/CtrlasAltas/x-advanced-customization
@@ -459,12 +459,11 @@
       :is(div,span,svg):not([role="img"]) {
         color: var(--xac-muted) !important;
     }
-    /* Image-carousel controls: opaque, palette-driven circles over post media.
-       Match the audited ScrollSnap navigation, not video-player or viewer controls.
-       Leave native visibility, positioning and disabled behavior intact. */
-    #react-root [data-testid="primaryColumn"] article[data-testid="tweet"]
-      nav[role="navigation"]:has([data-testid="ScrollSnap-List"])
-      button:is([aria-label="Previous"],[aria-label="Next"],[data-testid="ScrollSnap-PrevButton"],[data-testid="ScrollSnap-NextButton"]):not([data-testid="videoPlayer"] *) {
+    /* ScrollSnap controls across topic strips, post image galleries and other
+       horizontal navigators. Match stable container/arrow identities rather
+       than transient background classes. Leave layout and video controls intact. */
+    #react-root :is(nav[role="navigation"]:has([data-testid="ScrollSnap-List"]),div.r-1e5uvyk.r-5zmot:has(nav[role="navigation"].r-ndvcnb.r-rull8r [data-testid="ScrollSnap-List"]))
+      :is(button,[role="button"]):is([aria-label="Previous" i],[aria-label="Next" i],[aria-label="Scroll left" i],[aria-label="Scroll right" i],[data-testid="ScrollSnap-PrevButton" i],[data-testid="ScrollSnap-NextButton" i],[data-testid="ScrollSnap-PrevButton" i] > button,[data-testid="ScrollSnap-NextButton" i] > button,div.r-1537yvj.r-184en5c.r-orgf3d > button,.r-icoktb):not([data-testid="videoPlayer"] *) {
         --xac-carousel-ink: var(--xac-button-text);
         background: var(--xac-accent) !important;
         border-color: var(--xac-border) !important;
@@ -473,42 +472,39 @@
         backdrop-filter: none !important;
         mix-blend-mode: normal !important;
     }
-    #react-root [data-testid="primaryColumn"] article[data-testid="tweet"]
-      nav[role="navigation"]:has([data-testid="ScrollSnap-List"])
-      button:is([aria-label="Previous"],[aria-label="Next"],[data-testid="ScrollSnap-PrevButton"],[data-testid="ScrollSnap-NextButton"]):not([data-testid="videoPlayer"] *):is(:disabled,[aria-disabled="true"]) {
+    #react-root :is(nav[role="navigation"]:has([data-testid="ScrollSnap-List"]),div.r-1e5uvyk.r-5zmot:has(nav[role="navigation"].r-ndvcnb.r-rull8r [data-testid="ScrollSnap-List"]))
+      :is(button,[role="button"]):is([aria-label="Previous" i],[aria-label="Next" i],[aria-label="Scroll left" i],[aria-label="Scroll right" i],[data-testid="ScrollSnap-PrevButton" i],[data-testid="ScrollSnap-NextButton" i],[data-testid="ScrollSnap-PrevButton" i] > button,[data-testid="ScrollSnap-NextButton" i] > button,div.r-1537yvj.r-184en5c.r-orgf3d > button,.r-icoktb):not([data-testid="videoPlayer"] *):is(:disabled,[aria-disabled="true"]) {
         --xac-carousel-ink: var(--xac-muted);
         background: var(--xac-surface) !important;
     }
-    #react-root [data-testid="primaryColumn"] article[data-testid="tweet"]
-      nav[role="navigation"]:has([data-testid="ScrollSnap-List"])
-      button:is([aria-label="Previous"],[aria-label="Next"],[data-testid="ScrollSnap-PrevButton"],[data-testid="ScrollSnap-NextButton"]):not([data-testid="videoPlayer"] *) :is(div,span,svg):not([role="img"]) {
+    #react-root :is(nav[role="navigation"]:has([data-testid="ScrollSnap-List"]),div.r-1e5uvyk.r-5zmot:has(nav[role="navigation"].r-ndvcnb.r-rull8r [data-testid="ScrollSnap-List"]))
+      :is(button,[role="button"]):is([aria-label="Previous" i],[aria-label="Next" i],[aria-label="Scroll left" i],[aria-label="Scroll right" i],[data-testid="ScrollSnap-PrevButton" i],[data-testid="ScrollSnap-NextButton" i],[data-testid="ScrollSnap-PrevButton" i] > button,[data-testid="ScrollSnap-NextButton" i] > button,div.r-1537yvj.r-184en5c.r-orgf3d > button,.r-icoktb):not([data-testid="videoPlayer"] *) :is(div,span,svg):not([role="img"]) {
         background-color: transparent !important;
         background-image: none !important;
         color: var(--xac-carousel-ink) !important;
     }
-    #react-root [data-testid="primaryColumn"] article[data-testid="tweet"]
-      nav[role="navigation"]:has([data-testid="ScrollSnap-List"])
-      button:is([aria-label="Previous"],[aria-label="Next"],[data-testid="ScrollSnap-PrevButton"],[data-testid="ScrollSnap-NextButton"]):not([data-testid="videoPlayer"] *) svg:not([role="img"]) {
+    #react-root :is(nav[role="navigation"]:has([data-testid="ScrollSnap-List"]),div.r-1e5uvyk.r-5zmot:has(nav[role="navigation"].r-ndvcnb.r-rull8r [data-testid="ScrollSnap-List"]))
+      :is(button,[role="button"]):is([aria-label="Previous" i],[aria-label="Next" i],[aria-label="Scroll left" i],[aria-label="Scroll right" i],[data-testid="ScrollSnap-PrevButton" i],[data-testid="ScrollSnap-NextButton" i],[data-testid="ScrollSnap-PrevButton" i] > button,[data-testid="ScrollSnap-NextButton" i] > button,div.r-1537yvj.r-184en5c.r-orgf3d > button,.r-icoktb):not([data-testid="videoPlayer"] *) svg:not([role="img"]) {
         fill: currentColor !important;
     }
-    #react-root [data-testid="primaryColumn"] article[data-testid="tweet"]
-      nav[role="navigation"]:has([data-testid="ScrollSnap-List"])
-      button:is([aria-label="Previous"],[aria-label="Next"],[data-testid="ScrollSnap-PrevButton"],[data-testid="ScrollSnap-NextButton"]):not([data-testid="videoPlayer"] *)::before,
-    #react-root [data-testid="primaryColumn"] article[data-testid="tweet"]
-      nav[role="navigation"]:has([data-testid="ScrollSnap-List"])
-      button:is([aria-label="Previous"],[aria-label="Next"],[data-testid="ScrollSnap-PrevButton"],[data-testid="ScrollSnap-NextButton"]):not([data-testid="videoPlayer"] *)::after {
+    #react-root :is(nav[role="navigation"]:has([data-testid="ScrollSnap-List"]),div.r-1e5uvyk.r-5zmot:has(nav[role="navigation"].r-ndvcnb.r-rull8r [data-testid="ScrollSnap-List"]))
+      :is(button,[role="button"]):is([aria-label="Previous" i],[aria-label="Next" i],[aria-label="Scroll left" i],[aria-label="Scroll right" i],[data-testid="ScrollSnap-PrevButton" i],[data-testid="ScrollSnap-NextButton" i],[data-testid="ScrollSnap-PrevButton" i] > button,[data-testid="ScrollSnap-NextButton" i] > button,div.r-1537yvj.r-184en5c.r-orgf3d > button,.r-icoktb):not([data-testid="videoPlayer"] *)::before,
+    #react-root :is(nav[role="navigation"]:has([data-testid="ScrollSnap-List"]),div.r-1e5uvyk.r-5zmot:has(nav[role="navigation"].r-ndvcnb.r-rull8r [data-testid="ScrollSnap-List"]))
+      :is(button,[role="button"]):is([aria-label="Previous" i],[aria-label="Next" i],[aria-label="Scroll left" i],[aria-label="Scroll right" i],[data-testid="ScrollSnap-PrevButton" i],[data-testid="ScrollSnap-NextButton" i],[data-testid="ScrollSnap-PrevButton" i] > button,[data-testid="ScrollSnap-NextButton" i] > button,div.r-1537yvj.r-184en5c.r-orgf3d > button,.r-icoktb):not([data-testid="videoPlayer"] *)::after {
         background-color: transparent !important;
         background-image: none !important;
         box-shadow: none !important;
     }
-    #react-root [data-testid="primaryColumn"] article[data-testid="tweet"]
-      nav[role="navigation"]:has([data-testid="ScrollSnap-List"])
-      button:is([aria-label="Previous"],[aria-label="Next"],[data-testid="ScrollSnap-PrevButton"],[data-testid="ScrollSnap-NextButton"]):not([data-testid="videoPlayer"] *):not(:disabled):not([aria-disabled="true"]):hover {
+    #react-root :is(nav[role="navigation"]:has([data-testid="ScrollSnap-List"]),div.r-1e5uvyk.r-5zmot:has(nav[role="navigation"].r-ndvcnb.r-rull8r [data-testid="ScrollSnap-List"]))
+      :is(button,[role="button"]):is([aria-label="Previous" i],[aria-label="Next" i],[aria-label="Scroll left" i],[aria-label="Scroll right" i],[data-testid="ScrollSnap-PrevButton" i],[data-testid="ScrollSnap-NextButton" i],[data-testid="ScrollSnap-PrevButton" i] > button,[data-testid="ScrollSnap-NextButton" i] > button,div.r-1537yvj.r-184en5c.r-orgf3d > button,.r-icoktb):not([data-testid="videoPlayer"] *):not(:disabled):not([aria-disabled="true"]):hover {
         background: color-mix(in srgb, var(--xac-accent) 87%, var(--xac-surface)) !important;
     }
-    #react-root [data-testid="primaryColumn"] article[data-testid="tweet"]
-      nav[role="navigation"]:has([data-testid="ScrollSnap-List"])
-      button:is([aria-label="Previous"],[aria-label="Next"],[data-testid="ScrollSnap-PrevButton"],[data-testid="ScrollSnap-NextButton"]):not([data-testid="videoPlayer"] *):focus-visible {
+    #react-root :is(nav[role="navigation"]:has([data-testid="ScrollSnap-List"]),div.r-1e5uvyk.r-5zmot:has(nav[role="navigation"].r-ndvcnb.r-rull8r [data-testid="ScrollSnap-List"]))
+      :is(button,[role="button"]):is([aria-label="Previous" i],[aria-label="Next" i],[aria-label="Scroll left" i],[aria-label="Scroll right" i],[data-testid="ScrollSnap-PrevButton" i],[data-testid="ScrollSnap-NextButton" i],[data-testid="ScrollSnap-PrevButton" i] > button,[data-testid="ScrollSnap-NextButton" i] > button,div.r-1537yvj.r-184en5c.r-orgf3d > button,.r-icoktb):not([data-testid="videoPlayer"] *):not(:disabled,[aria-disabled="true"]):active {
+        background: color-mix(in srgb, var(--xac-accent) 75%, var(--xac-surface)) !important;
+    }
+    #react-root :is(nav[role="navigation"]:has([data-testid="ScrollSnap-List"]),div.r-1e5uvyk.r-5zmot:has(nav[role="navigation"].r-ndvcnb.r-rull8r [data-testid="ScrollSnap-List"]))
+      :is(button,[role="button"]):is([aria-label="Previous" i],[aria-label="Next" i],[aria-label="Scroll left" i],[aria-label="Scroll right" i],[data-testid="ScrollSnap-PrevButton" i],[data-testid="ScrollSnap-NextButton" i],[data-testid="ScrollSnap-PrevButton" i] > button,[data-testid="ScrollSnap-NextButton" i] > button,div.r-1537yvj.r-184en5c.r-orgf3d > button,.r-icoktb):not([data-testid="videoPlayer"] *):focus-visible {
         outline: 2px solid var(--xac-accent) !important;
         outline-offset: 2px;
     }
@@ -675,7 +671,7 @@
         box-shadow: none !important;
         backdrop-filter: none !important;
     }
-    #react-root [data-testid="sidebarColumn"] form[role="search"] :is(div:has(> div.r-42olwf [data-testid="SearchBox_Search_Input"]),div.r-1roi411:has([data-testid="SearchBox_Search_Input"])) {
+    #react-root [data-testid="sidebarColumn"] form[role="search"]:has(input[data-testid="SearchBox_Search_Input"]) :is(div:has(> div.r-42olwf input[data-testid="SearchBox_Search_Input"]),div.r-1roi411:has(input[data-testid="SearchBox_Search_Input"])):not(.r-42olwf) {
         background-color: color-mix(in srgb, var(--xac-surface) var(--xac-timeline-opacity), transparent) !important;
         backdrop-filter: blur(var(--xac-timeline-blur)) !important;
         border-radius: 9999px !important;
@@ -1052,26 +1048,39 @@
        dark backing must not dictate the appearance of the entire viewer.
        Explicitly pair theme-colored icons with an opaque theme surface. */
     #react-root [role="dialog"] > div.r-11yh6sk.r-18u37iz.r-buy8e9
-      > div.r-16y2uox.r-1wbh5a2 button.r-1qi8awa.r-2yi16.r-sdzlij[style*="background-color: rgba(0, 0, 0, 0.75)"]:not(:is([data-testid="videoPlayer"] *,[data-testid="tweetPhoto"] *)) {
+      > div.r-16y2uox.r-1wbh5a2 button:is(.r-1qi8awa.r-2yi16.r-sdzlij,[aria-label="Previous" i],[aria-label="Next" i],[aria-label="Previous photo" i],[aria-label="Next photo" i]):not(:is([data-testid="videoPlayer"] *,[data-testid="tweetPhoto"] *)) {
         background-color: var(--xac-popup) !important;
         border-color: var(--xac-border) !important;
         color: var(--xac-text) !important;
     }
     #react-root [role="dialog"] > div.r-11yh6sk.r-18u37iz.r-buy8e9
-      > div.r-16y2uox.r-1wbh5a2 button.r-1qi8awa.r-2yi16.r-sdzlij[style*="background-color: rgba(0, 0, 0, 0.75)"]:not(:is([data-testid="videoPlayer"] *,[data-testid="tweetPhoto"] *))
+      > div.r-16y2uox.r-1wbh5a2 button:is(.r-1qi8awa.r-2yi16.r-sdzlij,[aria-label="Previous" i],[aria-label="Next" i],[aria-label="Previous photo" i],[aria-label="Next photo" i]):not(:is([data-testid="videoPlayer"] *,[data-testid="tweetPhoto"] *))
       :is(div,span,svg):not([role="img"]) {
         color: var(--xac-text) !important;
     }
     #react-root [role="dialog"] > div.r-11yh6sk.r-18u37iz.r-buy8e9
-      > div.r-16y2uox.r-1wbh5a2 button.r-1qi8awa.r-2yi16.r-sdzlij[style*="background-color: rgba(0, 0, 0, 0.75)"]:not(:is([data-testid="videoPlayer"] *,[data-testid="tweetPhoto"] *)):hover {
+      > div.r-16y2uox.r-1wbh5a2 button:is(.r-1qi8awa.r-2yi16.r-sdzlij,[aria-label="Previous" i],[aria-label="Next" i],[aria-label="Previous photo" i],[aria-label="Next photo" i]):not(:is([data-testid="videoPlayer"] *,[data-testid="tweetPhoto"] *)):not(:disabled,[aria-disabled="true"]):hover {
         background-color: var(--xac-selected) !important;
         color: var(--xac-selected-text) !important;
     }
     #react-root [role="dialog"] > div.r-11yh6sk.r-18u37iz.r-buy8e9
-      > div.r-16y2uox.r-1wbh5a2 button.r-1qi8awa.r-2yi16.r-sdzlij[style*="background-color: rgba(0, 0, 0, 0.75)"]:not(:is([data-testid="videoPlayer"] *,[data-testid="tweetPhoto"] *)):hover :is(div,span,svg):not([role="img"]) {
+      > div.r-16y2uox.r-1wbh5a2 button:is(.r-1qi8awa.r-2yi16.r-sdzlij,[aria-label="Previous" i],[aria-label="Next" i],[aria-label="Previous photo" i],[aria-label="Next photo" i]):not(:is([data-testid="videoPlayer"] *,[data-testid="tweetPhoto"] *)):not(:disabled,[aria-disabled="true"]):hover :is(div,span,svg):not([role="img"]) {
         color: var(--xac-selected-text) !important;
     }
-    /* The viewer's action strip uses native white inline on its label/icon
+    #react-root [role="dialog"] > div.r-11yh6sk.r-18u37iz.r-buy8e9
+      > div.r-16y2uox.r-1wbh5a2 button:is(.r-1qi8awa.r-2yi16.r-sdzlij,[aria-label="Previous" i],[aria-label="Next" i],[aria-label="Previous photo" i],[aria-label="Next photo" i]):not(:is([data-testid="videoPlayer"] *,[data-testid="tweetPhoto"] *)):not(:disabled,[aria-disabled="true"]):active {
+        background-color: color-mix(in srgb, var(--xac-selected) 80%, var(--xac-text)) !important;
+    }
+    #react-root [role="dialog"] > div.r-11yh6sk.r-18u37iz.r-buy8e9
+      > div.r-16y2uox.r-1wbh5a2 button:is(.r-1qi8awa.r-2yi16.r-sdzlij,[aria-label="Previous" i],[aria-label="Next" i],[aria-label="Previous photo" i],[aria-label="Next photo" i]):not(:is([data-testid="videoPlayer"] *,[data-testid="tweetPhoto"] *)):is(:disabled,[aria-disabled="true"]) {
+        color: var(--xac-muted) !important;
+        background-color: var(--xac-surface) !important;
+    }
+    #react-root [role="dialog"] > div.r-11yh6sk.r-18u37iz.r-buy8e9
+      > div.r-16y2uox.r-1wbh5a2 button:is(.r-1qi8awa.r-2yi16.r-sdzlij,[aria-label="Previous" i],[aria-label="Next" i],[aria-label="Previous photo" i],[aria-label="Next photo" i]):not(:is([data-testid="videoPlayer"] *,[data-testid="tweetPhoto"] *)):is(:disabled,[aria-disabled="true"]) :is(div,span,svg):not([role="img"]) {
+        color: var(--xac-muted) !important;
+    }
+        /* The viewer's action strip uses native white inline on its label/icon
        wrapper. Recolor only that neutral value, not active like/repost. */
     #react-root [role="dialog"] > div.r-11yh6sk.r-18u37iz.r-buy8e9
       > div.r-16y2uox.r-1wbh5a2 [role="group"].r-10m99ii.r-h3s6tt
