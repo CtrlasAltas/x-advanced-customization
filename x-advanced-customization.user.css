@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           X — Advanced Customization
 @namespace      https://github.com/CtrlasAltas/x-advanced-customization
-@version        0.1.0-alpha.5
+@version        0.1.0-alpha.6
 @description    Original customizable appearance for X/Twitter with selectable palettes, independent colors, font and background controls.
 @author         CtrlasAltas
 @homepageURL    https://github.com/CtrlasAltas/x-advanced-customization
@@ -392,7 +392,8 @@
         border-color: var(--xac-border) !important;
     }
     /* 13 — Expanded X audit: dialogs, search focus, settings and article surfaces. */
-    #react-root :is([role="dialog"],[data-testid="HoverCard"],[data-testid="sheetDialog"]) div.r-cl2sl0,
+    #react-root :is([role="dialog"],[data-testid="HoverCard"],[data-testid="sheetDialog"])
+      div.r-cl2sl0:is(.r-1867qdf,.r-1e5uvyk.r-1h3ijdo,.r-1kqtdi0.r-t60dpp,.r-1kqtdi0.r-xyw6el):not(:is([data-testid="tweetPhoto"],[data-testid="videoPlayer"],[data-testid="tweetPhoto"] *,[data-testid="videoPlayer"] *)),
     #react-root :is([role="dialog"],[data-testid="sheetDialog"]) .r-kemksi:is(.r-184en5c,.r-3pj75a.r-w7s2jr,.r-1el8sus.r-1mmae3n) {
         background-color: var(--xac-popup) !important;
         border-color: var(--xac-border) !important;

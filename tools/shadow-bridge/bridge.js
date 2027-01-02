@@ -2,6 +2,15 @@
 // Local optional companion. No network, storage, text extraction or message APIs.
 (() => {
   "use strict";
+  // These neutral alpha steps were present in every captured X shadow root.
+  const alphaSteps = [100,95,90,85,80,70,60,50,40,30,20,15,10,9,8,7,6,5,4,3,2,1,0];
+  const neutralAlpha = alphaSteps.flatMap(n => {
+    const suffix = String(n).padStart(2, "0");
+    return [
+      `--x-bg-alpha-${suffix}: color-mix(in srgb, var(--xac-bg) ${n}%, transparent) !important;`,
+      `--x-fg-alpha-${suffix}: color-mix(in srgb, var(--xac-text) ${n}%, transparent) !important;`
+    ];
+  }).join("\n");
   const css = `
 :host, * {
   --x-bg-primary: var(--xac-bg) !important;
@@ -39,6 +48,13 @@
   --x-border-media: var(--xac-border) !important;
   --x-hover-faint: color-mix(in srgb, var(--xac-text) 6%, transparent) !important;
   --x-hover-subtle: color-mix(in srgb, var(--xac-text) 10%, transparent) !important;
+  --x-tooltip-bg: var(--xac-popup) !important;
+  --x-tooltip-fg: var(--xac-text) !important;
+  --x-segmented-control-thumb: var(--xac-selected) !important;
+  --x-skeleton-shimmer: color-mix(in srgb, var(--xac-text) 6%, transparent) !important;
+  --chat-accent-gray: var(--xac-muted) !important;
+  ${neutralAlpha}
+  /* Deliberately leave semantic, subscription, media and overlay tokens native. */
 }`;
   const roles = ["bg","surface","accent","text","muted","link","border","popup","button-text"];
   const installed = new Map();
@@ -49,6 +65,32 @@
       return color && CSS.supports("color", color);
     });
   }
+  function hasLocalTokenStyles(root) {
+    // Inherited host tokens alone are not evidence of an X component. Check
+    // locally owned CSS declarations/references too, including nested rules.
+    // The audited roots contained at most 4,469 accessible native rules.
+    let budget = 12000;
+    const sheets = [...root.styleSheets, ...(root.adoptedStyleSheets || [])];
+    function inspect(rules) {
+      for (const rule of rules || []) {
+        if (--budget < 0) return false;
+        const style = rule.style;
+        if (style && (
+          style.getPropertyValue("--x-bg-primary") ||
+          style.getPropertyValue("--x-fg-primary") ||
+          /var\(\s*--x-(?:bg|fg|btn|border|ring)[-\w]*/.test(style.cssText)
+        )) return true;
+        if (rule.cssRules && inspect(rule.cssRules)) return true;
+      }
+      return false;
+    }
+    for (const sheet of sheets) {
+      try { if (inspect(sheet.cssRules)) return true; }
+      catch (_) { /* Do not attempt to cross inaccessible CSS boundaries. */ }
+      if (budget <= 0) break;
+    }
+    return false;
+  }
   function isXRoot(root) {
     // Match X's observed design-token contract, rather than user content.
     // Probe only the host and a bounded number of shadow descendants.
@@ -57,7 +99,7 @@
     for (let e = walker.nextNode(); e && probes.length < 24; e = walker.nextNode()) {
       if (!["STYLE", "LINK", "SCRIPT"].includes(e.tagName)) probes.push(e);
     }
-    return probes.some(el => {
+    return hasLocalTokenStyles(root) && probes.some(el => {
       const style = getComputedStyle(el);
       return ["--x-bg-primary", "--x-fg-primary"].every(name => style.getPropertyValue(name).trim());
     });
@@ -111,6 +153,14 @@
     }
     for (const [root, item] of installed) if (!root.host.isConnected) remove(root, item);
     const container = document.getElementById("react-root");
+    // Root replacement can leave still-connected portals outside the current
+    // application shell. Revert any patched root no longer in that shell.
+    function withinShell(root) {
+      let host = root.host;
+      while (host.getRootNode() instanceof ShadowRoot) host = host.getRootNode().host;
+      return !!container && container.contains(host);
+    }
+    for (const [root, item] of installed) if (!withinShell(root)) remove(root, item);
     if (container) scan(container);
   }
   sync();

@@ -111,6 +111,39 @@ class ConfigurationTests(unittest.TestCase):
                       "display:none !important;"):
             self.assertIn(value, custom)
 
+    def test_palette_contrast(self):
+        palettes = json.loads(PALETTES.read_text(encoding="utf-8"))
+        def linear(x):
+            return x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4
+        def luminance(color):
+            channels = [linear(int(color[i:i+2], 16) / 255) for i in (1, 3, 5)]
+            return sum(c*w for c,w in zip(channels, (0.2126, 0.7152, 0.0722)))
+        def contrast(a,b):
+            lo,hi = sorted((luminance(a),luminance(b)))
+            return (hi+0.05)/(lo+0.05)
+        for key,p in palettes.items():
+            bg,surface,accent,text,muted,border,selected,selected_text,warning = p["colors"]
+            ratios = [contrast(text,surface),contrast(muted,surface),
+                      contrast(accent,surface),contrast(selected_text,selected)]
+            if key == "black-terminal-green":
+                # Artistic legacy palette, intentionally unchanged. Record the
+                # limitations without silently changing the shared theme colors.
+                print("KNOWN CONTRAST EXCEPTION: Black Terminal Green:",
+                      ", ".join(f"{r:.2f}:1" for r in ratios))
+            else:
+                self.assertGreaterEqual(min(ratios), 4.5, (key, ratios))
+
+    def test_shadow_bridge_manifest_scope(self):
+        manifest = json.loads((ROOT / "tools/shadow-bridge/manifest.json").read_text())
+        self.assertEqual(len(manifest["content_scripts"]), 1)
+        script = manifest["content_scripts"][0]
+        self.assertEqual(script["matches"], ["https://x.com/*","https://*.x.com/*",
+                                            "https://twitter.com/*","https://*.twitter.com/*"])
+        self.assertEqual(script["js"], ["bridge.js"])
+        self.assertFalse(script.get("all_frames", False))
+        for key in ("permissions","host_permissions","background","web_accessible_resources"):
+            self.assertNotIn(key, manifest)
+
     def test_all_variables_referenced(self):
         options, body = read_usercss()
         found = set(re.findall(r"/\*\[\[([\w-]+)\]\]\*/", body))
@@ -118,3 +151,4 @@ class ConfigurationTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+

@@ -53,7 +53,7 @@ HTML = """<!doctype html><meta charset="utf-8"><title>UserCSS fixture</title>
  </section>
  <div data-testid="primaryColumn" class="r-th6na"><div class="css-g5y9jx"><div class="app"><div id="creator" style="background:black"><div id="creator-inner" style="background:black">Creator</div></div></div></div></div>
  </main><div role="dialog" id="popup">Example popup
- <div id="modal-inner" class="r-cl2sl0">Inner</div>
+ <div id="modal-inner" class="r-cl2sl0 r-1867qdf">Inner</div><div data-testid="tweetPhoto"><div id="modal-media" class="r-cl2sl0 r-1867qdf">Media</div></div>
  <div data-testid="sheetDialog"><div id="timeline-row" class="r-kemksi r-1el8sus r-1mmae3n">Timeline</div></div>
  <button><div id="done" style="color: rgb(29, 155, 240)">Done</div></button>
  <div id="checkbox" class="r-d045u9 r-l5o3uw r-vhj8yc">Checked</div>
@@ -117,6 +117,7 @@ def test():
             assert value("#inline-action","color") == rgb(c[2]), key
             assert value("#video-icon","fill") == "rgb(255, 255, 255)", key
             assert value("#modal-inner","background-color") == rgb(c[1]), key
+            assert value("#modal-media","background-color") == "rgb(20, 20, 20)", key
             assert value("#timeline-row","background-color") == rgb(c[1]), key
             assert value("#drafts","background-color") == rgb(c[1]), key
             assert value("#article-start","background-color") == rgb(c[1]), key
@@ -132,6 +133,11 @@ def test():
             assert value("#search-shell","border-top-color") == rgb(c[2]), key
             assert value("#focused-search","outline-style") == "none", key
             assert value("#search-shell","border-top-left-radius") == "9999px", key
+            page.locator("#button").focus()
+            assert value("#search-shell","border-top-color") == rgb(c[5]), key
+            page.keyboard.press("Shift+Tab")
+            # Keyboard focus stays visible on an ordinary input/button (not a square inside the search pill).
+            assert page.evaluate("document.activeElement.matches(':focus-visible')"), key
             page.locator("#hover-pill").hover()
             assert value("#hover-row","background-color") == "rgba(0, 0, 0, 0)", key
             assert value("#hover-pill","background-color") != "rgba(0, 0, 0, 0)", key
@@ -182,6 +188,9 @@ def test():
         assert page.locator("#post").is_visible()
         browser.close()
         print("PASS: 12 palettes, 9 independent overrides, semantic states, optional typography, wallpaper and visibility in synthetic browser fixture (" + engine + ")")
+    if engine == "firefox":
+        from extension_fixture import run_extension_fixture
+        run_extension_fixture()
 
 if __name__ == "__main__":
     test()
