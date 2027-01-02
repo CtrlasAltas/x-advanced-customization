@@ -2,6 +2,12 @@
 
 All notable changes to X — Advanced Customization will be documented here.
 
+## 0.1.1-alpha.7 — candidate (2027-01-02)
+
+- Brighten Cyber Butterfly based on maintainer feedback: cool pearl/skin-inspired silver-blue page, soft turquoise cards, rose-pink selected states and berry links. Use darker teal controls and text for contrast.
+- Check contrast against both the page and cards for the revised preset. Update the illustrative palette chart.
+- No changes to the other twelve presets or existing interface behavior.
+
 ## 0.1.1-alpha.6 — candidate (2027-01-02)
 
 - Add Cyber Butterfly, a dark preset inspired by sampled midnight-blue, electric cyan, icy white and dusty pink colors. Cyan accents, pink links and rose selected states are independently customizable through existing controls.

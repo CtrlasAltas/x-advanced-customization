@@ -19,7 +19,7 @@ def start(title,sub):
     text(48,30,"X — ADVANCED CUSTOMIZATION",22,ACCENT,True)
     text(48,67,title,53,WHITE,True);text(50,139,sub,23,MUTED)
 def save(name):
-    version="v0.1.1-alpha.6" if name=="theme-palettes.png" else "v0.1.0"
+    version="v0.1.1-alpha.7" if name=="theme-palettes.png" else "v0.1.0"
     text(50,H-48,f"CtrlasAltas  •  {version}  •  Illustrative mockup, not a live screenshot",18,MUTED)
     im.save(ROOT/'assets'/name,optimize=True)
 start(f"{len(P)} built-in palettes","Choose a preset, then customize each color individually.")
@@ -28,7 +28,7 @@ for i,(key,pal) in enumerate(P.items()):
     count=min(5,len(P)-row*5)
     x=(W-(count*300-10))//2+col*300;y=198+row*286
     bg,sur,acc,tx,mut,bd,sel,st,warn=pal['colors']
-    btn="#FFFFFF" if key in ['daylight','blush-pink','black-terminal-green'] else "#000000"
+    btn="#FFFFFF" if not pal["dark"] or key == "black-terminal-green" else "#000000"
     box(x,y,290,264,bg,bd,17)
     # external label contrast retained even in the intentionally dim terminal palette
     box(x+10,y+10,270,42,"#182224",None,10)

@@ -6,7 +6,7 @@ Customize X/Twitter with an original, standalone **Stylus UserCSS**, designed an
 
 **Stable v0.1.0** · GPL-3.0-only
 
-Candidate branch 0.1.1-alpha.6: adds Cyber Butterfly, a dark cyan-and-pink palette inspired by a cyberpunk reference image. Alpha 5 passed live review. The stable link below is unchanged.
+Candidate branch 0.1.1-alpha.7: refines Cyber Butterfly into a soft, light silver-blue, turquoise and rose palette inspired by the illuminated portrait. Alpha 5 passed live review. The stable link below is unchanged.
 
 ## Install
 

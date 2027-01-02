@@ -161,6 +161,9 @@ class ConfigurationTests(unittest.TestCase):
             ratios = [contrast(text,surface),contrast(muted,surface),
                       contrast(accent,surface),contrast(selected_text,selected),
                       contrast(p.get("link",accent),surface)]
+            if key == "cyber-butterfly":
+                ratios += [contrast(c,bg) for c in (text,muted,accent,p.get("link",accent))]
+                ratios += [contrast("#FFFFFF",accent)]
             if key == "black-terminal-green":
                 # Artistic legacy palette, intentionally unchanged. Record the
                 # limitations without silently changing the shared theme colors.
