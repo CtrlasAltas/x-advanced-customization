@@ -111,6 +111,28 @@ class ConfigurationTests(unittest.TestCase):
                       "display:none !important;"):
             self.assertIn(value, custom)
 
+    def test_sidebar_visibility_controls(self):
+        names = ("home", "explore", "notifications", "chat", "calls", "grok", "history",
+                 "creator", "articles", "premium", "communities", "lists", "profile",
+                 "more", "post", "logo", "account", "footer")
+        options, body = read_usercss()
+        self.assertEqual(set(names), {name.removeprefix("visibility-")
+                                     for name in options if name.startswith("visibility-")})
+        for name in names:
+            key = "visibility-" + name
+            self.assertEqual(options[key][2], "show")
+            self.assertEqual(body.count("/*[["+key+"]]*/"), 1)
+            self.assertEqual(expand({key: "hide"}).count("display:none !important;"), 1)
+        self.assertEqual(expand({"visibility-"+n:"hide" for n in names}).count("display:none !important;"), 18)
+
+    def test_font_color_controls_keep_saved_keys(self):
+        options, _ = read_usercss()
+        for source, color in (("mode-text", "color-text"), ("mode-muted", "color-muted")):
+            self.assertIn(source, options)
+            self.assertIn(color, options)
+            self.assertEqual(options[source][2], "preset")
+            self.assertGreater(list(options).index(source), list(options).index("font-size"))
+
     def test_palette_contrast(self):
         palettes = json.loads(PALETTES.read_text(encoding="utf-8"))
         def linear(x):

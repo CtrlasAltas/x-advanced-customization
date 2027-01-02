@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           X — Advanced Customization
 @namespace      https://github.com/CtrlasAltas/x-advanced-customization
-@version        0.1.0-alpha.12
+@version        0.1.0-alpha.13
 @description    Original customizable appearance for X/Twitter with selectable palettes, independent colors, font and background controls.
 @author         CtrlasAltas
 @homepageURL    https://github.com/CtrlasAltas/x-advanced-customization
@@ -16,10 +16,6 @@
 @var color color-surface "Card / surface custom color" #121A16
 @var select mode-accent "Accent source" {"preset:Preset*":"--xac-accent:var(--xac-preset-accent);","custom:Custom":"--xac-accent:var(--xac-user-accent);"}
 @var color color-accent "Accent custom color" #A4D6AD
-@var select mode-text "Primary text source" {"preset:Preset*":"--xac-text:var(--xac-preset-text);","custom:Custom":"--xac-text:var(--xac-user-text);"}
-@var color color-text "Primary text custom color" #E3EEE6
-@var select mode-muted "Secondary text source" {"preset:Preset*":"--xac-muted:var(--xac-preset-muted);","custom:Custom":"--xac-muted:var(--xac-user-muted);"}
-@var color color-muted "Secondary text custom color" #91A398
 @var select mode-link "Link source" {"preset:Preset*":"--xac-link:var(--xac-preset-link);","custom:Custom":"--xac-link:var(--xac-user-link);"}
 @var color color-link "Link custom color" #A4D6AD
 @var select mode-border "Borders source" {"preset:Preset*":"--xac-border:var(--xac-preset-border);","custom:Custom":"--xac-border:var(--xac-user-border);"}
@@ -37,11 +33,28 @@
 @var text font-custom "Custom font family" "system-ui, sans-serif"
 @var select font-size-mode "Post / input font size" {"site:Site default*":" ","custom:Use custom size":"font-size:var(--xac-user-font-size) !important;"}
 @var range font-size "Custom post / input size" [15,11,24,1,"px"]
-@var select visibility-grok "Grok link" {"show:Site default*":" ","hide:Hide":"display:none !important;"}
-@var select visibility-premium "Premium link / upsell" {"show:Site default*":" ","hide:Hide":"display:none !important;"}
-@var select visibility-communities "Communities link" {"show:Site default*":" ","hide:Hide":"display:none !important;"}
-@var select visibility-lists "Lists link" {"show:Site default*":" ","hide:Hide":"display:none !important;"}
-@var select visibility-footer "Sidebar footer" {"show:Site default*":" ","hide:Hide":"display:none !important;"}
+@var select mode-text "Primary font color source" {"preset:Preset*":"--xac-text:var(--xac-preset-text);","custom:Custom":"--xac-text:var(--xac-user-text);"}
+@var color color-text "Primary font color (custom)" #E3EEE6
+@var select mode-muted "Secondary font color source" {"preset:Preset*":"--xac-muted:var(--xac-preset-muted);","custom:Custom":"--xac-muted:var(--xac-user-muted);"}
+@var color color-muted "Secondary font color (custom)" #91A398
+@var select visibility-home "Left sidebar: Home" {"show:Site default*":" ","hide:Hide":"display:none !important;"}
+@var select visibility-explore "Left sidebar: Explore" {"show:Site default*":" ","hide:Hide":"display:none !important;"}
+@var select visibility-notifications "Left sidebar: Notifications" {"show:Site default*":" ","hide:Hide":"display:none !important;"}
+@var select visibility-chat "Left sidebar: Chat / Messages" {"show:Site default*":" ","hide:Hide":"display:none !important;"}
+@var select visibility-calls "Left sidebar: Calls" {"show:Site default*":" ","hide:Hide":"display:none !important;"}
+@var select visibility-grok "Left sidebar: Grok" {"show:Site default*":" ","hide:Hide":"display:none !important;"}
+@var select visibility-history "Left sidebar: History / Bookmarks" {"show:Site default*":" ","hide:Hide":"display:none !important;"}
+@var select visibility-creator "Left sidebar: Creator Studio" {"show:Site default*":" ","hide:Hide":"display:none !important;"}
+@var select visibility-articles "Left sidebar: Articles" {"show:Site default*":" ","hide:Hide":"display:none !important;"}
+@var select visibility-premium "Left sidebar: Premium link / upsell" {"show:Site default*":" ","hide:Hide":"display:none !important;"}
+@var select visibility-communities "Left sidebar: Communities" {"show:Site default*":" ","hide:Hide":"display:none !important;"}
+@var select visibility-lists "Left sidebar: Lists" {"show:Site default*":" ","hide:Hide":"display:none !important;"}
+@var select visibility-profile "Left sidebar: Profile" {"show:Site default*":" ","hide:Hide":"display:none !important;"}
+@var select visibility-more "Left sidebar: More menu" {"show:Site default*":" ","hide:Hide":"display:none !important;"}
+@var select visibility-post "Left sidebar: Post button" {"show:Site default*":" ","hide:Hide":"display:none !important;"}
+@var select visibility-logo "Left sidebar: X logo" {"show:Site default*":" ","hide:Hide":"display:none !important;"}
+@var select visibility-account "Left sidebar: Account switcher" {"show:Site default*":" ","hide:Hide":"display:none !important;"}
+@var select visibility-footer "Right sidebar footer" {"show:Site default*":" ","hide:Hide":"display:none !important;"}
 ==/UserStyle== */
 
 /* Copyright (C) 2027 CtrlasAltas. SPDX-License-Identifier: GPL-3.0-only */
@@ -224,12 +237,28 @@
         /*[[font-size-mode]]*/
     }
 
-    /* 09 — Optional presentation-only visibility controls. Native behavior remains unchanged by default. */
-    nav a:is([href="/i/grok"],[href="/grok"]) { /*[[visibility-grok]]*/ }
-    nav a:is([href="/i/premium_sign_up"],[href="/i/premium"],[href="/premium"]),
+    /* 09 — Independent presentation-only left-sidebar controls. Scope to the
+       primary banner navigation, never hide matching links inside posts or other
+       panels. Keep every item at the native default until explicitly hidden. */
+    header[role="banner"] nav :is(a,button,[role="link"],[role="button"]):is([data-testid="AppTabBar_Home_Link"],[data-testid="SideNav_Home_Link"],[href="/home"],[aria-label="Home" i]) { /*[[visibility-home]]*/ }
+    header[role="banner"] nav :is(a,button,[role="link"],[role="button"]):is([data-testid="AppTabBar_Explore_Link"],[data-testid="SideNav_Explore_Link"],[href="/explore"],[aria-label="Explore" i]) { /*[[visibility-explore]]*/ }
+    header[role="banner"] nav :is(a,button,[role="link"],[role="button"]):is([data-testid="AppTabBar_Notifications_Link"],[data-testid="SideNav_Notifications_Link"],[href="/notifications"],[aria-label="Notifications" i]) { /*[[visibility-notifications]]*/ }
+    header[role="banner"] nav :is(a,button,[role="link"],[role="button"]):is([data-testid="AppTabBar_DirectMessage_Link"],[data-testid="SideNav_Messages_Link"],[href="/i/chat"],[href="/messages"],[aria-label="Chat" i],[aria-label="Messages" i]) { /*[[visibility-chat]]*/ }
+    header[role="banner"] nav :is(a,button,[role="link"],[role="button"]):is([data-testid="AppTabBar_Calls_Link"],[data-testid="SideNav_Calls_Link"],[href="/i/calls"],[aria-label="Calls" i]) { /*[[visibility-calls]]*/ }
+    header[role="banner"] nav :is(a,button,[role="link"],[role="button"]):is([data-testid="AppTabBar_Grok_Link"],[href="/i/grok"],[href="/grok"],[aria-label="Grok" i]) { /*[[visibility-grok]]*/ }
+    header[role="banner"] nav :is(a,button,[role="link"],[role="button"]):is([data-testid="AppTabBar_Bookmarks_Link"],[data-testid="SideNav_Bookmarks_Link"],[data-testid="AppTabBar_History_Link"],[data-testid="SideNav_History_Link"],[href="/i/history"],[href="/history"],[href="/i/bookmarks"],[href="/bookmarks"],[aria-label="History" i],[aria-label="Bookmarks" i]) { /*[[visibility-history]]*/ }
+    header[role="banner"] nav :is(a,button,[role="link"],[role="button"]):is([data-testid="AppTabBar_CreatorStudio_Link"],[data-testid="SideNav_CreatorStudio_Link"],[href="/i/jf/creators/studio"],[href^="/i/jf/creators/studio?"],[href="/i/creators/studio"],[aria-label="Creator Studio" i]) { /*[[visibility-creator]]*/ }
+    header[role="banner"] nav :is(a,button,[role="link"],[role="button"]):is([data-testid="AppTabBar_Articles_Link"],[data-testid="SideNav_Articles_Link"],[href="/compose/articles"],[href^="/compose/articles?"],[aria-label="Articles" i]) { /*[[visibility-articles]]*/ }
+    header[role="banner"] nav :is(a,button,[role="link"],[role="button"]):is([href="/i/premium_sign_up"],[href^="/i/premium_sign_up?"],[href="/i/premium"],[href="/premium"],[aria-label="Premium" i]),
     [data-testid="sidebarColumn"] aside[aria-label*="Subscribe to Premium" i] { /*[[visibility-premium]]*/ }
-    nav a:is([href="/i/communities"],[href$="/communities"]) { /*[[visibility-communities]]*/ }
-    nav a[href$="/lists"] { /*[[visibility-lists]]*/ }
+    header[role="banner"] nav :is(a,button,[role="link"],[role="button"]):is([data-testid="AppTabBar_Communities_Link"],[href="/i/communities"],[href$="/communities"],[aria-label="Communities" i]) { /*[[visibility-communities]]*/ }
+    header[role="banner"] nav :is(a,button,[role="link"],[role="button"]):is([data-testid="AppTabBar_Lists_Link"],[href="/i/lists"],[href$="/lists"],[aria-label="Lists" i]) { /*[[visibility-lists]]*/ }
+    header[role="banner"] nav :is(a,button,[role="link"],[role="button"]):is([data-testid="AppTabBar_Profile_Link"],[data-testid="SideNav_Profile_Link"],[aria-label="Profile" i]) { /*[[visibility-profile]]*/ }
+    header[role="banner"] nav :is(a,button,[role="link"],[role="button"]):is([data-testid="AppTabBar_More_Menu"],[data-testid="SideNav_More_Menu"],[aria-label="More" i],[aria-label="More menu" i],[aria-label="Main menu" i]),
+    header[role="banner"] nav[role="navigation"] > button[aria-haspopup="menu"] { /*[[visibility-more]]*/ }
+    header[role="banner"] [data-testid="SideNav_NewTweet_Button"] { /*[[visibility-post]]*/ }
+    header[role="banner"] h1 a:is([href="/home"],[aria-label="X" i],[aria-label="Twitter" i]) { /*[[visibility-logo]]*/ }
+    header[role="banner"] [data-testid="SideNav_AccountSwitcher_Button"] { /*[[visibility-account]]*/ }
     [data-testid="sidebarColumn"] nav[aria-label="Footer" i] { /*[[visibility-footer]]*/ }
 
     /* 10 — Live DOM audit (Firefox, X dark mode). Scoped RNW color classes

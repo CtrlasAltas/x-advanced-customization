@@ -298,6 +298,60 @@ def test():
         assert "linear-gradient" in page.locator("html").evaluate("(e)=>getComputedStyle(e,'::before').backgroundImage")
         assert page.locator("html").evaluate("(e)=>getComputedStyle(e,'::before').filter") == "blur(5px)"
         assert page.locator("html").evaluate("(e)=>getComputedStyle(e,'::before').opacity") == "0.7"
+        # Check each new sidebar setting in isolation, including matching
+        # alternate routes, and prove that in-content links are unaffected.
+        sidebar_items = {
+          "home": '<a href="/home" data-testid="AppTabBar_Home_Link">Home</a>',
+          "explore": '<a href="/explore">Explore</a>',
+          "notifications": '<a data-testid="SideNav_Notifications_Link">Notifications</a>',
+          "chat": '<a href="/i/chat">Chat</a><a href="/messages">Messages</a>',
+          "calls": '<a href="/i/calls">Calls</a>',
+          "grok": '<a href="/i/grok">Grok</a>',
+          "history": '<a href="/i/history">History</a><a href="/i/bookmarks">Bookmarks</a>',
+          "creator": '<a href="/i/jf/creators/studio">Creator Studio</a>',
+          "articles": '<a href="/compose/articles">Articles</a>',
+          "premium": '<a href="/i/premium_sign_up">Premium</a>',
+          "communities": '<a href="/i/communities">Communities</a>',
+          "lists": '<a href="/example/lists">Lists</a>',
+          "profile": '<a aria-label="Profile" href="/example">Profile</a>',
+          "more": '<button data-testid="AppTabBar_More_Menu">More</button><button aria-haspopup="menu">More variant</button>',
+        }
+        def sidebar_load(params):
+            nav_html = "".join(f'<div data-fixture="{key}">{markup}</div>' for key,markup in sidebar_items.items())
+            # Direct child More variant is intentionally markup outside the
+            # wrapper so the alternative selector uses the observed hierarchy.
+            nav_html = nav_html.replace('<button aria-haspopup="menu">More variant</button>', '')
+            page.set_content('<!doctype html><div id="react-root"><header role="banner">'
+              '<h1 data-fixture="logo"><a href="/home">Logo</a></h1><nav role="navigation">'+nav_html+
+              '<button id="more-direct" aria-haspopup="menu">More variant</button></nav>'
+              '<div data-fixture="post"><a data-testid="SideNav_NewTweet_Button" href="/compose/post">Post</a></div>'
+              '<div data-fixture="account"><button data-testid="SideNav_AccountSwitcher_Button">Account</button></div>'
+              '</header><main><nav id="content-nav">'+
+              ''.join(sidebar_items.values())+'</nav><a data-testid="SideNav_NewTweet_Button">Other post</a></main>'
+              '<aside data-testid="sidebarColumn"><aside aria-label="Subscribe to Premium">Offer</aside>'
+              '<nav data-fixture="footer" aria-label="Footer"><a href="/terms">Terms</a></nav></aside></div>')
+            page.add_style_tag(content=unscoped_fixture_css(expand(params)))
+        selectors = {k:f'[data-fixture="{k}"] > :is(a,button)' for k in sidebar_items}
+        selectors.update({"logo":'[data-fixture="logo"] > a',
+                          "post":'[data-fixture="post"] > a',
+                          "account":'[data-fixture="account"] > button',
+                          "footer":'[data-fixture="footer"]'})
+        def assert_sidebar(hidden):
+            for k,sel in selectors.items():
+                states = page.locator(sel).evaluate_all("(nodes)=>nodes.map(n=>getComputedStyle(n).display==='none')")
+                assert states and all(x == (k in hidden) for x in states), (k,hidden,states)
+            assert (value("#more-direct","display")=="none") == ("more" in hidden)
+            assert (value('[data-testid="sidebarColumn"] aside',"display")=="none") == ("premium" in hidden)
+            assert page.locator("#content-nav :is(a,button)").evaluate_all("(nodes)=>nodes.every(n=>getComputedStyle(n).display!=='none')")
+            assert value('main > [data-testid="SideNav_NewTweet_Button"]',"display")!="none"
+        sidebar_load({})
+        assert_sidebar(set())
+        for control in selectors:
+            sidebar_load({"visibility-"+control:"hide"})
+            assert_sidebar({control})
+        sidebar_load({"visibility-"+k:"hide" for k in selectors})
+        assert_sidebar(set(selectors))
+
         # Standalone CSS reaches inherited tokens, but cannot override locally
         # reset tokens inside a shadow root (the real X Chat/Calls audit).
         load({"xacPreset":"magenta"})
@@ -321,10 +375,16 @@ def test():
         assert value("#shadow-host .inherited","background-color") == "rgb(18, 52, 86)"
         assert value("#shadow-host .primitive","background-color") == "rgb(18, 52, 86)"
         assert value("#shadow-host .native","background-color") == "rgb(0, 0, 0)"
+        page.evaluate("""() => {
+          document.documentElement.style.setProperty('--xac-text','#375789');
+          document.documentElement.style.setProperty('--xac-muted','#987654');
+        }""")
+        assert value("#shadow-host .primitive","color") == "rgb(55, 87, 137)"
+        assert value("#shadow-host .primitive-input","color") == "rgb(152, 118, 84)"
         page.set_viewport_size({"width":360,"height":700})
         assert page.locator("#post").is_visible()
         browser.close()
-        print("PASS: Standalone CSS: 12 palettes, 9 independent overrides, focused search, navigation, embedded light DOM, semantic colors and inherited primitive aliases and literal shadow boundary in synthetic browser fixture (" + engine + ")")
+        print("PASS: Standalone CSS: 12 palettes, 9 independent overrides, focused search, navigation, embedded light DOM, semantic colors, 18 independent visibility controls, inherited primitive aliases and literal shadow boundary in synthetic browser fixture (" + engine + ")")
 
 
 if __name__ == "__main__":
