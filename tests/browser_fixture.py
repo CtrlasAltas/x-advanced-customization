@@ -80,7 +80,7 @@ HTML = """<!doctype html><meta charset="utf-8"><title>UserCSS fixture</title>
  <div id="profile-edit-card" class="r-1xfd6ze r-g2wdr4 r-labphf" style="background:rgb(22,24,28)"><button id="profile-edit-photo" class="r-1qi8awa r-2yi16" style="background-color: rgb(51, 54, 57)"><span>Edit photo</span></button></div>
  <div id="profile-input-shell" class="r-1roi411" style="border-radius:4px"><input id="profile-input" class="r-30o5oe r-homxoj" value="Name"></div><div id="profile-bio-shell" class="r-1roi411" style="border-radius:4px"><textarea id="profile-bio" class="r-30o5oe r-homxoj">Bio</textarea></div></div>
  <div role="dialog" id="offer-dialog"><div id="offer-panel" class="bg-primary dark:bg-secondary" style="background:rgb(20,20,20);color:white"><div><div><span id="offer-price" class="text-primary" style="color:white">1</span></div><div><button id="offer-cta" style="background:white;color:black"><span id="offer-cta-label" style="color:black">Choose</span></button></div><button id="offer-details" class="text-primary" style="background:transparent;color:white">Details</button></div><ul><li><span class="text-primary">Feature</span><span id="offer-description" class="text-secondary" style="color:rgb(153,153,153)">Description</span><span id="offer-art" style="background:white">Logo art</span></li></ul></div></div>
- <div role="dialog" id="media-dialog"><div id="media-layout" class="r-11yh6sk r-18u37iz r-buy8e9" style="background:rgba(0,0,0,.9)"><div class="r-16y2uox r-1wbh5a2"><div id="media-canvas" class="r-11yh6sk r-buy8e9" style="background-color:rgba(0, 0, 0, 0.9)"><div data-testid="tweetPhoto" id="viewer-photo" style="background:rgb(20,20,20)"></div><button style="background:rgba(0,0,0,.75)"><svg id="viewer-icon" style="color:white"><path d="M0 0h8v8z"/></svg></button></div></div><div id="media-replies" class="r-1dqxon3 r-1hycxz r-th6na r-kemksi"></div></div></div>
+ <div role="dialog" id="media-dialog"><div id="media-layout" class="r-11yh6sk r-18u37iz r-buy8e9" style="background:rgba(0,0,0,.9)"><div class="r-16y2uox r-1wbh5a2"><div id="media-canvas" class="r-11yh6sk r-buy8e9" style="background-color:rgba(0, 0, 0, 0.9)"><div data-testid="tweetPhoto" id="viewer-photo" style="background:rgb(20,20,20)"><div data-testid="videoPlayer"><button id="viewer-video-button" class="r-1qi8awa r-2yi16 r-sdzlij" style="background-color: rgba(0, 0, 0, 0.75)"><svg id="viewer-video-icon" style="color:white"><path d="M0 0h8v8z"/></svg></button></div></div><button id="viewer-close" class="r-1qi8awa r-2yi16 r-sdzlij" style="background-color: rgba(0, 0, 0, 0.75)"><svg id="viewer-icon" style="color:white"><path d="M0 0h8v8z"/></svg></button><div role="group" class="r-10m99ii r-h3s6tt"><button data-testid="reply"><div id="viewer-action" style="color: rgb(255, 255, 255)"><svg id="viewer-action-icon"><path d="M0 0h8v8z"/></svg><span id="viewer-count">10</span></div></button><button data-testid="unlike"><div id="viewer-liked" style="color: rgb(249, 24, 128)">Liked</div></button><button data-testid="unretweet"><div id="viewer-reposted" style="color: rgb(0, 186, 124)">Reposted</div></button></div></div></div><div id="media-replies" class="r-1dqxon3 r-1hycxz r-th6na r-kemksi"></div></div></div>
  <div id="shadow-host"></div><div id="foreign-host"></div>
  <div data-testid="Dropdown"><div class="r-18u37iz r-1awozwy"><a id="menu-link" role="link" href="/settings">Settings</a></div><div id="menu-separator" role="separator" class="r-gu4em3"></div></div>
 </div>"""
@@ -210,10 +210,20 @@ def test():
             assert value("#offer-details","background-color") == "rgba(0, 0, 0, 0)", key
             assert value("#offer-art","background-color") == "rgb(255, 255, 255)", key
             assert value("#media-layout","background-color") == value("#media-canvas","background-color"), key
-            assert value("#media-canvas","background-color") != "rgba(0, 0, 0, 0.9)", key
+            assert value("#media-canvas","background-color") == rgb(c[0]), key
             assert value("#media-replies","background-color") == rgb(c[1]), key
             assert value("#viewer-photo","background-color") == "rgb(20, 20, 20)", key
-            assert value("#viewer-icon","fill") == "rgb(255, 255, 255)", key
+            assert value("#viewer-close","background-color") == rgb(c[1]), key
+            assert value("#viewer-icon","fill") == rgb(c[3]), key
+            assert value("#viewer-action-icon","fill") == rgb(c[3]), key
+            assert value("#viewer-count","color") == rgb(c[3]), key
+            assert value("#viewer-liked","color") == "rgb(249, 24, 128)", key
+            assert value("#viewer-reposted","color") == "rgb(0, 186, 124)", key
+            assert value("#viewer-video-button","background-color") == "rgba(0, 0, 0, 0.75)", key
+            assert value("#viewer-video-icon","fill") == "rgb(255, 255, 255)", key
+            page.locator("#viewer-close").hover()
+            assert value("#viewer-close","background-color") == rgb(c[6]), key
+            assert value("#viewer-icon","fill") == rgb(c[7]), key
             assert value("#notes-header","background-color") == rgb(c[6]), key
             assert value("#notes-header","color") == rgb(c[7]), key
             page.locator("#notes-header").evaluate("(e)=>e.classList.remove('r-g2wdr4')")

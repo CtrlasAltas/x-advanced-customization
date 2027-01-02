@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           X — Advanced Customization
 @namespace      https://github.com/CtrlasAltas/x-advanced-customization
-@version        0.1.0-alpha.10
+@version        0.1.0-alpha.11
 @description    Original customizable appearance for X/Twitter with selectable palettes, independent colors, font and background controls.
 @author         CtrlasAltas
 @homepageURL    https://github.com/CtrlasAltas/x-advanced-customization
@@ -825,17 +825,48 @@
         color: var(--xac-button-text) !important;
     }
 
-    /* Media viewer: tint the surround, not the actual image/video. Keep
-       native white controls legible even in the Daylight preset by limiting
-       the tint to 40%; the reply column receives the full panel color. */
+    /* 18 — Media viewer: the surround uses the exact selected background,
+       not a darkened tint. Match only audited viewer chrome and keep the
+       image/video and semantic reaction colors untouched. */
     #react-root [role="dialog"] > div.r-11yh6sk.r-18u37iz.r-buy8e9,
     #react-root [role="dialog"] > div.r-11yh6sk.r-18u37iz.r-buy8e9
       > div.r-16y2uox.r-1wbh5a2 > div.r-11yh6sk.r-buy8e9 {
-        background-color: color-mix(in srgb, var(--xac-bg) 40%, black) !important;
+        background-color: var(--xac-bg) !important;
     }
     #react-root [role="dialog"] > div.r-11yh6sk.r-18u37iz.r-buy8e9
       > div.r-1dqxon3.r-1hycxz.r-th6na.r-kemksi {
         background-color: var(--xac-panel) !important;
         border-color: var(--xac-border) !important;
+    }
+
+    /* Close, expand/collapse, previous/next photo controls. Their native
+       dark backing must not dictate the appearance of the entire viewer.
+       Explicitly pair theme-colored icons with an opaque theme surface. */
+    #react-root [role="dialog"] > div.r-11yh6sk.r-18u37iz.r-buy8e9
+      > div.r-16y2uox.r-1wbh5a2 button.r-1qi8awa.r-2yi16.r-sdzlij[style*="background-color: rgba(0, 0, 0, 0.75)"]:not(:is([data-testid="videoPlayer"] *,[data-testid="tweetPhoto"] *)) {
+        background-color: var(--xac-popup) !important;
+        border-color: var(--xac-border) !important;
+        color: var(--xac-text) !important;
+    }
+    #react-root [role="dialog"] > div.r-11yh6sk.r-18u37iz.r-buy8e9
+      > div.r-16y2uox.r-1wbh5a2 button.r-1qi8awa.r-2yi16.r-sdzlij[style*="background-color: rgba(0, 0, 0, 0.75)"]:not(:is([data-testid="videoPlayer"] *,[data-testid="tweetPhoto"] *))
+      :is(div,span,svg):not([role="img"]) {
+        color: var(--xac-text) !important;
+    }
+    #react-root [role="dialog"] > div.r-11yh6sk.r-18u37iz.r-buy8e9
+      > div.r-16y2uox.r-1wbh5a2 button.r-1qi8awa.r-2yi16.r-sdzlij[style*="background-color: rgba(0, 0, 0, 0.75)"]:not(:is([data-testid="videoPlayer"] *,[data-testid="tweetPhoto"] *)):hover {
+        background-color: var(--xac-selected) !important;
+        color: var(--xac-selected-text) !important;
+    }
+    #react-root [role="dialog"] > div.r-11yh6sk.r-18u37iz.r-buy8e9
+      > div.r-16y2uox.r-1wbh5a2 button.r-1qi8awa.r-2yi16.r-sdzlij[style*="background-color: rgba(0, 0, 0, 0.75)"]:not(:is([data-testid="videoPlayer"] *,[data-testid="tweetPhoto"] *)):hover :is(div,span,svg):not([role="img"]) {
+        color: var(--xac-selected-text) !important;
+    }
+    /* The viewer's action strip uses native white inline on its label/icon
+       wrapper. Recolor only that neutral value, not active like/repost. */
+    #react-root [role="dialog"] > div.r-11yh6sk.r-18u37iz.r-buy8e9
+      > div.r-16y2uox.r-1wbh5a2 [role="group"].r-10m99ii.r-h3s6tt
+      :is(button,a) > div:is([style^="color: rgb(255, 255, 255)"],[style*="; color: rgb(255, 255, 255)"]) {
+        color: var(--xac-text) !important;
     }
 }

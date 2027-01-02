@@ -2,6 +2,13 @@
 
 All notable changes to X — Advanced Customization will be documented here.
 
+## 0.1.0-alpha.11 — candidate (2027-01-02)
+
+- Replace the photo viewer's 40% backdrop tint with the full configured background color, based on Alpha 10 live audit evidence.
+- Theme audited viewer navigation controls and neutral action-strip icon/count colors to maintain readability in light and dark presets. Preserve active reaction colors, video controls and original images.
+- Verify exact palette background and control colors with synthetic Firefox regressions across all twelve presets.
+- Chat, Calls and floating Chat remain a CSS-only compatibility limitation; no new styling hook is verified. No companion add-on, stable publication or live-site verification claim.
+
 ## 0.1.0-alpha.10 — candidate (2027-01-02)
 
 - Reuse the audited native poll select wrapper in Schedule dialogs; improve dropdown arrow and focus colors.
