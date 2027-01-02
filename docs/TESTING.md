@@ -1,4 +1,4 @@
-# Testing and regression checklist — Alpha 8 candidate
+# Testing and regression checklist — Stable v0.1.0
 
 ## Automated
 
@@ -9,7 +9,7 @@
 
 ## Maintainer: real Firefox + Stylus
 
-1. Install the candidate UserCSS from its GitHub branch/commit using Stylus (not the raw standard CSS editor). Disable other competing X/Twitter styles. This is a separate alpha: there is no stable install/update file on main yet; alpha revisions are manual until stable is approved.
+1. Install the candidate UserCSS from its GitHub branch/commit using Stylus (not the raw standard CSS editor). Disable other competing X/Twitter styles. For stable testing, install from main; for candidate testing, use its explicit branch.
 2. Open X then use Stylus's gear settings for the style. Select each preset. Keep color-source dropdowns at Preset first. Change a single role to Custom, verify only that role changes, and restore it to Preset.
 3. Verify background image off/on, dimming, blur, card opacity; supply a user-authorized CSS `url("...")`. Check on desktop and narrow width. Default no remote image. Confirm interactions still respond.
 4. Test native/default font; custom font family and post/input size. Check readability, focus, selected/hover/disabled states and contrast.
@@ -18,4 +18,4 @@
 
 ## Status
 
-Candidate only. Historical live X audits exist; the newest selectors require independent verification on the current live interface. The browser test is a synthetic fixture, not a live X or installed Stylus validation. Locally reset shadow components may remain native. No installable stable release or UserStyles.world listing. Do not promote to main before validation and maintainer approval.
+Alpha 14 passed configuration and synthetic Firefox tests and the maintainer confirmed live X operation before promotion to stable v0.1.0. Synthetic tests do not represent exhaustive live-site coverage. Internally reset shadow components may retain native colors. Revalidate future changes before promotion.

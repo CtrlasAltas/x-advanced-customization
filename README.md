@@ -1,49 +1,38 @@
 # X — Advanced Customization
 
-An original, configurable **X/Twitter userstyle** for the **Stylus** browser extension, designed for Firefox. The project will combine appearance presets with independent customization controls.
+Customize X/Twitter with an original, standalone **Stylus UserCSS**, designed and tested with Firefox.
 
-**Status:** Alpha 11 candidate — standalone UserCSS; live-site verification pending. No stable release.  
-**License:** GPL-3.0-only
+[![Twelve available palettes — illustrative mockup](assets/theme-palettes.png)](assets/theme-palettes.png)
 
-## Initial candidate features
+**Stable v0.1.0** · GPL-3.0-only
 
-- Twelve selectable presets: all eleven approved Once Human Web Timers palettes plus Black Terminal Green.
-- Nine independent custom-color controls: background, surface, accent, primary text, secondary text, links, borders, popup and button text, with per-role Preset/Custom selection.
-- Font family, size and color customization.
-- Background image, overlay, opacity and blur controls.
-- Light, dark and AMOLED appearance options.
-- Optional navigation and promotional-panel visibility controls.
-- Responsive layouts and consistent hover, focus, selected and disabled states.
+## Install
 
-All implementation will be original. This project is not a fork of another userstyle.
+- [Install with Stylus from GitHub](https://raw.githubusercontent.com/CtrlasAltas/x-advanced-customization/main/x-advanced-customization.user.css)
+- [Get Stylus for Firefox](https://addons.mozilla.org/firefox/addon/styl-us/)
+- [Browse GitHub releases](https://github.com/CtrlasAltas/x-advanced-customization/releases)
 
-## Development and releases
+Install from one online source only to receive updates. Disable other conflicting X/Twitter themes. Open X, click the Stylus icon, then open the gear beside this style to configure it. No companion extension or userscript is needed.
 
-| Stage | Purpose |
-| --- | --- |
-| Alpha | Introduce core functionality and test on Firefox with Stylus. |
-| Beta | Complete features, improve coverage and resolve reported bugs. |
-| Release candidate | Validate the intended stable build and update path. |
-| Stable | Publish to GitHub and UserStyles.world when approved. |
+## Customization
 
-[Changelog](CHANGELOG.md) · [Release plan](docs/RELEASE_PLAN.md) · [GitHub releases](https://github.com/CtrlasAltas/x-advanced-customization/releases)
+[![Customization settings — illustrative mockup](assets/customization-options.png)](assets/customization-options.png)
 
-The alpha is intentionally isolated on its candidate branch. Use the [testing guide](docs/TESTING.md) for a manual Firefox/Stylus test; live X coverage is pending and no stable automatic-update target is published yet. Do not install an experimental edition alongside another X style. The main branch and UserStyles.world will be promoted only after validation and approval.
+- **12 presets:** Original, AMOLED, Daylight, Ember, Hazard, Terminal, Jade, Arctic, Magenta, Dusty Rose, Blush Pink, Black Terminal Green.
+- **9 independent color roles:** page, cards, accent, link, border, popup, button text, primary font and secondary font. Choose Custom as a role's source to use its picker.
+- Font family, custom font family, post/input font size and font colors.
+- Optional wallpaper with adjustable dimming, blur and card opacity. Supply your own authorized image URL.
+- **18 visibility controls:** 17 left-navigation elements and the right sidebar footer. All default to site behavior.
+- Themed timeline, search, menus, dialogs, polls, media viewer, carousel arrows, Creator Studio, Chat, Calls and floating Chat.
 
-## Compatibility
+Both illustrations are purpose-built configuration/palette mockups, not screenshots of X or Stylus.
 
-Install only the UserCSS through Stylus. No companion add-on, userscript, or separate installation is required or supported. X's Chat and Calls currently reset their design tokens inside shadow-root components; those internal surfaces may keep their native appearance. Other light-DOM elements remain the target of ongoing CSS-only coverage work. Alpha 11 is not a claim of full live-X coverage.
+## Compatibility and feedback
 
-## Feedback
+The maintainer confirmed the Alpha 14 candidate works in live Firefox/Stylus before this stable release. Automated synthetic Firefox checks cover all twelve presets; these are not exhaustive tests of the live website. X may change its interface or reset colors inside isolated components. Black Terminal Green intentionally uses subdued contrast; custom colors can improve readability. Native status colors, media, and interaction behavior are preserved where possible.
 
-[Open an issue](https://github.com/CtrlasAltas/x-advanced-customization/issues/new) with your browser and Stylus versions, the affected interface and a screenshot with all personal information obscured. Never include sign-in information, cookies or private messages.
+[Report an issue](https://github.com/CtrlasAltas/x-advanced-customization/issues/new) with your browser and Stylus versions, preset, affected interface and a privacy-redacted screenshot. Never include sign-in information, cookies or private messages.
 
-## Maintenance and collection
+[Changelog](CHANGELOG.md) · [Testing](docs/TESTING.md) · [Architecture](docs/ARCHITECTURE.md) · [All CtrlasAltas themes](https://github.com/CtrlasAltas/stylus-themes)
 
-[Browse all CtrlasAltas Stylus themes](https://github.com/CtrlasAltas/stylus-themes) · [Architecture](docs/ARCHITECTURE.md) · [Testing](docs/TESTING.md)
-
-## License
-
-Copyright © 2026 CtrlasAltas. Released under the [GNU General Public License v3.0](LICENSE), GPL-3.0-only.
-
-Independent community-made userstyle; not affiliated with or endorsed by X or Twitter.
+Copyright © 2027 CtrlasAltas. [GNU General Public License v3.0 only](LICENSE). Independent community-made userstyle; not affiliated with or endorsed by X or Twitter.

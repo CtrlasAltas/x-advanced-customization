@@ -2,6 +2,16 @@
 
 All notable changes to X — Advanced Customization will be documented here.
 
+## 0.1.0 — stable (2027-01-02)
+
+- First stable standalone Stylus release, promoted from the maintainer-confirmed Alpha 14 candidate. No stylesheet behavior or palette changes during promotion.
+- 12 presets, 9 independent color roles, typography, optional wallpaper, and 18 interface visibility settings.
+- Map native color primitives to theme tokens for Chat, Calls and floating Chat; retain standalone CSS-only architecture.
+- Theme image viewer surroundings, carousel buttons and hover states, Creator Studio, composer inputs, dialogs, menus and other audited surfaces.
+- Preserve media, native semantic colors and interaction behavior.
+- Configuration tests and synthetic Firefox rendering tests passed for Alpha 14; live Firefox/Stylus confirmation received from the maintainer.
+- Add original illustrative palette and customization previews. The deliberately subdued Black Terminal Green contrast and potential isolated native component colors remain documented.
+
 ## 0.1.0-alpha.11 — candidate (2027-01-02)
 
 - Replace the photo viewer's 40% backdrop tint with the full configured background color, based on Alpha 10 live audit evidence.

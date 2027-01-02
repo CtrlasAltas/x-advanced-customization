@@ -1,0 +1,76 @@
+"""Generate original illustrative previews from the checked-in palette data."""
+from pathlib import Path
+import json
+from PIL import Image, ImageDraw, ImageFont
+ROOT = Path(__file__).resolve().parents[1]
+P = json.loads((ROOT/'tests/palettes.json').read_text())
+W,H = 1600,1120
+BG="#101719"; WHITE="#ebf2ed"; MUTED="#a4b6b0"; LINE="#344640"; ACCENT="#a4d6ad"
+def font(size,bold=False):
+    return ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans'+('-Bold' if bold else '')+'.ttf',size)
+def text(x,y,s,size=22,color=WHITE,bold=False):
+    d.text((x,y),s,font=font(size,bold),fill=color)
+def box(x,y,w,h,fill,outline=None,r=14):
+    d.rounded_rectangle((x,y,x+w,y+h),radius=r,fill=fill,outline=outline,width=2 if outline else 1)
+def line(x,y,x2,c=LINE):d.line((x,y,x2,y),fill=c,width=2)
+def start(title,sub):
+    global im,d
+    im=Image.new('RGB',(W,H),BG); d=ImageDraw.Draw(im)
+    text(48,30,"X — ADVANCED CUSTOMIZATION",22,ACCENT,True)
+    text(48,67,title,53,WHITE,True);text(50,139,sub,23,MUTED)
+def save(name):
+    text(50,H-48,"CtrlasAltas  •  v0.1.0  •  Illustrative mockup, not a live screenshot",18,MUTED)
+    im.save(ROOT/'assets'/name,optimize=True)
+start("12 built-in palettes","Choose a preset, then customize each color individually.")
+for i,(key,pal) in enumerate(P.items()):
+    x=48+(i%4)*381;y=198+(i//4)*286
+    bg,sur,acc,tx,mut,bd,sel,st,warn=pal['colors']
+    btn="#FFFFFF" if key in ['daylight','blush-pink','black-terminal-green'] else "#000000"
+    box(x,y,360,264,bg,bd,17)
+    # external label contrast retained even in the intentionally dim terminal palette
+    box(x+10,y+10,340,42,"#182224",None,10)
+    text(x+21,y+19,pal['label'],19 if len(pal['label'])>17 else 22,WHITE,True)
+    box(x+16,y+64,328,141,sur,bd,10)
+    text(x+29,y+75,"Sample headline",22,tx,True)
+    text(x+29,y+109,"Secondary text · 2 min",16,mut)
+    box(x+29,y+147,112,40,acc,None,18);text(x+48,y+156,"Action",17,btn,True)
+    box(x+155,y+147,164,40,sel,None,10);text(x+170,y+156,"Selected",17,st)
+    for j,c in enumerate([bg,sur,acc,tx,mut,bd]):
+        box(x+16+j*55,y+215,49,32,c,"#63746c",6)
+save("theme-palettes.png")
+start("Make it yours","A guide to the settings exposed in Stylus — choose presets or fine-tune individual controls.")
+# Window-style layout; intentionally distinct from the extension's actual UI
+box(48,204,1504,828,"#182224","#3a534a",24)
+text(77,226,"Theme configuration",31,WHITE,True)
+box(1160,222,362,49,"#243b33",None,11);text(1181,232,"Theme preset     Jade  ▾",22,ACCENT,True)
+line(77,289,1522)
+def heading(x,y,t):text(x,y,t,24,ACCENT,True)
+def label(x,y,t):text(x,y,t,18,WHITE)
+def select(x,y,w,t):
+    box(x,y,w,38,"#26352e","#40564a",8);text(x+12,y+7,t,17,WHITE)
+def slider(x,y,w,f):
+    d.rounded_rectangle((x,y+13,x+w,y+19),radius=3,fill="#43574e")
+    d.rounded_rectangle((x,y+13,x+w*f,y+19),radius=3,fill=ACCENT)
+    d.ellipse((x+w*f-8,y+7,x+w*f+8,y+25),fill=ACCENT)
+heading(77,312,"Independent colors")
+keys=["Page background","Card / surface","Accent","Link","Borders","Popup / menu","Text on accent buttons","Primary font","Secondary font"]
+colors=["#123B36","#194D46","#A9CDB8","#A9CDB8","#245A51","#194D46","#000000","#E4EEEA","#A9CDB8"]
+for i,(k,c) in enumerate(zip(keys,colors)):
+    y=358+i*62
+    label(77,y+7,k);select(302,y,123,"Preset  ▾");box(439,y+3,49,32,c,"#81978b",6)
+text(77,938,"Switch a color source to Custom",17,MUTED)
+text(77,966,"to enable your own color choice.",17,MUTED)
+d.line((510,310,510,1000),fill=LINE,width=2)
+heading(533,312,"Background & typography")
+for y,k,v in [(360,"Background image","Off  ▾"),(428,"Custom image","none"),(682,"Font family","Consolas  ▾"),(750,"Custom font family","system-ui, sans-serif"),(818,"Post / input font size","Custom  ▾")]:
+    label(533,y,k);select(533,y+27,474,v)
+for y,k,v,f in [(505,"Wallpaper dimming","55%",.55),(563,"Wallpaper blur","0 px",0),(621,"Card opacity with wallpaper","95%",.95),(900,"Custom post / input size","15 px",.31)]:
+    label(533,y,k);text(948,y,v,17,MUTED);slider(533,y+23,474,f)
+d.line((1030,310,1030,1000),fill=LINE,width=2)
+heading(1053,312,"Interface visibility")
+items=["Home","Explore","Notifications","Chat / Messages","Calls","Grok","History / Bookmarks","Creator Studio","Articles","Premium / upsell","Communities","Lists","Profile","More menu","Post button","X logo","Account switcher","Right sidebar footer"]
+for i,k in enumerate(items):
+    y=355+i*35;label(1053,y+1,k)
+    box(1392,y,130,28,"#26352e","#40564a",7)
+    text(1400,y+3,"Hide  ▾" if k in ["Grok","Premium / upsell"] else "Site default",15,WHITE)
+save("customization-options.png")

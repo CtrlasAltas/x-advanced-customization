@@ -9,4 +9,4 @@ Public catalog: https://github.com/CtrlasAltas/stylus-themes
 Shared validator and release maintenance: https://github.com/CtrlasAltas/stylus-themes/blob/main/docs/MAINTENANCE.md
 
 Project: X — Advanced Customization. Canonical file: `x-advanced-customization.user.css`.
-Alpha 1 candidate exists on an alpha branch. Start from the intended candidate when developing new features, keep main as the unmodified stable target, and follow the release plan and exact palette-source decision.
+v0.1.0 is the first stable release. Start future changes on a candidate branch; keep main stable and follow the release plan and exact palette-source decision.
