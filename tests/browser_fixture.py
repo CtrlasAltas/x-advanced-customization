@@ -16,6 +16,7 @@ HTML = """<!doctype html><meta charset="utf-8"><title>UserCSS fixture</title>
 </style><div id="react-root"><header role="banner"><nav role="navigation">
   <a href="/notifications"><svg id="navigation-icon" class="r-1nao33i"><path d="M0 0h8v8z"/></svg><span class="r-l5o3uw" id="badge">1</span></a>
   <a id="home" href="/" aria-current="page">Home</a>
+  <a id="hover-row" role="link" class="r-1habvwh" href="/explore"><div id="hover-pill" class="r-xyw6el" style="border-radius:9999px;padding:8px">Explore</div></a>
   <a id="grok" href="/i/grok">Grok</a>
   <a id="premium" href="/i/premium_sign_up">Premium</a>
   <a id="compose" data-testid="SideNav_NewTweet_Button" href="/compose/post"><span>Post</span></a>
@@ -44,6 +45,7 @@ HTML = """<!doctype html><meta charset="utf-8"><title>UserCSS fixture</title>
  <button data-testid="tweetButtonInline" id="disabled" disabled style="background-color: rgb(100, 100, 100)">Disabled</button>
  </div><aside data-testid="sidebarColumn"><section>Sidebar</section><h2 id="sidebar-title" class="r-jwli3a">Heading</h2><div data-testid="UserCell"><button id="native-follow" style="background-color: rgb(239, 243, 244)"><span>Follow</span></button></div><nav aria-label="Footer" id="footer">Footer</nav></aside>
  </main><div role="dialog" id="popup">Example popup</div>
+ <div data-testid="Dropdown"><div class="r-18u37iz r-1awozwy"><a id="menu-link" role="link" href="/settings">Settings</a></div><div id="menu-separator" role="separator" class="r-gu4em3"></div></div>
 </div>"""
 
 def rgb(hex_value):
@@ -100,6 +102,14 @@ def test():
             assert value("#inline-icon","fill") == rgb(c[4]), key
             assert value("#inline-action","color") == rgb(c[2]), key
             assert value("#video-icon","fill") == "rgb(255, 255, 255)", key
+            page.locator("#hover-pill").hover()
+            assert value("#hover-row","background-color") == "rgba(0, 0, 0, 0)", key
+            assert value("#hover-pill","background-color") != "rgba(0, 0, 0, 0)", key
+            assert value("#hover-pill","border-top-left-radius") == "9999px", key
+            assert value("#menu-separator","background-color") == rgb(c[5]), key
+            page.locator("#menu-link").hover()
+            assert value("#menu-link","background-color") != "rgba(0, 0, 0, 0)", key
+            page.mouse.move(899,699)
         override_selectors = {"bg":("html","background-color"),"surface":("#post","background-color"),
           "accent":("#button","background-color"),"text":("#primary","color"),"muted":("#muted","color"),
           "link":("#link","color"),"border":("#post","border-top-color"),"popup":("#popup","background-color"),
